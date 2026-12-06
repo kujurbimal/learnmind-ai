@@ -351,7 +351,7 @@ async function loadMaterials() {
         const validLessons = staticLessons.filter(m =>
           m && typeof m.id === 'string' && typeof m.title === 'string' &&
           typeof m.course === 'string' && typeof m.downloadURL === 'string' &&
-          m.qaStatus === 'passed-structural-checks'
+          m.qaStatus === 'passed-ai-quality-and-structural-checks'
         );
         const existingIds = new Set(mats.map(m => m.id));
         mats = [...mats, ...validLessons.filter(m => !existingIds.has(m.id))];
