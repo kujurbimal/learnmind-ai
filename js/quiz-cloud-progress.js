@@ -1,17 +1,12 @@
 // LearnMind AI — authenticated cloud quiz-progress sync with browser fallback.
 // Uses the same Firebase app name as student-portal.html so Firebase Auth state is shared.
-import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, doc, setDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { doc, setDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
-function config(){ try{return JSON.parse(localStorage.getItem('lm_fb')||'null');}catch{return null;} }
+// Auth/Firestore instances are exposed by the Student Portal's existing Firebase boot.
+// This avoids creating a duplicate Firebase app and reuses the active signed-in session.
 function services(){
-  const cfg=config();
-  if(!cfg?.apiKey || !cfg?.projectId) return null;
-  try {
-    const app=getApps().find(a=>a.name==='student-portal') || initializeApp(cfg,'student-portal');
-    return {auth:getAuth(app),db:getFirestore(app)};
-  } catch(error){ console.warn('Quiz cloud sync initialization failed',error); return null; }
+  const auth=window.learnMindFirebaseAuth, db=window.learnMindFirebaseDb;
+  return auth && db ? {auth,db} : null;
 }
 function localKey(){const uid=localStorage.getItem('lm_current_student')||'guest';return 'lm_quiz_progress_'+uid;}
 function saveLocal(record){try{const saved=JSON.parse(localStorage.getItem(localKey())||'{}');saved[record.title]=record;localStorage.setItem(localKey(),JSON.stringify(saved));return true;}catch{return false;}}
