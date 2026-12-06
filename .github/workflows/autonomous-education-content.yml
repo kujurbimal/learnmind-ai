@@ -57,6 +57,13 @@ jobs:
 
           # Another workflow or a manual commit may update main after checkout.
           # Rebase this generated-content commit onto the latest remote main.
-          git fetch origin main
-          git rebase --strategy-option theirs origin/main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase --strategy-option theirs origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed due to a concurrent update; retrying."
+          done
+          echo "Unable to publish after 3 attempts." >&2
+          exit 1
