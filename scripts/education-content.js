@@ -117,64 +117,117 @@ function renderLesson(data, topic, slug, date) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const week = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
-  const topic = TOPICS[week % TOPICS.length];
   const date = new Date().toISOString().slice(0,10);
-  const prompt = `Create one well-structured, age-appropriate educational lesson for LearnMind AI. Topic: ${topic.topic}. Course: ${topic.course}. Grade: ${topic.grade}. Date context: ${date}.
-Return ONLY valid JSON with keys: title, course, grade, description, learningObjectives (3–5 strings), lessonSections (3–6 objects with heading and body), quiz (exactly 5 objects with question, options (exactly 4 distinct strings), correctAnswer (exactly matching one option), explanation).
-Write original instructional explanations, clear examples, accessible language, and accurate conventional curriculum material. Do not fabricate citations, statistics, quotations, or claims about the platform. Avoid unsafe instructions and personal data. Do not use HTML or markdown in JSON strings. Ensure answer keys are correct and explanations teach the concept.`;
-  const response = await client.messages.create({
-    model: MODEL, max_tokens: 8000,
-    messages: [{ role: 'user', content: prompt }]
-  });
-  const rawText = response.content.find(b => b.type === 'text')?.text || '';
-  if (response.stop_reason === 'max_tokens') {
-    console.error('Model output reached its token limit; increase max_tokens or shorten lesson output.');
-    process.exit(1);
-  }
-  const cleanedText = rawText.trim().replaceAll('```json', '').replaceAll('```', '').trim();
-  let parsed;
-  try {
-    parsed = JSON.parse(cleanedText);
-  } catch (parseError) {
-    console.error('Model returned incomplete/invalid JSON:', parseError.message);
-    console.error('Output length:', cleanedText.length, 'characters; stop reason:', response.stop_reason);
-    process.exit(1);
-  }
-  const errors = validate(parsed);
-  if (errors.length) {
-    console.error('Content validation failed:', errors.join('; '));
-    process.exit(1);
-  }
-  const qualityReport = await reviewQuality(parsed, topic);
-  fs.writeFileSync(path.join(OUT, 'quality-report.json'), JSON.stringify({ lessonTitle: parsed.title, topic: topic.topic, grade: topic.grade, ...qualityReport }, null, 2) + '\n', 'utf8');
-  console.log('AI quality review:', qualityReport.result, '| score:', qualityReport.averageScore, '| critical issues:', qualityReport.criticalIssues.length);
-  if (qualityReport.result !== 'passed') {
-    console.error('Quality threshold not met; lesson will not be published.');
-    process.exit(1);
-  }
-  const slug = date + '-' + slugify(parsed.title);
-  const record = {
-    id: slug, slug, title: parsed.title, course: topic.course, grade: topic.grade,
-    desc: parsed.description, type: 'notes', access: 'all',
-    uploadedAt: new Date().toISOString(), downloadURL: 'content/lessons/' + slug + '.html',
-    qaStatus: 'passed-ai-quality-and-structural-checks', qualityScore: qualityReport.averageScore, qualityRubric: qualityReport.scores, source: 'automated-ai-generation'
-  };
-  const lessonPath = path.join(OUT, slug + '.html');
-  fs.writeFileSync(lessonPath, renderLesson(parsed, topic, slug, date), 'utf8');
-
   const indexPath = path.join(OUT, 'index.json');
   let previous = [];
   if (fs.existsSync(indexPath)) {
     try { previous = JSON.parse(fs.readFileSync(indexPath, 'utf8')).lessons || []; } catch {}
   }
-  const lessons = [record, ...previous.filter(x => x.slug !== slug)].slice(0, 100);
+
+  // Batch is deliberately modest: sequential generation/review limits burst cost.
+  const requested = Number.parseInt(process.env.BATCH_SIZE || '4', 10);
+  const batchSize = Number.isInteger(requested) ? Math.max(1, Math.min(requested, 6)) : 4;
+  const week = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+  const topicPool = [
+    { course: 'Mathematics', grade: 'Grades 6–8', topic: 'Fractions, ratios, and proportional reasoning' },
+    { course: 'Science', grade: 'Grades 6–8', topic: 'The water cycle and conservation of water' },
+    { course: 'Mathematics', grade: 'Grades 9–10', topic: 'Linear equations and interpreting slope' },
+    { course: 'Science', grade: 'Grades 9–10', topic: 'Cells, organelles, and how cells function' },
+    { course: 'English', grade: 'Grades 6–8', topic: 'Reading comprehension: main idea and supporting evidence' },
+    { course: 'Computer Science', grade: 'Grades 9–10', topic: 'Algorithms, sequencing, and simple pseudocode' },
+    { course: 'Mathematics', grade: 'Grades 9–10', topic: 'Pythagorean theorem and right triangles' },
+    { course: 'Science', grade: 'Grades 6–8', topic: 'Forces, motion, and Newton’s laws at an introductory level' },
+    { course: 'English', grade: 'Grades 9–10', topic: 'Writing a clear paragraph with a claim and evidence' },
+    { course: 'Computer Science', grade: 'Grades 6–8', topic: 'Variables, data types, and beginner-friendly examples' },
+    { course: 'Mathematics', grade: 'Grades 6–8', topic: 'Expressions, order of operations, and integer arithmetic' },
+    { course: 'Science', grade: 'Grades 6–8', topic: 'Ecosystems, food webs, and energy flow' },
+    { course: 'English', grade: 'Grades 6–8', topic: 'Grammar: parts of speech and sentence construction' },
+    { course: 'Computer Science', grade: 'Grades 6–8', topic: 'Decomposition, pattern recognition, and computational thinking' },
+    { course: 'Mathematics', grade: 'Grades 9–10', topic: 'Quadratic expressions and factoring fundamentals' },
+    { course: 'Science', grade: 'Grades 9–10', topic: 'Atoms, elements, compounds, and the periodic table' },
+    { course: 'English', grade: 'Grades 9–10', topic: 'Literary analysis: theme, character, and textual evidence' },
+    { course: 'Computer Science', grade: 'Grades 9–10', topic: 'Conditionals, loops, and tracing program logic' }
+  ];
+  const topicKey = t => [t.course, t.grade, slugify(t.topic)].join('|');
+  const words = value => new Set(slugify(value).split('-').filter(w => w.length > 3));
+  function isAlreadyPublished(topic) {
+    const key = topicKey(topic);
+    const wanted = words(topic.topic);
+    return previous.some(record => {
+      if (record.topicKey === key) return true;
+      const title = record.title || record.slug || '';
+      const existing = words(title);
+      if (!wanted.size || !existing.size) return false;
+      const overlap = [...wanted].filter(w => existing.has(w)).length / wanted.size;
+      return record.course === topic.course && record.grade === topic.grade && overlap >= 0.7;
+    });
+  }
+  const selected = [];
+  for (let offset = 0; offset < topicPool.length && selected.length < batchSize; offset++) {
+    const candidate = topicPool[(week + offset) % topicPool.length];
+    if (!isAlreadyPublished(candidate)) selected.push(candidate);
+  }
+  if (!selected.length) {
+    console.log('All topics in the current rotation are already published; no duplicate lesson generated.');
+    process.exit(0);
+  }
+
+  const records = [];
+  const failures = [];
+  for (const topic of selected) {
+    console.log('Batch topic:', topic.course, '|', topic.grade, '|', topic.topic);
+    const prompt = `Create one well-structured, age-appropriate educational lesson for LearnMind AI. Topic: ${topic.topic}. Course: ${topic.course}. Grade: ${topic.grade}. Date context: ${date}.
+Return ONLY valid JSON with keys: title, course, grade, description, learningObjectives (3–5 strings), lessonSections (3–6 objects with heading and body), quiz (exactly 5 objects with question, options (exactly 4 distinct strings), correctAnswer (exactly matching one option), explanation).
+Write original instructional explanations, clear examples, accessible language, and accurate conventional curriculum material. Do not fabricate citations, statistics, quotations, or claims about the platform. Avoid unsafe instructions and personal data. Do not use HTML or markdown in JSON strings. Ensure answer keys are correct and explanations teach the concept.`;
+    try {
+      const response = await client.messages.create({
+        model: MODEL, max_tokens: 8000,
+        messages: [{ role: 'user', content: prompt }]
+      });
+      const rawText = response.content.find(b => b.type === 'text')?.text || '';
+      if (response.stop_reason === 'max_tokens') throw new Error('Model output reached its token limit.');
+      const cleanedText = rawText.trim().replaceAll('```json', '').replaceAll('```', '').trim();
+      const parsed = JSON.parse(cleanedText);
+      const errors = validate(parsed);
+      if (errors.length) throw new Error('Content validation failed: ' + errors.join('; '));
+
+      const qualityReport = await reviewQuality(parsed, topic);
+      console.log('AI quality review:', qualityReport.result, '| score:', qualityReport.averageScore, '| critical issues:', qualityReport.criticalIssues.length);
+      if (qualityReport.result !== 'passed') throw new Error('AI quality threshold not met; lesson withheld.');
+      const slug = date + '-' + slugify(parsed.title);
+      if (previous.some(x => x.slug === slug) || records.some(x => x.slug === slug)) {
+        console.log('Duplicate slug detected; withholding lesson:', slug);
+        continue;
+      }
+      const record = {
+        id: slug, slug, title: parsed.title, course: topic.course, grade: topic.grade, topic: topic.topic, topicKey: topicKey(topic),
+        desc: parsed.description, type: 'notes', access: 'all',
+        uploadedAt: new Date().toISOString(), downloadURL: 'content/lessons/' + slug + '.html',
+        qaStatus: 'passed-ai-quality-and-structural-checks', qualityScore: qualityReport.averageScore, qualityRubric: qualityReport.scores, source: 'automated-ai-generation'
+      };
+      fs.writeFileSync(path.join(OUT, slug + '.html'), renderLesson(parsed, topic, slug, date), 'utf8');
+      records.push(record);
+      fs.writeFileSync(path.join(OUT, 'quality-report-' + slug + '.json'), JSON.stringify({ lessonTitle: parsed.title, topic: topic.topic, grade: topic.grade, ...qualityReport }, null, 2) + '\n', 'utf8');
+      console.log('Lesson staged:', slug);
+    } catch (error) {
+      failures.push({ topic: topic.topic, course: topic.course, grade: topic.grade, error: error.message });
+      console.error('Topic failed:', topic.topic, '|', error.message);
+    }
+  }
+
+  const lessons = [...records, ...previous].slice(0, 100);
   fs.writeFileSync(indexPath, JSON.stringify({
     schemaVersion: 1, generatedAt: new Date().toISOString(),
-    note: 'AI generated; structural QA passed. Educator review is recommended.',
+    note: 'AI generated; structural and automated rubric checks applied. Educator review is recommended.',
     lessons
   }, null, 2) + '\n', 'utf8');
-  console.log('Generated lesson:', slug, '| Structural checks passed | Feed count:', lessons.length);
+  fs.writeFileSync(path.join(OUT, 'quality-report.json'), JSON.stringify({
+    generatedAt: new Date().toISOString(), requestedBatchSize: batchSize,
+    publishedCount: records.length, failedCount: failures.length, failures,
+    published: records.map(r => ({ title: r.title, course: r.course, grade: r.grade, slug: r.slug, qualityScore: r.qualityScore }))
+  }, null, 2) + '\n', 'utf8');
+  console.log('Batch complete | published:', records.length, '| failed/withheld:', failures.length, '| feed count:', lessons.length);
+  if (records.length === 0 && failures.length) process.exit(1);
 })().catch(err => {
   console.error('Education content pipeline failed:', err.message);
   process.exit(1);
