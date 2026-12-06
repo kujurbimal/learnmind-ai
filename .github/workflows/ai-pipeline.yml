@@ -56,7 +56,7 @@ jobs:
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "ERROR: ANTHROPIC_API_KEY is empty!"
           else
-            echo "API KEY: present (ends in ...${ANTHROPIC_API_KEY: -4})"
+            echo "API KEY: present (value hidden)"
           fi
 
       - name: Generate content
