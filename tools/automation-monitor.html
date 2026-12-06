@@ -38,10 +38,22 @@ function setOutcome(id,status,runId){
  const target=byId(runId);target.textContent=status?.runNumber?'Run #'+status.runNumber+' · '+(status.generatedAt?new Date(status.generatedAt).toLocaleString():'timestamp unavailable'):'No run recorded yet';
  if(status?.runUrl){const a=document.createElement('a');a.href=status.runUrl;a.textContent='View logs';target.append(' · ',a);}
 }
-function setChecks(id,status){
+function setChecks(id,status,feed){
  const el=byId(id);el.replaceChildren();
- (status?.checks||['No validation report is available yet.']).forEach((check,i)=>{if(i)el.append(document.createElement('br'));el.append(document.createTextNode('✓ '+check));});
- el.append(document.createElement('br'),document.createElement('br'),document.createTextNode('Human editorial review recommended: '+(status?.editorialReviewRecommended?'Yes':'Not specified')));
+ let checks=status?.checks;
+ let review=status?.editorialReviewRecommended;
+ if(!Array.isArray(checks)||checks.length===0){
+   const latest=Array.isArray(feed?.lessons)?feed.lessons[0]:null;
+   if(latest?.qaStatus==='passed-structural-checks'){
+     checks=['Latest lesson feed entry is marked passed-structural-checks','Detailed workflow validation report is not available in the published status file'];
+     review=true;
+   }else{
+     checks=['No validation report or passed QA marker is available in the published feed'];
+     review=true;
+   }
+ }
+ checks.forEach((check,i)=>{if(i)el.append(document.createElement('br'));el.append(document.createTextNode('✓ '+check));});
+ el.append(document.createElement('br'),document.createElement('br'),document.createTextNode('Human editorial review recommended: '+(review?'Yes':'Not specified')));
 }
 function showLatest(containerId,record,href,meta){
  const el=byId(containerId);el.replaceChildren();
@@ -75,7 +87,7 @@ async function loadStatus(){
  byId('articleCount').textContent=articles.length;byId('lessonCount').textContent=lessons.length;
  byId('articleUpdated').textContent='Index updated '+(articleLib?.generatedAt||'not yet');
  byId('lessonUpdated').textContent='Feed updated '+(lessonFeed?.generatedAt||'not yet');
- setChecks('articleChecks',articleStatus);setChecks('lessonChecks',lessonStatus);
+ setChecks('articleChecks',articleStatus,articleLib);setChecks('lessonChecks',lessonStatus,lessonFeed);
  const article=articles[0];showLatest('latestArticle',article,article?'../articles/'+article.url:'#',article?[article.category,article.publishedAt].filter(Boolean).join(' · '):'');
  const lesson=lessons[0];showLatest('latestLesson',lesson,lesson?'../'+lesson.downloadURL:'#',lesson?[lesson.course,lesson.grade,lesson.uploadedAt].filter(Boolean).join(' · '):'');
  }catch(e){byId('articleOutcome').textContent='UNAVAILABLE';byId('lessonOutcome').textContent='UNAVAILABLE';byId('articleRun').textContent='Status fetch failed: '+e.message;}
