@@ -1,25 +1,21 @@
-# LearnMind AI autonomous education content
+# LearnMind AI autonomous education content — batch mode
 
-This feature branch adds a scheduled, structured AI lesson publishing pipeline.
+## Batch publishing
+- The scheduled workflow attempts up to 4 lessons per weekly run; manual workflow dispatch offers 1, 2, 4, or 6.
+- Topics rotate through Mathematics, Science, English, and Computer Science, including Grades 6–8 and 9–10.
+- Each lesson is generated and reviewed sequentially to limit burst API usage.
+- The pipeline checks the existing feed for topic keys and title/topic overlap to avoid duplicates. New feed records persist a canonical topic key.
+- Each lesson gets a distinct HTML page and a per-lesson quality report; the aggregate report is written to `content/lessons/quality-report.json`.
+- Only lessons passing schema checks and the AI rubric threshold are added to the Student Portal feed. Failed/withheld lessons are reported in the aggregate report.
+- The published feed remains `content/lessons/index.json`; existing student portal integration is retained.
 
-## What it does
-- Generates one original lesson per scheduled run across Mathematics, Science, English, and Computer Science for Grades 6–10.
-- Produces learning objectives, lesson sections, and a five-question practice quiz.
-- Runs structural checks on the generated JSON before writing any published lesson files.
-- Publishes lesson HTML pages and a machine-readable feed at `content/lessons/index.json`.
-- Student Portal merges the static lesson feed with existing Firebase materials; the Firebase Admin upload process remains unchanged.
-- The workflow runs weekly (Sunday 02:00 UTC / 07:30 IST) and can be started manually from GitHub Actions.
+## Required setup and costs
+1. Repository secret `ANTHROPIC_API_KEY` must be configured in Settings → Secrets and variables → Actions.
+2. AI API usage can incur charges. Batch sizes 4 or 6 cost more than a single lesson; choose 1 or 2 to control usage.
+3. Workflow runs weekly Sunday 02:00 UTC (07:30 IST), and can also be started manually under Actions → Autonomous Education Content.
 
-## Required setup
-1. In the repository, open **Settings → Secrets and variables → Actions**.
-2. Add a repository secret named **ANTHROPIC_API_KEY** containing your Anthropic API key.
-3. Open **Actions → Autonomous Education Content → Run workflow** to test.
-4. Confirm the action completed successfully, then view the Student Portal and verify that the new lesson appears.
-
-The API key is never written into generated files or displayed in the workflow logs. AI API usage may incur charges; this is not a zero-cost model. The workflow is configured to fail without the secret.
-
-## QA scope and review
-Automated checks verify the content schema, field lengths, quiz option structure, and answer consistency (the correct answer must match one of the options). These checks are structural, not a complete fact-check or pedagogical review. The generated lesson carries an explicit AI-generated disclosure and advises verification. Educator review remains recommended before relying on the content for formal instruction.
+## Quality and review
+Structural validation checks schema, text fields, objective counts, lesson section counts, and quiz option/answer consistency. An AI rubric independently evaluates factual/conceptual accuracy, grade fit, objectives, clarity, quiz correctness, and explanations. This is not a guaranteed fact-check. Educator review is recommended, especially before formal or high-stakes instruction.
 
 ## Rollout
-Changes are on the `feature/autonomous-education-content` branch so you can inspect and test them before merging to `main`. This is a first increment: it automates lesson generation and Student Portal feed integration, not Firebase student/account operations or automated upload of videos/PDFs.
+Implemented on `feature/education-batch-generation` for review. Merge after reviewing workflow inputs and script changes. No secrets or API keys are committed.
