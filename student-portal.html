@@ -286,6 +286,7 @@ function boot() {
 }
 
 const ready = boot();
+if (ready) { window.learnMindFirebaseAuth = AUTH; window.learnMindFirebaseDb = DB; }
 
 window.login = async () => {
   const email = document.getElementById('sEmail').value.trim();
