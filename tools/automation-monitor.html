@@ -3,37 +3,69 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LearnMind AI Automation Monitor</title>
-<meta name="description" content="Public status overview for LearnMind AI's automated lesson and article publishing workflows.">
+<meta name="description" content="Public read-only status for LearnMind AI automated educational lessons and SEO articles.">
 <style>
 :root{color-scheme:dark;--bg:#080d25;--panel:#111a3b;--border:#28345f;--text:#eef2ff;--muted:#a6b1d2;--gold:#f2ce62;--green:#4ade80;--red:#fb7185}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}.wrap{max-width:1050px;margin:auto;padding:2rem 1rem}.head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.brand{font-size:1.4rem;font-weight:800}.brand span{color:var(--gold)}a{color:var(--gold)}.intro{color:var(--muted);max-width:700px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1.5rem 0}.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:1.2rem}.label{color:var(--muted);font-size:.85rem}.metric{font-size:2rem;font-weight:800;margin:.3rem 0}.status{font-weight:700}.success{color:var(--green)}.failure{color:var(--red)}.unknown{color:var(--gold)}.row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--border)}.row:last-child{border:0}.small{font-size:.85rem;color:var(--muted)}button{background:#26366d;color:var(--text);border:1px solid var(--border);padding:.6rem 1rem;border-radius:10px;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}.wrap{max-width:1080px;margin:auto;padding:2rem 1rem}.head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.brand{font-size:1.4rem;font-weight:800}.brand span{color:var(--gold)}a{color:var(--gold)}.intro{color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:1.2rem}.label{color:var(--muted);font-size:.85rem}.metric{font-size:1.8rem;font-weight:800;margin:.3rem 0}.status{font-weight:700}.success{color:var(--green)}.failure{color:var(--red)}.unknown{color:var(--gold)}.row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--border)}.row:last-child{border:0}.small{font-size:.85rem;color:var(--muted)}button{background:#26366d;color:var(--text);border:1px solid var(--border);padding:.6rem 1rem;border-radius:10px;cursor:pointer}h2{font-size:1.15rem;margin-top:0}
 </style></head>
 <body><main class="wrap">
-<header class="head"><div class="brand">LearnMind<span>.AI</span> · Automation Monitor</div><button onclick="loadStatus()">Refresh status</button></header>
-<p class="intro">A lightweight read-only status view of automated educational lesson and SEO article publishing. AI output is checked for structure; human editorial review remains recommended.</p>
+<header class="head"><div class="brand">LearnMind<span>.AI</span> · Automation Monitor</div><button id="refresh">Refresh status</button></header>
+<p class="intro">Read-only status for automated SEO article publishing and AI lesson generation. Structural checks are automated; human editorial review remains recommended.</p>
 <div class="grid">
-<section class="card"><div class="label">SEO article workflow</div><div class="metric status unknown" id="outcome">Loading…</div><div class="small" id="run">Reading latest status report</div></section>
-<section class="card"><div class="label">Published article library</div><div class="metric" id="count">—</div><div class="small" id="articleDate">Articles in index.json</div></section>
-<section class="card"><div class="label">Last status timestamp</div><div class="metric" style="font-size:1.2rem" id="timestamp">—</div><div class="small">UTC</div></section>
+<section class="card"><div class="label">SEO article workflow</div><div class="metric status unknown" id="articleOutcome">Loading…</div><div class="small" id="articleRun">Reading status report</div></section>
+<section class="card"><div class="label">Education lesson workflow</div><div class="metric status unknown" id="lessonOutcome">Loading…</div><div class="small" id="lessonRun">Reading status report</div></section>
+<section class="card"><div class="label">Published article count</div><div class="metric" id="articleCount">—</div><div class="small" id="articleUpdated">Article index timestamp</div></section>
+<section class="card"><div class="label">Published lesson count</div><div class="metric" id="lessonCount">—</div><div class="small" id="lessonUpdated">Lesson feed timestamp</div></section>
 </div>
-<section class="card"><h2>Pipeline safeguards</h2><div id="checks" class="small">Loading automated checks…</div></section>
-<section class="card" style="margin-top:1rem"><h2>Latest article</h2><div id="latest">Loading article library…</div></section>
-<section class="card" style="margin-top:1rem"><h2>Workflow links</h2><div class="row"><span>Autonomous SEO Articles</span><a href="https://github.com/kujurbimal/learnmind-ai/actions/workflows/autonomous-seo-articles.yml">Open Actions</a></div><div class="row"><span>Autonomous Education Content</span><a href="https://github.com/kujurbimal/learnmind-ai/actions/workflows/autonomous-education-content.yml">Open Actions</a></div><div class="row"><span>AI Content Pipeline</span><a href="https://github.com/kujurbimal/learnmind-ai/actions/workflows/ai-pipeline.yml">Open Actions</a></div><div class="row"><span>Article library</span><a href="../articles/index.html">View articles</a></div></section>
-<p class="small">This page is public because it is hosted on the public website. It shows workflow metadata only; never place secrets, student information, or private logs here.</p>
+<section class="card"><h2>SEO article safeguards</h2><div class="small" id="articleChecks">Loading…</div></section>
+<section class="card" style="margin-top:1rem"><h2>Education content safeguards</h2><div class="small" id="lessonChecks">Loading…</div></section>
+<section class="card" style="margin-top:1rem"><h2>Latest published article</h2><div id="latestArticle">Loading…</div></section>
+<section class="card" style="margin-top:1rem"><h2>Latest published lesson</h2><div id="latestLesson">Loading…</div></section>
+<section class="card" style="margin-top:1rem"><h2>Workflow links</h2>
+<div class="row"><span>Autonomous SEO Articles</span><a href="https://github.com/kujurbimal/learnmind-ai/actions/workflows/autonomous-seo-articles.yml">Open Actions</a></div>
+<div class="row"><span>Autonomous Education Content</span><a href="https://github.com/kujurbimal/learnmind-ai/actions/workflows/autonomous-education-content.yml">Open Actions</a></div>
+<div class="row"><span>AI Content Pipeline</span><a href="https://github.com/kujurbimal/learnmind-ai/actions/workflows/ai-pipeline.yml">Open Actions</a></div>
+<div class="row"><span>Article library</span><a href="../articles/index.html">View articles</a></div>
+<div class="row"><span>Student Portal</span><a href="../student-portal.html">Open portal</a></div>
+</section>
+<p class="small">This page is public. It displays only non-sensitive workflow metadata. Never publish API keys, student information, or private logs here.</p>
 </main>
 <script>
-async function loadStatus(){
-try{
-const [s,a]=await Promise.all([fetch('../content/automation-status.json?ts='+Date.now()),fetch('../articles/index.json?ts='+Date.now())]);
-const status=s.ok?await s.json():null;const lib=a.ok?await a.json():{articles:[]};const articles=lib.articles||[];
-document.getElementById('count').textContent=articles.length;
-document.getElementById('articleDate').textContent='Library generated '+(lib.generatedAt||'not yet');
-document.getElementById('timestamp').textContent=status?.generatedAt?new Date(status.generatedAt).toLocaleString():'Not reported';
-const outcome=status?.outcome||'unknown';const el=document.getElementById('outcome');el.textContent=outcome.toUpperCase();el.className='metric status '+(outcome==='success'?'success':outcome==='failure'?'failure':'unknown');
-document.getElementById('run').innerHTML=status?.runUrl?'<a href="'+status.runUrl+'">Run #'+status.runNumber+' · view logs</a>':'No workflow run linked yet';
-document.getElementById('checks').innerHTML=(status?.checks||['Structural validation is performed by the generator']).map(x=>'✓ '+x).join('<br>')+'<br><br>Human editorial review recommended: '+(status?.editorialReviewRecommended?'Yes':'No');
-const latest=articles[0];document.getElementById('latest').innerHTML=latest?'<a href="../articles/'+latest.url+'">'+latest.title+'</a><p class="small">'+latest.category+' · '+latest.publishedAt+'</p><p>'+latest.excerpt+'</p>':'No articles generated yet.';
-}catch(e){document.getElementById('outcome').textContent='UNAVAILABLE';document.getElementById('run').textContent='Could not fetch report: '+e.message;}
+const byId=id=>document.getElementById(id);
+function setOutcome(id,status,runId){
+ const el=byId(id);const value=status?.outcome||'unknown';el.textContent=value.toUpperCase();
+ el.className='metric status '+(value==='success'?'success':value==='failure'?'failure':'unknown');
+ const target=byId(runId);target.textContent=status?.runNumber?'Run #'+status.runNumber+' · '+(status.generatedAt?new Date(status.generatedAt).toLocaleString():'timestamp unavailable'):'No run recorded yet';
+ if(status?.runUrl){const a=document.createElement('a');a.href=status.runUrl;a.textContent='View logs';target.append(' · ',a);}
 }
-loadStatus();
+function setChecks(id,status){
+ const el=byId(id);el.replaceChildren();
+ (status?.checks||['No validation report is available yet.']).forEach((check,i)=>{if(i)el.append(document.createElement('br'));el.append(document.createTextNode('✓ '+check));});
+ el.append(document.createElement('br'),document.createElement('br'),document.createTextNode('Human editorial review recommended: '+(status?.editorialReviewRecommended?'Yes':'Not specified')));
+}
+function showLatest(containerId,record,href,meta){
+ const el=byId(containerId);el.replaceChildren();
+ if(!record){el.textContent='No published content is listed yet.';return;}
+ const a=document.createElement('a');a.href=href;a.textContent=record.title||'Open content';el.append(a);
+ const p=document.createElement('p');p.className='small';p.textContent=meta;el.append(p);
+ const desc=document.createElement('p');desc.textContent=record.excerpt||record.desc||'';el.append(desc);
+}
+async function loadStatus(){
+ try{
+ const urls=['../content/automation-status.json','../content/education-automation-status.json','../articles/index.json','../content/lessons/index.json'];
+ const results=await Promise.all(urls.map(url=>fetch(url+'?ts='+Date.now(),{cache:'no-store'})));
+ const data=await Promise.all(results.map(async r=>r.ok?await r.json():null));
+ const [articleStatus,lessonStatus,articleLib,lessonFeed]=data;
+ setOutcome('articleOutcome',articleStatus,'articleRun');setOutcome('lessonOutcome',lessonStatus,'lessonRun');
+ const articles=Array.isArray(articleLib?.articles)?articleLib.articles:[];
+ const lessons=Array.isArray(lessonFeed?.lessons)?lessonFeed.lessons:[];
+ byId('articleCount').textContent=articles.length;byId('lessonCount').textContent=lessons.length;
+ byId('articleUpdated').textContent='Index updated '+(articleLib?.generatedAt||'not yet');
+ byId('lessonUpdated').textContent='Feed updated '+(lessonFeed?.generatedAt||'not yet');
+ setChecks('articleChecks',articleStatus);setChecks('lessonChecks',lessonStatus);
+ const article=articles[0];showLatest('latestArticle',article,article?'../articles/'+article.url:'#',article?[article.category,article.publishedAt].filter(Boolean).join(' · '):'');
+ const lesson=lessons[0];showLatest('latestLesson',lesson,lesson?'../'+lesson.downloadURL:'#',lesson?[lesson.course,lesson.grade,lesson.uploadedAt].filter(Boolean).join(' · '):'');
+ }catch(e){byId('articleOutcome').textContent='UNAVAILABLE';byId('lessonOutcome').textContent='UNAVAILABLE';byId('articleRun').textContent='Status fetch failed: '+e.message;}
+}
+byId('refresh').addEventListener('click',loadStatus);loadStatus();
 </script></body></html>

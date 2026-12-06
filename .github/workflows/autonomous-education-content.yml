@@ -20,25 +20,35 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ANTHROPIC_MODEL: claude-sonnet-5-5
+      RUN_NUMBER: ${{ github.run_number }}
+      RUN_ID: ${{ github.run_id }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Install AI SDK
         run: cd scripts && npm install --no-audit --no-fund
       - name: Generate lesson and validate
+        id: generate
         run: node scripts/education-content.js
-      - name: Publish static lesson feed to GitHub Pages
+      - name: Record education pipeline status
+        if: always()
+        env:
+          GENERATION_OUTCOME: ${{ steps.generate.outcome }}
+        run: node scripts/write-education-status.js
+      - name: Publish lesson feed and automation status
+        if: always()
         run: |
           git config user.name "LearnMind AI Content Bot"
           git config user.email "bot@learnmind-ai.study"
-          git add content/lessons/
+          git add content/lessons/ content/education-automation-status.json
           if git diff --cached --quiet; then
-            echo "No generated content changes."
+            echo "No generated content or status changes."
             exit 0
           fi
-          git commit -m "chore: publish autonomous education lesson"
+          git commit -m "chore: publish education lesson and automation status"
           git push
