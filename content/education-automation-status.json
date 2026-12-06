@@ -1,0 +1,23 @@
+{
+  "workflow": "Autonomous Education Content",
+  "outcome": "failure",
+  "runNumber": "6",
+  "runId": "47644580946",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47644580946",
+  "generatedAt": "2026-12-06T11:35:52.611Z",
+  "lessonLibraryCount": 1,
+  "feedGeneratedAt": "2026-12-06T10:14:03.212Z",
+  "checks": [
+    "Lesson required fields and learning objectives validated",
+    "Lesson sections length and count validated",
+    "Five-question quiz structure validated",
+    "Each quiz answer matches one of four options",
+    "HTML output escaped during rendering",
+    "AI rubric quality report not available for this run"
+  ],
+  "qualityResult": null,
+  "qualityScore": null,
+  "qualityRubric": null,
+  "qualityCriticalIssues": [],
+  "editorialReviewRecommended": true
+}
