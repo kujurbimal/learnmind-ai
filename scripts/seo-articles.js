@@ -90,6 +90,6 @@ Use clear age-appropriate language, correct conventional educational material, p
   fs.writeFileSync(indexPath,JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),note:'AI-generated; automated structural checks passed. Editorial review is recommended.',articles},null,2)+'\n','utf8');
   fs.writeFileSync(path.join(OUT,'index.html'),renderIndex(articles,date),'utf8');
   const urls=articles.map(a=>'  <url><loc>https://learnmind-ai.study/articles/'+esc(a.url)+'</loc><lastmod>'+esc(a.publishedAt)+'</lastmod></url>').join('\n');
-  fs.writeFileSync(path.join(OUT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,'utf8');
+  fs.writeFileSync(path.join(ROOT,'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://learnmind-ai.study/</loc></url><url><loc>https://learnmind-ai.study/student-portal.html</loc></url><url><loc>https://learnmind-ai.study/articles/</loc></url>\n${urls}\n</urlset>\n`,'utf8');
   console.log('Published article candidate:',slug,'| QA passed | library size:',articles.length);
 })().catch(e=>{console.error('SEO article pipeline failed:',e.message);process.exit(1);});
