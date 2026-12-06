@@ -73,4 +73,14 @@ jobs:
           git add index.html content/ || true
           git diff --staged --quiet && echo "No changes" && exit 0
           git commit -m "AI pipeline content update"
-          git push
+          # Reconcile with commits that landed after checkout, then retry push.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..." >&2
+          done
+          echo "Unable to publish after 3 attempts." >&2
+          exit 1
