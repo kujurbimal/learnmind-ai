@@ -263,6 +263,7 @@ body{font-family:var(--font-body);background:var(--navy);color:var(--text);min-h
 
 <div class="toast" id="toast"></div>
 
+<script type="module" src="js/quiz-cloud-progress.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
@@ -285,6 +286,7 @@ function boot() {
 }
 
 const ready = boot();
+if (ready) { window.learnMindFirebaseAuth = AUTH; window.learnMindFirebaseDb = DB; }
 
 window.login = async () => {
   const email = document.getElementById('sEmail').value.trim();
@@ -433,13 +435,19 @@ function renderProfile() {
     const uid = localStorage.getItem('lm_current_student') || 'guest';
     progress = JSON.parse(localStorage.getItem('lm_quiz_progress_'+uid)||'{}');
   } catch(e) { console.warn('Progress storage unavailable',e); }
-  document.getElementById('progItems').innerHTML = courses.slice(0,5).map(course=>{
-    const completed = Object.values(progress).filter(item=>item.course===course && item.completedAt).length;
-    const courseLessons = mats.filter(m=>m.course===course && m.type==='notes' && String(m.id||'').startsWith('202')).length;
-    const total = Math.max(courseLessons,completed);
-    const pct = total ? Math.min(100,Math.round(completed/total*100)) : 0;
-    return `<div class="prog-item"><div class="prog-lbl">${course}</div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><div class="prog-pct">${pct}%</div></div>`;
-  }).join('') || '<div style="color:var(--muted);font-size:.85rem">No courses available yet</div>';
+  const render = records => {
+    const combined = {...progress};
+    (records||[]).forEach(item=>{ if(item && item.title) combined[item.title]=item; });
+    document.getElementById('progItems').innerHTML = courses.slice(0,5).map(course=>{
+      const completed = Object.values(combined).filter(item=>item.course===course && item.completedAt).length;
+      const courseLessons = mats.filter(m=>m.course===course && m.type==='notes' && String(m.id||'').startsWith('202')).length;
+      const total = Math.max(courseLessons,completed);
+      const pct = total ? Math.min(100,Math.round(completed/total*100)) : 0;
+      return `<div class="prog-item"><div class="prog-lbl">${course}</div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><div class="prog-pct">${pct}% <span title="${completed} quiz completions">(${completed})</span></div></div>`;
+    }).join('') || '<div style="color:var(--muted);font-size:.85rem">No courses available yet</div>';
+  };
+  render([]);
+  if(typeof window.learnMindLoadQuizProgress==='function') window.learnMindLoadQuizProgress().then(render).catch(error=>console.warn('Cloud progress unavailable',error));
 }
 
 window.setFilter = (t,btn) => { filt=t; document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderHome(); };
