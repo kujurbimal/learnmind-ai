@@ -84,11 +84,23 @@ function renderLesson(data, topic, slug, date) {
 Return ONLY valid JSON with keys: title, course, grade, description, learningObjectives (3–5 strings), lessonSections (3–6 objects with heading and body), quiz (exactly 5 objects with question, options (exactly 4 distinct strings), correctAnswer (exactly matching one option), explanation).
 Write original instructional explanations, clear examples, accessible language, and accurate conventional curriculum material. Do not fabricate citations, statistics, quotations, or claims about the platform. Avoid unsafe instructions and personal data. Do not use HTML or markdown in JSON strings. Ensure answer keys are correct and explanations teach the concept.`;
   const response = await client.messages.create({
-    model: MODEL, max_tokens: 4000,
+    model: MODEL, max_tokens: 8000,
     messages: [{ role: 'user', content: prompt }]
   });
-  const text = response.content.find(b => b.type === 'text')?.text || '';
-  const parsed = JSON.parse(text.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'').trim());
+  const rawText = response.content.find(b => b.type === 'text')?.text || '';
+  if (response.stop_reason === 'max_tokens') {
+    console.error('Model output reached its token limit; increase max_tokens or shorten lesson output.');
+    process.exit(1);
+  }
+  const cleanedText = rawText.replace(/^\`\`\`(?:json)?\\s*/,'').replace(/\\s*\`\`\`$/,'').trim();
+  let parsed;
+  try {
+    parsed = JSON.parse(cleanedText);
+  } catch (parseError) {
+    console.error('Model returned incomplete/invalid JSON:', parseError.message);
+    console.error('Output length:', cleanedText.length, 'characters; stop reason:', response.stop_reason);
+    process.exit(1);
+  }
   const errors = validate(parsed);
   if (errors.length) {
     console.error('Content validation failed:', errors.join('; '));
