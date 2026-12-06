@@ -14,6 +14,15 @@ try {
 } catch {}
 
 const outcome = process.env.GENERATION_OUTCOME || 'unknown';
+let quality = null;
+try {
+  const qualityPath = path.join(root, 'content', 'lessons', 'quality-report.json');
+  const candidate = JSON.parse(fs.readFileSync(qualityPath, 'utf8'));
+  const reviewedAt = Date.parse(candidate.reviewedAt || '');
+  // Only include a report from this run; ignore stale reports left by earlier runs.
+  if (Number.isFinite(reviewedAt) && Date.now() - reviewedAt <= 20 * 60 * 1000) quality = candidate;
+} catch {}
+
 const report = {
   workflow: 'Autonomous Education Content',
   outcome,
@@ -28,8 +37,13 @@ const report = {
     'Lesson sections length and count validated',
     'Five-question quiz structure validated',
     'Each quiz answer matches one of four options',
-    'HTML output escaped during rendering'
+    'HTML output escaped during rendering',
+    ...(quality ? ['AI rubric quality review: ' + quality.result.toUpperCase(), 'AI quality score: ' + quality.averageScore + '/5', 'Critical issues flagged: ' + quality.criticalIssues.length, 'Quality gate: average >= 4.0, each category >= 3, zero critical issues'] : ['AI rubric quality report not available for this run'])
   ],
+  qualityResult: quality?.result || null,
+  qualityScore: quality?.averageScore ?? null,
+  qualityRubric: quality?.scores || null,
+  qualityCriticalIssues: quality?.criticalIssues || [],
   editorialReviewRecommended: true
 };
 fs.mkdirSync(path.dirname(reportPath), { recursive: true });
