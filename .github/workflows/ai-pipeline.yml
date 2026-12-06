@@ -25,6 +25,10 @@ on:
     paths:
       - 'content-config.json'
 
+concurrency:
+  group: learnmind-ai-main-publishing
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
