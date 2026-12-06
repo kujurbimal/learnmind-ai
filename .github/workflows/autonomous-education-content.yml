@@ -2,6 +2,17 @@ name: Autonomous Education Content
 
 on:
   workflow_dispatch:
+    inputs:
+      batch_size:
+        description: 'How many lessons to attempt (1–6; sequential generation is cost-controlled)'
+        required: false
+        default: '4'
+        type: choice
+        options:
+          - '1'
+          - '2'
+          - '4'
+          - '6'
   schedule:
     # Weekly Sunday at 02:00 UTC (07:30 IST)
     - cron: '0 2 * * 0'
@@ -20,6 +31,7 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ANTHROPIC_MODEL: claude-sonnet-5-5
+      BATCH_SIZE: ${{ github.event.inputs.batch_size || '4' }}
       RUN_NUMBER: ${{ github.run_number }}
       RUN_ID: ${{ github.run_id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
