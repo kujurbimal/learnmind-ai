@@ -58,6 +58,46 @@ function validate(data) {
   });
   return errors;
 }
+async function reviewQuality(data, topic) {
+  const reviewPrompt = `You are an independent educational quality reviewer. Review this proposed lesson for LearnMind AI.
+Evaluate: factual/conceptual accuracy, grade-level appropriateness, alignment to learning objectives, instructional clarity/examples, quiz correctness and ambiguity, and quality of explanations.
+Return ONLY valid JSON with:
+{
+  "scores": {
+    "accuracy": 1-5,
+    "gradeAppropriateness": 1-5,
+    "objectiveAlignment": 1-5,
+    "clarityAndExamples": 1-5,
+    "quizCorrectness": 1-5,
+    "explanationQuality": 1-5
+  },
+  "criticalIssues": ["specific material errors or learner-harming issues; empty if none"],
+  "improvementNotes": ["brief concrete notes; may be empty"],
+  "summary": "one concise sentence"
+}
+Use integer scores. 5=excellent, 4=strong, 3=adequate but needs improvement, 2=weak, 1=seriously flawed. Flag factual errors, incorrect answer keys, misleading explanations, or unsuitable material as critical. Be conservative and do not infer correctness from confident wording.
+LESSON JSON:
+${JSON.stringify({title:data.title,course:topic.course,grade:topic.grade,description:data.description,learningObjectives:data.learningObjectives,lessonSections:data.lessonSections,quiz:data.quiz})}`;
+  const response = await client.messages.create({
+    model: MODEL, max_tokens: 1800,
+    messages: [{ role: 'user', content: reviewPrompt }]
+  });
+  const raw = response.content.find(b => b.type === 'text')?.text || '';
+  if (response.stop_reason === 'max_tokens') throw new Error('Quality review reached token limit.');
+  const cleaned = raw.trim().replaceAll('```json', '').replaceAll('```', '').trim();
+  const review = JSON.parse(cleaned);
+  const keys = ['accuracy','gradeAppropriateness','objectiveAlignment','clarityAndExamples','quizCorrectness','explanationQuality'];
+  if (!review.scores || keys.some(k => !Number.isInteger(review.scores[k]) || review.scores[k] < 1 || review.scores[k] > 5) ||
+      !Array.isArray(review.criticalIssues) || !Array.isArray(review.improvementNotes) || typeof review.summary !== 'string') {
+    throw new Error('Quality review returned invalid rubric structure.');
+  }
+  const average = Number((keys.reduce((sum,k)=>sum+review.scores[k],0)/keys.length).toFixed(2));
+  const passed = average >= 4 && keys.every(k => review.scores[k] >= 3) && review.criticalIssues.length === 0;
+  return { reviewerModel: MODEL, scores: review.scores, averageScore: average, criticalIssues: review.criticalIssues,
+    improvementNotes: review.improvementNotes, summary: review.summary, threshold: 'average >= 4.0; every rubric category >= 3; zero critical issues',
+    result: passed ? 'passed' : 'needs-review', reviewedAt: new Date().toISOString() };
+}
+
 function renderLesson(data, topic, slug, date) {
   const objectives = data.learningObjectives.map(x => '<li>' + escapeHtml(x) + '</li>').join('\n');
   const sections = data.lessonSections.map(s =>
@@ -106,12 +146,19 @@ Write original instructional explanations, clear examples, accessible language, 
     console.error('Content validation failed:', errors.join('; '));
     process.exit(1);
   }
+  const qualityReport = await reviewQuality(parsed, topic);
+  fs.writeFileSync(path.join(OUT, 'quality-report.json'), JSON.stringify({ lessonTitle: parsed.title, topic: topic.topic, grade: topic.grade, ...qualityReport }, null, 2) + '\\n', 'utf8');
+  console.log('AI quality review:', qualityReport.result, '| score:', qualityReport.averageScore, '| critical issues:', qualityReport.criticalIssues.length);
+  if (qualityReport.result !== 'passed') {
+    console.error('Quality threshold not met; lesson will not be published.');
+    process.exit(1);
+  }
   const slug = date + '-' + slugify(parsed.title);
   const record = {
     id: slug, slug, title: parsed.title, course: topic.course, grade: topic.grade,
     desc: parsed.description, type: 'notes', access: 'all',
     uploadedAt: new Date().toISOString(), downloadURL: 'content/lessons/' + slug + '.html',
-    qaStatus: 'passed-structural-checks', source: 'automated-ai-generation'
+    qaStatus: 'passed-ai-quality-and-structural-checks', qualityScore: qualityReport.averageScore, qualityRubric: qualityReport.scores, source: 'automated-ai-generation'
   };
   const lessonPath = path.join(OUT, slug + '.html');
   fs.writeFileSync(lessonPath, renderLesson(parsed, topic, slug, date), 'utf8');
