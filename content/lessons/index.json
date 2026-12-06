@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T10:14:03.212Z",
+  "generatedAt": "2026-12-06T11:42:52.696Z",
   "note": "AI generated; structural QA passed. Educator review is recommended.",
   "lessons": [
     {
@@ -9,12 +9,21 @@
       "title": "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
       "course": "Mathematics",
       "grade": "Grades 6–8",
-      "desc": "Students connect fractions, ratios, rates, and proportions as different ways of describing multiplicative relationships. They learn to find equivalent fractions and ratios, calculate unit rates, solve proportion problems with ratio tables and scaling, and tell proportional situations apart from non-proportional ones.",
+      "desc": "Students connect fractions, ratios, rates, and proportions as different ways to compare quantities. They learn to write and simplify ratios, find unit rates, solve proportions using scale factors and equations, and decide whether a relationship is proportional.",
       "type": "notes",
       "access": "all",
-      "uploadedAt": "2026-12-06T10:14:03.212Z",
+      "uploadedAt": "2026-12-06T11:42:52.695Z",
       "downloadURL": "content/lessons/2026-12-06-fractions-ratios-and-proportional-reasoning-comparing-quantities.html",
-      "qaStatus": "passed-structural-checks",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.33,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 4,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 5,
+        "quizCorrectness": 4,
+        "explanationQuality": 4
+      },
       "source": "automated-ai-generation"
     }
   ]

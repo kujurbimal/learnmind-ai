@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
+  "topic": "Fractions, ratios, and proportional reasoning",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 4,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 4,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.33,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "Quiz Q5 option D (5/8 = 3/5) does not compare 5/8 and 2/3 as the stem asks, so it is a weak, mismatched distractor. Replace it with something like '5/8 is equal to 10/16 but greater than 2/3'.",
+    "The Q3 explanation refers to 9 cups of water, which is not an answer option. The distractor 17 is not tied to any clear misconception. Make the distractors match the common errors, such as 5 + 4 = 9, so the explanation addresses the choices a student might make.",
+    "No quiz item assesses the objective on fractions as division, the unit-rate comparison of prices or speeds, or the use of an equation or proportion. Add items such as a better-buy comparison, or a proportion like 2/3 = 10/x.",
+    "Section 6 (percents and maps) goes beyond the stated learning objectives. Add a matching objective or trim the section. Also add a short worked example of graph or table testing, or a graph image.",
+    "The Q4 explanation covers only the first and second tables. Briefly say why tables 3 and 4 fail, for example because 3/2 ≠ 4/4, or because additive change is not proportional.",
+    "The 6–8 grade band is broad. Consider labeling which parts are grade 6 and which are grade 7, such as the constant of proportionality and graphs through the origin."
+  ],
+  "summary": "The lesson is mathematically accurate and clearly written with correct answer keys, but it needs minor quiz distractor fixes and broader assessment coverage of the objectives.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-06T11:42:52.694Z"
+}

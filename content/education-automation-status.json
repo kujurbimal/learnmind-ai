@@ -1,23 +1,33 @@
 {
   "workflow": "Autonomous Education Content",
-  "outcome": "failure",
-  "runNumber": "6",
-  "runId": "47644580946",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47644580946",
-  "generatedAt": "2026-12-06T11:35:52.611Z",
+  "outcome": "success",
+  "runNumber": "8",
+  "runId": "47645189837",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47645189837",
+  "generatedAt": "2026-12-06T11:42:52.728Z",
   "lessonLibraryCount": 1,
-  "feedGeneratedAt": "2026-12-06T10:14:03.212Z",
+  "feedGeneratedAt": "2026-12-06T11:42:52.696Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
     "Five-question quiz structure validated",
     "Each quiz answer matches one of four options",
     "HTML output escaped during rendering",
-    "AI rubric quality report not available for this run"
+    "AI rubric quality review: PASSED",
+    "AI quality score: 4.33/5",
+    "Critical issues flagged: 0",
+    "Quality gate: average >= 4.0, each category >= 3, zero critical issues"
   ],
-  "qualityResult": null,
-  "qualityScore": null,
-  "qualityRubric": null,
+  "qualityResult": "passed",
+  "qualityScore": 4.33,
+  "qualityRubric": {
+    "accuracy": 5,
+    "gradeAppropriateness": 4,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 4,
+    "explanationQuality": 4
+  },
   "qualityCriticalIssues": [],
   "editorialReviewRecommended": true
 }
