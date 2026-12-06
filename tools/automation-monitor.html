@@ -67,5 +67,22 @@ async function loadStatus(){
  const lesson=lessons[0];showLatest('latestLesson',lesson,lesson?'../'+lesson.downloadURL:'#',lesson?[lesson.course,lesson.grade,lesson.uploadedAt].filter(Boolean).join(' · '):'');
  }catch(e){byId('articleOutcome').textContent='UNAVAILABLE';byId('lessonOutcome').textContent='UNAVAILABLE';byId('articleRun').textContent='Status fetch failed: '+e.message;}
 }
-byId('refresh').addEventListener('click',loadStatus);loadStatus();
+const refreshButton=byId('refresh');
+refreshButton.addEventListener('click',async()=>{
+  refreshButton.disabled=true;
+  refreshButton.textContent='Refreshing…';
+  refreshButton.setAttribute('aria-busy','true');
+  try {
+    await loadStatus();
+    refreshButton.textContent='Status refreshed';
+  } catch (error) {
+    refreshButton.textContent='Refresh failed';
+    byId('articleRun').textContent='Refresh error: '+error.message;
+    byId('lessonRun').textContent='Refresh error: '+error.message;
+  } finally {
+    refreshButton.disabled=false;
+    refreshButton.removeAttribute('aria-busy');
+  }
+});
+loadStatus();
 </script></body></html>
