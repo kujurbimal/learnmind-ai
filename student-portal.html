@@ -303,7 +303,7 @@ window.login = async () => {
   }
 };
 
-window.logout = async () => { await signOut(AUTH); };
+window.logout = async () => { try { localStorage.removeItem('lm_current_student'); } catch {} await signOut(AUTH); };
 
 if (ready) {
   onAuthStateChanged(AUTH, async user => {
@@ -323,6 +323,7 @@ if (ready) {
 
 async function loadStudent(user) {
   try {
+    localStorage.setItem('lm_current_student', user.uid);
     const snap = await getDoc(doc(DB,'students',user.uid));
     student = snap.exists() ? { uid:user.uid, email:user.email, ...snap.data() } : { uid:user.uid, email:user.email, name:user.email.split('@')[0], plan:'basic', color:'#4f6ef7' };
     const fn = student.name.split(' ')[0];
@@ -427,9 +428,17 @@ function renderDocs() {
 
 function renderProfile() {
   const courses = [...new Set(mats.map(m=>m.course))];
-  document.getElementById('progItems').innerHTML = courses.slice(0,5).map(c=>{
-    const p = Math.floor(Math.random()*70)+15;
-    return `<div class="prog-item"><div class="prog-lbl">${c}</div><div class="prog-bar"><div class="prog-fill" style="width:${p}%"></div></div><div class="prog-pct">${p}%</div></div>`;
+  let progress = {};
+  try {
+    const uid = localStorage.getItem('lm_current_student') || 'guest';
+    progress = JSON.parse(localStorage.getItem('lm_quiz_progress_'+uid)||'{}');
+  } catch(e) { console.warn('Progress storage unavailable',e); }
+  document.getElementById('progItems').innerHTML = courses.slice(0,5).map(course=>{
+    const completed = Object.values(progress).filter(item=>item.course===course && item.completedAt).length;
+    const courseLessons = mats.filter(m=>m.course===course && m.type==='notes' && String(m.id||'').startsWith('202')).length;
+    const total = Math.max(courseLessons,completed);
+    const pct = total ? Math.min(100,Math.round(completed/total*100)) : 0;
+    return `<div class="prog-item"><div class="prog-lbl">${course}</div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><div class="prog-pct">${pct}%</div></div>`;
   }).join('') || '<div style="color:var(--muted);font-size:.85rem">No courses available yet</div>';
 }
 
