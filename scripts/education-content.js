@@ -92,7 +92,7 @@ Write original instructional explanations, clear examples, accessible language, 
     console.error('Model output reached its token limit; increase max_tokens or shorten lesson output.');
     process.exit(1);
   }
-  const cleanedText = rawText.replace(/^\`\`\`(?:json)?\\s*/,'').replace(/\\s*\`\`\`$/,'').trim();
+  const cleanedText = rawText.trim().replaceAll('```json', '').replaceAll('```', '').trim();
   let parsed;
   try {
     parsed = JSON.parse(cleanedText);
