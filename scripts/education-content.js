@@ -147,7 +147,7 @@ Write original instructional explanations, clear examples, accessible language, 
     process.exit(1);
   }
   const qualityReport = await reviewQuality(parsed, topic);
-  fs.writeFileSync(path.join(OUT, 'quality-report.json'), JSON.stringify({ lessonTitle: parsed.title, topic: topic.topic, grade: topic.grade, ...qualityReport }, null, 2) + '\\n', 'utf8');
+  fs.writeFileSync(path.join(OUT, 'quality-report.json'), JSON.stringify({ lessonTitle: parsed.title, topic: topic.topic, grade: topic.grade, ...qualityReport }, null, 2) + '\n', 'utf8');
   console.log('AI quality review:', qualityReport.result, '| score:', qualityReport.averageScore, '| critical issues:', qualityReport.criticalIssues.length);
   if (qualityReport.result !== 'passed') {
     console.error('Quality threshold not met; lesson will not be published.');
