@@ -1,0 +1,53 @@
+name: Autonomous SEO Articles
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly Sunday at 03:00 UTC (08:30 IST)
+    - cron: '0 3 * * 0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autonomous-seo-articles
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_MODEL: claude-sonnet-5-5
+      GENERATION_OUTCOME: failure
+      RUN_NUMBER: ${{ github.run_number }}
+      RUN_ID: ${{ github.run_id }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install AI SDK
+        run: cd scripts && npm install --no-audit --no-fund
+      - name: Generate article and validate
+        id: generate
+        run: node scripts/seo-articles.js
+      - name: Record automation status and publish static article library
+        if: always()
+        env:
+          GENERATION_OUTCOME: ${{ steps.generate.outcome }}
+        run: |
+          node scripts/write-automation-status.js
+          git config user.name "LearnMind AI Content Bot"
+          git config user.email "bot@learnmind-ai.study"
+          git add articles/ content/automation-status.json
+          if git diff --cached --quiet; then
+            echo "No generated content/status changes."
+            exit 0
+          fi
+          git commit -m "chore: update automated SEO article library and status"
+          git push
