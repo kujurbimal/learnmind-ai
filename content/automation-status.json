@@ -1,1 +1,17 @@
-{"workflow":"Autonomous SEO Articles","outcome":"not-run","generatedAt":null,"articleLibraryCount":0,"checks":[],"editorialReviewRecommended":true}
+{
+  "workflow": "Autonomous SEO Articles",
+  "outcome": "success",
+  "runNumber": "1",
+  "runId": "47639934517",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47639934517",
+  "generatedAt": "2026-12-06T10:43:34.987Z",
+  "articleLibraryCount": 1,
+  "checks": [
+    "Required fields validated",
+    "Article sections validated",
+    "FAQ entries validated",
+    "HTML escaped during rendering",
+    "SEO metadata and JSON-LD emitted"
+  ],
+  "editorialReviewRecommended": true
+}

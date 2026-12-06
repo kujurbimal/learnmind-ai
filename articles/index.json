@@ -1,1 +1,27 @@
-{"schemaVersion":1,"generatedAt":null,"note":"No articles have been generated yet.","articles":[]}
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-06T10:43:34.949Z",
+  "note": "AI-generated; automated structural checks passed. Editorial review is recommended.",
+  "articles": [
+    {
+      "slug": "2026-12-06-algorithms-flowcharts-and-pseudocode-a-beginner-s-guide-for-students",
+      "title": "Algorithms, Flowcharts, and Pseudocode: A Beginner's Guide for Students",
+      "excerpt": "An algorithm is a clear set of steps for solving a problem. This guide explains how flowcharts and pseudocode help you plan those steps before you write real code, using everyday examples and a simple method you can practice.",
+      "category": "Computer Science",
+      "audience": "Grades 6–10",
+      "keywords": [
+        "algorithms for beginners",
+        "what is an algorithm",
+        "flowchart symbols",
+        "pseudocode examples",
+        "computational thinking",
+        "programming basics for students",
+        "how to write pseudocode",
+        "decision and loops"
+      ],
+      "publishedAt": "2026-12-06",
+      "url": "2026-12-06-algorithms-flowcharts-and-pseudocode-a-beginner-s-guide-for-students.html",
+      "qaStatus": "passed-structural-checks"
+    }
+  ]
+}
