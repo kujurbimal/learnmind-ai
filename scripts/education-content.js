@@ -1,0 +1,122 @@
+'use strict';
+
+const Anthropic = require('@anthropic-ai/sdk');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const OUT = path.join(ROOT, 'content', 'lessons');
+const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514';
+const apiKey = process.env.ANTHROPIC_API_KEY;
+if (!apiKey) {
+  console.error('Missing ANTHROPIC_API_KEY GitHub Actions secret.');
+  process.exit(1);
+}
+const client = new Anthropic({ apiKey });
+
+const TOPICS = [
+  { course: 'Mathematics', grade: 'Grades 6–8', topic: 'Fractions, ratios, and proportional reasoning' },
+  { course: 'Science', grade: 'Grades 6–8', topic: 'The water cycle and conservation of water' },
+  { course: 'Mathematics', grade: 'Grades 9–10', topic: 'Linear equations and interpreting slope' },
+  { course: 'Science', grade: 'Grades 9–10', topic: 'Cells, organelles, and how cells function' },
+  { course: 'English', grade: 'Grades 6–8', topic: 'Reading comprehension: main idea and supporting evidence' },
+  { course: 'Computer Science', grade: 'Grades 9–10', topic: 'Algorithms, sequencing, and simple pseudocode' },
+  { course: 'Mathematics', grade: 'Grades 9–10', topic: 'Pythagorean theorem and right triangles' },
+  { course: 'Science', grade: 'Grades 6–8', topic: 'Forces, motion, and Newton’s laws at an introductory level' },
+  { course: 'English', grade: 'Grades 9–10', topic: 'Writing a clear paragraph with a claim and evidence' },
+  { course: 'Computer Science', grade: 'Grades 6–8', topic: 'Variables, data types, and beginner-friendly examples' }
+];
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[ch]));
+}
+function slugify(value) {
+  return value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
+}
+function validate(data) {
+  const errors = [];
+  for (const key of ['title','course','grade','description']) {
+    if (typeof data[key] !== 'string' || data[key].trim().length < 8) errors.push(key + ' is missing/too short');
+  }
+  if (!Array.isArray(data.learningObjectives) || data.learningObjectives.length < 3 || data.learningObjectives.length > 5) errors.push('learningObjectives must contain 3–5 items');
+  if (!Array.isArray(data.lessonSections) || data.lessonSections.length < 3 || data.lessonSections.length > 6) errors.push('lessonSections must contain 3–6 sections');
+  if (!Array.isArray(data.quiz) || data.quiz.length !== 5) errors.push('quiz must contain exactly 5 questions');
+  if (Array.isArray(data.lessonSections)) data.lessonSections.forEach((s,i) => {
+    if (!s || typeof s.heading !== 'string' || s.heading.length < 3 || typeof s.body !== 'string' || s.body.length < 100) errors.push('lesson section ' + (i+1) + ' is incomplete');
+  });
+  if (Array.isArray(data.quiz)) data.quiz.forEach((q,i) => {
+    if (!q || typeof q.question !== 'string' || q.question.length < 12 ||
+        !Array.isArray(q.options) || q.options.length !== 4 ||
+        !q.options.every(o => typeof o === 'string' && o.length > 0) ||
+        new Set(q.options).size !== 4 ||
+        !q.options.includes(q.correctAnswer) ||
+        typeof q.explanation !== 'string' || q.explanation.length < 20) {
+      errors.push('quiz question ' + (i+1) + ' failed validation');
+    }
+  });
+  return errors;
+}
+function renderLesson(data, topic, slug, date) {
+  const objectives = data.learningObjectives.map(x => '<li>' + escapeHtml(x) + '</li>').join('\n');
+  const sections = data.lessonSections.map(s =>
+    '<section><h2>' + escapeHtml(s.heading) + '</h2><p>' + escapeHtml(s.body).replace(/\n/g, '<br>') + '</p></section>'
+  ).join('\n');
+  const quiz = data.quiz.map((q,i) => '<article class="question"><h3>' + (i+1) + '. ' + escapeHtml(q.question) + '</h3><ol type="A">' +
+    q.options.map(o => '<li>' + escapeHtml(o) + '</li>').join('') +
+    '</ol><details><summary>Reveal answer and explanation</summary><p><strong>Answer:</strong> ' +
+    escapeHtml(q.correctAnswer) + '</p><p>' + escapeHtml(q.explanation) + '</p></details></article>').join('\n');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(data.title)} | LearnMind AI</title><meta name="description" content="${escapeHtml(data.description)}">
+<style>body{font:17px/1.7 system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#182033}header{background:#eef2ff;padding:1.5rem;border-radius:16px}h1{line-height:1.2}section,.question{padding:1rem 0;border-bottom:1px solid #ddd}li{margin:.4rem 0}details{background:#f5f7fb;padding:.8rem;border-radius:8px}small{color:#586174}.back{display:inline-block;margin:1rem 0}</style></head><body>
+<a class="back" href="../../student-portal.html">← Back to Student Portal</a><header><small>LearnMind AI · ${escapeHtml(topic.course)} · ${escapeHtml(topic.grade)} · ${escapeHtml(date)}</small><h1>${escapeHtml(data.title)}</h1><p>${escapeHtml(data.description)}</p></header>
+<section><h2>Learning objectives</h2><ul>${objectives}</ul></section>${sections}<section><h2>Practice quiz</h2><p>Try each question before revealing the answer.</p>${quiz}</section>
+<footer><small>AI-generated educational material. Basic automated checks were applied; learners and educators should verify important facts with trusted curriculum resources.</small></footer></body></html>`;
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const week = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+  const topic = TOPICS[week % TOPICS.length];
+  const date = new Date().toISOString().slice(0,10);
+  const prompt = `Create one well-structured, age-appropriate educational lesson for LearnMind AI. Topic: ${topic.topic}. Course: ${topic.course}. Grade: ${topic.grade}. Date context: ${date}.
+Return ONLY valid JSON with keys: title, course, grade, description, learningObjectives (3–5 strings), lessonSections (3–6 objects with heading and body), quiz (exactly 5 objects with question, options (exactly 4 distinct strings), correctAnswer (exactly matching one option), explanation).
+Write original instructional explanations, clear examples, accessible language, and accurate conventional curriculum material. Do not fabricate citations, statistics, quotations, or claims about the platform. Avoid unsafe instructions and personal data. Do not use HTML or markdown in JSON strings. Ensure answer keys are correct and explanations teach the concept.`;
+  const response = await client.messages.create({
+    model: MODEL, max_tokens: 4000,
+    messages: [{ role: 'user', content: prompt }]
+  });
+  const text = response.content.find(b => b.type === 'text')?.text || '';
+  const parsed = JSON.parse(text.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'').trim());
+  const errors = validate(parsed);
+  if (errors.length) {
+    console.error('Content validation failed:', errors.join('; '));
+    process.exit(1);
+  }
+  const slug = date + '-' + slugify(parsed.title);
+  const record = {
+    id: slug, slug, title: parsed.title, course: topic.course, grade: topic.grade,
+    desc: parsed.description, type: 'notes', access: 'all',
+    uploadedAt: new Date().toISOString(), downloadURL: 'content/lessons/' + slug + '.html',
+    qaStatus: 'passed-structural-checks', source: 'automated-ai-generation'
+  };
+  const lessonPath = path.join(OUT, slug + '.html');
+  fs.writeFileSync(lessonPath, renderLesson(parsed, topic, slug, date), 'utf8');
+
+  const indexPath = path.join(OUT, 'index.json');
+  let previous = [];
+  if (fs.existsSync(indexPath)) {
+    try { previous = JSON.parse(fs.readFileSync(indexPath, 'utf8')).lessons || []; } catch {}
+  }
+  const lessons = [record, ...previous.filter(x => x.slug !== slug)].slice(0, 100);
+  fs.writeFileSync(indexPath, JSON.stringify({
+    schemaVersion: 1, generatedAt: new Date().toISOString(),
+    note: 'AI generated; structural QA passed. Educator review is recommended.',
+    lessons
+  }, null, 2) + '\n', 'utf8');
+  console.log('Generated lesson:', slug, '| Structural checks passed | Feed count:', lessons.length);
+})().catch(err => {
+  console.error('Education content pipeline failed:', err.message);
+  process.exit(1);
+});

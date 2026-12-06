@@ -23,7 +23,7 @@ if (!apiKey) {
   console.error('Add it as a GitHub Secret: Settings → Secrets → ANTHROPIC_API_KEY');
   process.exit(1);
 }
-console.log('API key found: sk-ant-...' + apiKey.slice(-4));
+console.log('API key found: value hidden');
 
 const client = new Anthropic({ apiKey });
 

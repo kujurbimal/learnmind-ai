@@ -342,6 +342,25 @@ async function loadMaterials() {
     const snap = await getDocs(query(collection(DB,'materials'), orderBy('uploadedAt','desc')));
     mats = snap.docs.map(d => ({id:d.id,...d.data()}));
 
+    // Merge GitHub Actions-published static AI lessons into Firebase course materials.
+    try {
+      const feedResponse = await fetch('content/lessons/index.json', { cache: 'no-store' });
+      if (feedResponse.ok) {
+        const feed = await feedResponse.json();
+        const staticLessons = Array.isArray(feed.lessons) ? feed.lessons : [];
+        const validLessons = staticLessons.filter(m =>
+          m && typeof m.id === 'string' && typeof m.title === 'string' &&
+          typeof m.course === 'string' && typeof m.downloadURL === 'string' &&
+          m.qaStatus === 'passed-structural-checks'
+        );
+        const existingIds = new Set(mats.map(m => m.id));
+        mats = [...mats, ...validLessons.filter(m => !existingIds.has(m.id))];
+        mats.sort((a,b) => new Date(b.uploadedAt || 0) - new Date(a.uploadedAt || 0));
+      }
+    } catch (feedError) {
+      console.warn('LearnMind AI lesson feed is unavailable.', feedError);
+    }
+
     const total  = mats.length;
     const videos = mats.filter(m=>m.type==='video').length;
     const docs   = mats.filter(m=>m.type!=='video').length;
