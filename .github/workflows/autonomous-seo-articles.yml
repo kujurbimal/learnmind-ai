@@ -44,7 +44,7 @@ jobs:
           node scripts/write-automation-status.js
           git config user.name "LearnMind AI Content Bot"
           git config user.email "bot@learnmind-ai.study"
-          git add articles/ content/automation-status.json
+          git add articles/ content/automation-status.json sitemap.xml
           if git diff --cached --quiet; then
             echo "No generated content/status changes."
             exit 0
