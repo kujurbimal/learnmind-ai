@@ -44,8 +44,8 @@ function setChecks(id,status,feed){
  let review=status?.editorialReviewRecommended;
  if(!Array.isArray(checks)||checks.length===0){
    const latest=Array.isArray(feed?.lessons)?feed.lessons[0]:null;
-   if(latest?.qaStatus==='passed-structural-checks'){
-     checks=['Latest lesson feed entry is marked passed-structural-checks','Detailed workflow validation report is not available in the published status file'];
+   if(['passed-structural-checks','passed-ai-quality-and-structural-checks'].includes(latest?.qaStatus)){
+     checks=[latest.qaStatus==='passed-ai-quality-and-structural-checks'?'Latest lesson passed AI quality and structural checks':'Latest lesson feed entry is marked passed-structural-checks', ...(Number.isFinite(latest?.qualityScore)?['AI quality score: '+latest.qualityScore+'/5']:[]), 'Detailed workflow validation report is not available in the published status file'];
      review=true;
    }else{
      checks=['No validation report or passed QA marker is available in the published feed'];
