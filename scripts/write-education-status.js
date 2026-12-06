@@ -18,9 +18,10 @@ let quality = null;
 try {
   const qualityPath = path.join(root, 'content', 'lessons', 'quality-report.json');
   const candidate = JSON.parse(fs.readFileSync(qualityPath, 'utf8'));
-  const reviewedAt = Date.parse(candidate.reviewedAt || '');
+  const reportTime = Date.parse(candidate.generatedAt || candidate.reviewedAt || '');
+  // The batch report uses generatedAt; per-lesson reports use reviewedAt.
   // Only include a report from this run; ignore stale reports left by earlier runs.
-  if (Number.isFinite(reviewedAt) && Date.now() - reviewedAt <= 20 * 60 * 1000) quality = candidate;
+  if (Number.isFinite(reportTime) && Date.now() - reportTime <= 20 * 60 * 1000) quality = candidate;
 } catch {}
 
 const report = {
@@ -38,9 +39,20 @@ const report = {
     'Five-question quiz structure validated',
     'Each quiz answer matches one of four options',
     'HTML output escaped during rendering',
-    ...(quality ? ['AI rubric quality review: ' + quality.result.toUpperCase(), 'AI quality score: ' + quality.averageScore + '/5', 'Critical issues flagged: ' + quality.criticalIssues.length, 'Quality gate: average >= 4.0, each category >= 3, zero critical issues'] : ['AI rubric quality report not available for this run'])
+    ...(quality ? [
+      'AI rubric quality review: ' + (quality.result || 'batch report').toUpperCase(),
+      ...(Number.isFinite(quality.averageScore) ? ['AI quality score: ' + quality.averageScore + '/5'] : []),
+      ...(Number.isFinite(quality.publishedCount) ? ['Lessons published this run: ' + quality.publishedCount] : []),
+      ...(Number.isFinite(quality.failedCount) ? ['Lessons failed or withheld: ' + quality.failedCount] : []),
+      ...(Array.isArray(quality.failures) ? ['Failure details recorded: ' + quality.failures.length] : []),
+      ...(Array.isArray(quality.criticalIssues) ? ['Critical issues flagged: ' + quality.criticalIssues.length] : []),
+      'Quality gate: average >= 4.0, each category >= 3, zero critical issues'
+    ] : ['AI rubric quality report not available for this run'])
   ],
-  qualityResult: quality?.result || null,
+  qualityResult: quality?.result || (quality ? 'batch-report-available' : null),
+  batchPublishedCount: Number.isFinite(quality?.publishedCount) ? quality.publishedCount : null,
+  batchFailedCount: Number.isFinite(quality?.failedCount) ? quality.failedCount : null,
+  batchFailures: Array.isArray(quality?.failures) ? quality.failures : [],
   qualityScore: quality?.averageScore ?? null,
   qualityRubric: quality?.scores || null,
   qualityCriticalIssues: quality?.criticalIssues || [],
