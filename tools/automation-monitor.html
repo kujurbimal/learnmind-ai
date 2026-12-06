@@ -50,13 +50,26 @@ function showLatest(containerId,record,href,meta){
  const p=document.createElement('p');p.className='small';p.textContent=meta;el.append(p);
  const desc=document.createElement('p');desc.textContent=record.excerpt||record.desc||'';el.append(desc);
 }
+async function getLatestEducationRun(){
+  const apiUrl='https://api.github.com/repos/kujurbimal/learnmind-ai/actions/workflows/autonomous-education-content.yml/runs?branch=main&per_page=1';
+  const response=await fetch(apiUrl,{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
+  if(!response.ok)throw new Error('GitHub Actions API returned HTTP '+response.status);
+  const payload=await response.json();
+  const run=payload.workflow_runs?.[0];
+  if(!run)return null;
+  const outcome=run.status==='completed'?(run.conclusion||'unknown'):run.status;
+  return {outcome,runNumber:run.run_number,generatedAt:run.updated_at||run.created_at,runUrl:run.html_url};
+}
 async function loadStatus(){
  try{
  const urls=['../content/automation-status.json','../content/education-automation-status.json','../articles/index.json','../content/lessons/index.json'];
  const results=await Promise.all(urls.map(url=>fetch(url+'?ts='+Date.now(),{cache:'no-store'})));
  const data=await Promise.all(results.map(async r=>r.ok?await r.json():null));
  const [articleStatus,lessonStatus,articleLib,lessonFeed]=data;
- setOutcome('articleOutcome',articleStatus,'articleRun');setOutcome('lessonOutcome',lessonStatus,'lessonRun');
+ let liveEducationStatus=null;
+ try{liveEducationStatus=await getLatestEducationRun();}catch(apiError){console.warn('Live education workflow status unavailable; using published status JSON.',apiError);}
+ setOutcome('articleOutcome',articleStatus,'articleRun');
+ setOutcome('lessonOutcome',liveEducationStatus||lessonStatus,'lessonRun');
  const articles=Array.isArray(articleLib?.articles)?articleLib.articles:[];
  const lessons=Array.isArray(lessonFeed?.lessons)?lessonFeed.lessons:[];
  byId('articleCount').textContent=articles.length;byId('lessonCount').textContent=lessons.length;
