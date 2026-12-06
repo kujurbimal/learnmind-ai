@@ -1,33 +1,49 @@
 {
   "workflow": "Autonomous Education Content",
   "outcome": "success",
-  "runNumber": "8",
-  "runId": "47645189837",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47645189837",
-  "generatedAt": "2026-12-06T11:42:52.728Z",
-  "lessonLibraryCount": 1,
-  "feedGeneratedAt": "2026-12-06T11:42:52.696Z",
+  "runNumber": "9",
+  "runId": "47649044397",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47649044397",
+  "generatedAt": "2026-12-06T12:25:58.107Z",
+  "lessonLibraryCount": 2,
+  "feedGeneratedAt": "2026-12-06T12:25:58.061Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
     "Five-question quiz structure validated",
     "Each quiz answer matches one of four options",
     "HTML output escaped during rendering",
-    "AI rubric quality review: PASSED",
-    "AI quality score: 4.33/5",
-    "Critical issues flagged: 0",
+    "AI rubric quality review: BATCH REPORT",
+    "Lessons published this run: 1",
+    "Lessons failed or withheld: 3",
+    "Failure details recorded: 3",
     "Quality gate: average >= 4.0, each category >= 3, zero critical issues"
   ],
-  "qualityResult": "passed",
-  "qualityScore": 4.33,
-  "qualityRubric": {
-    "accuracy": 5,
-    "gradeAppropriateness": 4,
-    "objectiveAlignment": 4,
-    "clarityAndExamples": 5,
-    "quizCorrectness": 4,
-    "explanationQuality": 4
-  },
+  "qualityResult": "batch-report-available",
+  "batchPublishedCount": 1,
+  "batchFailedCount": 3,
+  "batchFailures": [
+    {
+      "topic": "The water cycle and conservation of water",
+      "course": "Science",
+      "grade": "Grades 6–8",
+      "error": "Content validation failed: course is missing/too short"
+    },
+    {
+      "topic": "Cells, organelles, and how cells function",
+      "course": "Science",
+      "grade": "Grades 9–10",
+      "error": "Content validation failed: course is missing/too short"
+    },
+    {
+      "topic": "Reading comprehension: main idea and supporting evidence",
+      "course": "English",
+      "grade": "Grades 6–8",
+      "error": "Content validation failed: course is missing/too short"
+    }
+  ],
+  "qualityScore": null,
+  "qualityRubric": null,
   "qualityCriticalIssues": [],
   "editorialReviewRecommended": true
 }

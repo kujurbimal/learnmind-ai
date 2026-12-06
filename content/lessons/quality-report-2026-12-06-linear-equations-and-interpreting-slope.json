@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Linear Equations and Interpreting Slope",
+  "topic": "Linear equations and interpreting slope",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.5,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The gym example uses m for months while m also means slope in y = mx + b. The quiz explanation even says 'when m = 0'. Use a different letter, such as n or t, to avoid confusion.",
+    "No quiz item covers the first objective (identifying a linear equation, e.g., recognizing y = x^2 as nonlinear). Add one.",
+    "Add a quiz item or example that calculates a negative slope from two points, and one on zero slope. Currently only a positive slope is calculated from points.",
+    "Include a worked example that finds the slope and y-intercept from an equation not already in y = mx + b form, such as 3x + 4y = 12. The lesson calls this linear but never rearranges it.",
+    "Add a short note that x = 4 is linear but cannot be written in slope-intercept form. The lesson's 'vertical line is not a function' remark may be a stretch for some Grade 9 learners, so link it to the vertical line test.",
+    "The common-mistakes paragraph is brief. It would help to show a concrete wrong-order example for the slope formula, and to give a sign error example for b.",
+    "Quiz distractors are mostly plausible. Some, like 'The number of months in a year', are weak, so use more diagnostic distractors, such as confusing slope with the intercept."
+  ],
+  "summary": "The lesson is mathematically accurate, grade-appropriate, and has a correct quiz key, but it has minor notation confusion (m for months vs. slope) and incomplete quiz coverage of the objectives.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-06T12:25:05.034Z"
+}
