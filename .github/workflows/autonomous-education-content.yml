@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -43,6 +45,7 @@ jobs:
       - name: Publish lesson feed and automation status
         if: always()
         run: |
+          set -e
           git config user.name "LearnMind AI Content Bot"
           git config user.email "bot@learnmind-ai.study"
           git add content/lessons/ content/education-automation-status.json
@@ -51,4 +54,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore: publish education lesson and automation status"
-          git push
+
+          # Another workflow or a manual commit may update main after checkout.
+          # Rebase this generated-content commit onto the latest remote main.
+          git fetch origin main
+          git rebase --strategy-option theirs origin/main
+          git push origin HEAD:main
