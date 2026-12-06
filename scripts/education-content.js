@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'content', 'lessons');
-const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514';
+const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
 const apiKey = process.env.ANTHROPIC_API_KEY;
 if (!apiKey) {
   console.error('Missing ANTHROPIC_API_KEY GitHub Actions secret.');
