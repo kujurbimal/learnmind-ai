@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: autonomous-education-content
+  group: learnmind-ai-main-publishing
   cancel-in-progress: false
 
 jobs:
