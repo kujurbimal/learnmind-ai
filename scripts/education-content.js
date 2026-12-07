@@ -203,7 +203,7 @@ function renderLesson(data, topic, slug, date) {
   for (const topic of selected) {
     console.log('Batch topic:', topic.course, '|', topic.grade, '|', topic.topic);
     const prompt = `Create one well-structured, age-appropriate educational lesson for LearnMind AI. Topic: ${topic.topic}. Course: ${topic.course}. Grade: ${topic.grade}. Date context: ${date}.
-Return ONLY valid JSON with keys: title, course, grade, description, learningObjectives (3–5 strings), lessonSections (3–6 objects with heading and body), quiz (exactly 5 objects with question, options (exactly 4 distinct strings), correctAnswer (exactly matching one option), explanation).
+Return ONLY valid JSON with keys: title, course, grade, description, learningObjectives (3–5 strings), lessonSections (3–6 objects with heading and body), quiz (exactly 5 objects with question, options (exactly 4 distinct strings), correctAnswer (exactly matching one option), explanation). IMPORTANT: course must be exactly the supplied Course value (““${topic.course}””) and grade must be exactly the supplied Grade value (“${topic.grade}”). Never omit course or grade.
 Write original instructional explanations, clear examples, accessible language, and accurate conventional curriculum material. Do not fabricate citations, statistics, quotations, or claims about the platform. Avoid unsafe instructions and personal data. Do not use HTML or markdown in JSON strings. Ensure answer keys are correct and explanations teach the concept.`;
     try {
       const response = await client.messages.create({
@@ -214,6 +214,9 @@ Write original instructional explanations, clear examples, accessible language, 
       if (response.stop_reason === 'max_tokens') throw new Error('Model output reached its token limit.');
       const cleanedText = rawText.trim().replaceAll('```json', '').replaceAll('```', '').trim();
       const parsed = JSON.parse(cleanedText);
+      // The selected topic metadata is authoritative; repair omitted/blank model fields deterministically.
+      if (typeof parsed.course !== 'string' || parsed.course.trim().length < 8) parsed.course = topic.course;
+      if (typeof parsed.grade !== 'string' || parsed.grade.trim().length < 8) parsed.grade = topic.grade;
       const errors = validate(parsed);
       if (errors.length) throw new Error('Content validation failed: ' + errors.join('; '));
 
