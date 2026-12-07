@@ -208,7 +208,9 @@ body{font-family:var(--font-body);background:var(--navy);color:var(--text);min-h
         <button class="chip" onclick="setFilter('pdf',this)">📄 PDF</button>
         <button class="chip" onclick="setFilter('ppt',this)">📊 PPT</button>
         <button class="chip" onclick="setFilter('notes',this)">📝 Notes</button>
-        <div class="srch-wrap"><input class="srch" placeholder="🔍 Search materials..." oninput="setSearch(this.value)"/></div>
+        <select id="courseFilter" class="chip" aria-label="Filter by subject" onchange="setCourseFilter(this.value)"><option value="">All subjects</option></select>
+        <select id="gradeFilter" class="chip" aria-label="Filter by grade band" onchange="setGradeFilter(this.value)"><option value="">All grades</option></select>
+        <div class="srch-wrap"><input class="srch" placeholder="🔍 Search title, subject, grade..." oninput="setSearch(this.value)"/></div>
       </div>
       <div class="sec-title">All <em>Course Materials</em></div>
       <div class="grid" id="homeGrid"><div class="empty"><div class="empty-ico">⏳</div>Loading...</div></div>
@@ -269,7 +271,7 @@ import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from
 import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const ICONS = {video:'🎬',pdf:'📄',ppt:'📊',notes:'📝',image:'🖼️',other:'📎'};
-let AUTH=null, DB=null, student=null, mats=[], filt='all', srch='';
+let AUTH=null, DB=null, student=null, mats=[], filt='all', srch='', courseFilt='', gradeFilt='';
 
 function cfg() { try { return JSON.parse(localStorage.getItem('lm_fb')||'null'); } catch { return null; } }
 
@@ -357,6 +359,7 @@ async function loadMaterials() {
         const existingIds = new Set(mats.map(m => m.id));
         mats = [...mats, ...validLessons.filter(m => !existingIds.has(m.id))];
         mats.sort((a,b) => new Date(b.uploadedAt || 0) - new Date(a.uploadedAt || 0));
+        populateFacetFilters();
       }
     } catch (feedError) {
       console.warn('LearnMind AI lesson feed is unavailable.', feedError);
@@ -409,7 +412,9 @@ function card(m) {
 function renderHome() {
   let list = [...mats];
   if (filt!=='all') list = list.filter(m=>m.type===filt);
-  if (srch) list = list.filter(m=>m.title.toLowerCase().includes(srch)||m.course.toLowerCase().includes(srch));
+  if (courseFilt) list = list.filter(m=>m.course===courseFilt);
+  if (gradeFilt) list = list.filter(m=>(m.grade||'')===gradeFilt);
+  if (srch) list = list.filter(m=>[m.title,m.course,m.grade,m.desc].some(v=>String(v||'').toLowerCase().includes(srch)));
   const g = document.getElementById('homeGrid');
   g.innerHTML = list.length ? list.map(card).join('') : '<div class="empty"><div class="empty-ico">📭</div>No materials found</div>';
 }
@@ -443,7 +448,24 @@ function renderProfile() {
 }
 
 window.setFilter = (t,btn) => { filt=t; document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderHome(); };
-window.setSearch = (v) => { srch=v.toLowerCase(); renderHome(); };
+window.setSearch = (v) => { srch=v.toLowerCase().trim(); renderHome(); };
+
+function populateFacetFilters() {
+  const populate = (id, values, placeholder) => {
+    const select = document.getElementById(id);
+    if (!select) return;
+    const selected = select.value;
+    select.replaceChildren(new Option(placeholder, ''));
+    values.forEach(value => select.add(new Option(value, value)));
+    select.value = values.includes(selected) ? selected : '';
+  };
+  populate('courseFilter', [...new Set(mats.map(m=>String(m.course||'').trim()).filter(Boolean))].sort(), 'All subjects');
+  populate('gradeFilter', [...new Set(mats.map(m=>String(m.grade||'').trim()).filter(Boolean))].sort(), 'All grades');
+  courseFilt = document.getElementById('courseFilter')?.value || '';
+  gradeFilt = document.getElementById('gradeFilter')?.value || '';
+}
+window.setCourseFilter = value => { courseFilt=value; renderHome(); };
+window.setGradeFilter = value => { gradeFilt=value; renderHome(); };
 
 window.showPage = (id,btn) => {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
