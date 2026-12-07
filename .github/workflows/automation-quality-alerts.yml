@@ -1,0 +1,70 @@
+name: Automation Quality Alerts
+
+on:
+  workflow_run:
+    workflows:
+      - Autonomous Education Content
+      - Autonomous SEO Articles
+    types:
+      - completed
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  alert-on-failure:
+    if: github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a GitHub issue for the failed workflow
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const workflowName = run.name || 'Automated content workflow';
+            const conclusion = run.conclusion || 'unknown';
+            const title = `[Automation Alert] ${workflowName} #${run.run_number} ${conclusion}`;
+            const body = [
+              '## LearnMind.AI automation alert',
+              '',
+              'An automated publishing workflow did not complete successfully.',
+              '',
+              `- **Workflow:** ${workflowName}`,
+              `- **Run number:** #${run.run_number}`,
+              `- **Result:** ${conclusion}`,
+              `- **Branch:** ${run.head_branch || 'unknown'}`,
+              `- **Started:** ${run.created_at || 'unknown'}`,
+              `- **Run logs:** ${run.html_url}`,
+              '',
+              '### Recommended action',
+              'Open the run logs, inspect the failed step, and retry after correcting the issue. Check AI API quota/secrets, content validation, and publication conflicts as applicable.',
+              '',
+              'This issue was created automatically by the Automation Quality Alerts workflow.'
+            ].join('\n');
+
+            // Avoid duplicate alert issues if GitHub retries this event.
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            const duplicate = existing.data.find(issue =>
+              !issue.pull_request &&
+              issue.title === title &&
+              issue.body?.includes(run.html_url)
+            );
+
+            if (duplicate) {
+              core.info(`Alert issue already exists: #${duplicate.number}`);
+              return;
+            }
+
+            const created = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body
+            });
+            core.notice(`Created automation alert issue #${created.data.number}`);
