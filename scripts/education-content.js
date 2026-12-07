@@ -37,9 +37,11 @@ function slugify(value) {
 }
 function validate(data) {
   const errors = [];
-  for (const key of ['title','course','grade','description']) {
+  for (const key of ['title','grade','description']) {
     if (typeof data[key] !== 'string' || data[key].trim().length < 8) errors.push(key + ' is missing/too short');
   }
+  // Course labels such as Science and English are valid even though they contain fewer than 8 characters.
+  if (typeof data.course !== 'string' || data.course.trim().length < 2) errors.push('course is missing/too short');
   if (!Array.isArray(data.learningObjectives) || data.learningObjectives.length < 3 || data.learningObjectives.length > 5) errors.push('learningObjectives must contain 3–5 items');
   if (!Array.isArray(data.lessonSections) || data.lessonSections.length < 3 || data.lessonSections.length > 6) errors.push('lessonSections must contain 3–6 sections');
   if (!Array.isArray(data.quiz) || data.quiz.length !== 5) errors.push('quiz must contain exactly 5 questions');
