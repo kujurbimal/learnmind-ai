@@ -1,12 +1,12 @@
 {
   "workflow": "Autonomous Education Content",
-  "outcome": "failure",
-  "runNumber": "11",
-  "runId": "47782259920",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47782259920",
-  "generatedAt": "2026-12-07T08:40:23.518Z",
-  "lessonLibraryCount": 3,
-  "feedGeneratedAt": "2026-12-07T08:40:23.477Z",
+  "outcome": "success",
+  "runNumber": "12",
+  "runId": "47783074224",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47783074224",
+  "generatedAt": "2026-12-07T08:46:54.757Z",
+  "lessonLibraryCount": 5,
+  "feedGeneratedAt": "2026-12-07T08:46:54.675Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
@@ -14,38 +14,26 @@
     "Each quiz answer matches one of four options",
     "HTML output escaped during rendering",
     "AI rubric quality review: BATCH REPORT",
-    "Lessons published this run: 0",
-    "Lessons failed or withheld: 4",
-    "Failure details recorded: 4",
+    "Lessons published this run: 2",
+    "Lessons failed or withheld: 2",
+    "Failure details recorded: 2",
     "Quality gate: average >= 4.0, each category >= 3, zero critical issues"
   ],
   "qualityResult": "batch-report-available",
-  "batchPublishedCount": 0,
-  "batchFailedCount": 4,
+  "batchPublishedCount": 2,
+  "batchFailedCount": 2,
   "batchFailures": [
-    {
-      "topic": "The water cycle and conservation of water",
-      "course": "Science",
-      "grade": "Grades 6–8",
-      "error": "Content validation failed: course is missing/too short"
-    },
-    {
-      "topic": "Reading comprehension: main idea and supporting evidence",
-      "course": "English",
-      "grade": "Grades 6–8",
-      "error": "Content validation failed: course is missing/too short"
-    },
     {
       "topic": "Cells, organelles, and how cells function",
       "course": "Science",
       "grade": "Grades 9–10",
-      "error": "Content validation failed: course is missing/too short"
+      "error": "Quality review reached token limit."
     },
     {
       "topic": "Writing a clear paragraph with a claim and evidence",
       "course": "English",
       "grade": "Grades 9–10",
-      "error": "Content validation failed: course is missing/too short"
+      "error": "Quality review reached token limit."
     }
   ],
   "qualityScore": null,

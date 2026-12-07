@@ -1,33 +1,36 @@
 {
-  "generatedAt": "2026-12-07T08:40:23.478Z",
+  "generatedAt": "2026-12-07T08:46:54.676Z",
   "requestedBatchSize": 4,
-  "publishedCount": 0,
-  "failedCount": 4,
+  "publishedCount": 2,
+  "failedCount": 2,
   "failures": [
-    {
-      "topic": "The water cycle and conservation of water",
-      "course": "Science",
-      "grade": "Grades 6–8",
-      "error": "Content validation failed: course is missing/too short"
-    },
-    {
-      "topic": "Reading comprehension: main idea and supporting evidence",
-      "course": "English",
-      "grade": "Grades 6–8",
-      "error": "Content validation failed: course is missing/too short"
-    },
     {
       "topic": "Cells, organelles, and how cells function",
       "course": "Science",
       "grade": "Grades 9–10",
-      "error": "Content validation failed: course is missing/too short"
+      "error": "Quality review reached token limit."
     },
     {
       "topic": "Writing a clear paragraph with a claim and evidence",
       "course": "English",
       "grade": "Grades 9–10",
-      "error": "Content validation failed: course is missing/too short"
+      "error": "Quality review reached token limit."
     }
   ],
-  "published": []
+  "published": [
+    {
+      "title": "The Water Cycle and Water Conservation",
+      "course": "Science",
+      "grade": "Grades 6–8",
+      "slug": "2026-12-07-the-water-cycle-and-water-conservation",
+      "qualityScore": 4.33
+    },
+    {
+      "title": "Finding the Main Idea and Supporting Evidence",
+      "course": "English",
+      "grade": "Grades 6–8",
+      "slug": "2026-12-07-finding-the-main-idea-and-supporting-evidence",
+      "qualityScore": 4.5
+    }
+  ]
 }

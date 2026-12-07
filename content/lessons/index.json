@@ -1,38 +1,90 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:40:23.477Z",
+  "generatedAt": "2026-12-07T08:46:54.675Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 3,
+    "totalLessons": 5,
     "byCourse": {
       "Computer Science": 1,
-      "Mathematics": 2
+      "English": 1,
+      "Mathematics": 2,
+      "Science": 1
     },
     "byGrade": {
-      "Grades 6–8": 1,
+      "Grades 6–8": 3,
       "Grades 9–10": 2
     },
     "byCourseGrade": {
       "Computer Science|Grades 9–10": 1,
+      "English|Grades 6–8": 1,
       "Mathematics|Grades 6–8": 1,
-      "Mathematics|Grades 9–10": 1
+      "Mathematics|Grades 9–10": 1,
+      "Science|Grades 6–8": 1
     },
     "curriculumExpansion": {
       "expectedCourseGradePairs": 8,
-      "coveredCourseGradePairs": 3,
-      "coveragePercent": 37.5,
+      "coveredCourseGradePairs": 5,
+      "coveragePercent": 62.5,
       "missingCourseGradePairs": [
         "Computer Science|Grades 6–8",
-        "English|Grades 6–8",
         "English|Grades 9–10",
-        "Science|Grades 6–8",
         "Science|Grades 9–10"
       ],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-07T08:40:23.477Z"
+    "updatedAt": "2026-12-07T08:46:54.675Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-07-the-water-cycle-and-water-conservation",
+      "slug": "2026-12-07-the-water-cycle-and-water-conservation",
+      "title": "The Water Cycle and Water Conservation",
+      "course": "Science",
+      "grade": "Grades 6–8",
+      "topic": "The water cycle and conservation of water",
+      "topicKey": "Science|Grades 6–8|the-water-cycle-and-conservation-of-water",
+      "desc": "Students learn how water moves through Earth's systems in the water cycle, why usable fresh water is limited, and what individuals and communities can do to use water wisely.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-07T08:44:42.472Z",
+      "downloadURL": "content/lessons/2026-12-07-the-water-cycle-and-water-conservation.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.33,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 4,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 4,
+        "explanationQuality": 5
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-07-finding-the-main-idea-and-supporting-evidence",
+      "slug": "2026-12-07-finding-the-main-idea-and-supporting-evidence",
+      "title": "Finding the Main Idea and Supporting Evidence",
+      "course": "English",
+      "grade": "Grades 6–8",
+      "topic": "Reading comprehension: main idea and supporting evidence",
+      "topicKey": "English|Grades 6–8|reading-comprehension-main-idea-and-supporting-evidence",
+      "desc": "Learn how to tell a topic from a main idea, find the key point of a nonfiction text, and choose strong details that support it. Practice a repeatable strategy you can use on any reading passage.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-07T08:45:24.417Z",
+      "downloadURL": "content/lessons/2026-12-07-finding-the-main-idea-and-supporting-evidence.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.5,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-07-algorithms-sequencing-and-simple-pseudocode",
       "slug": "2026-12-07-algorithms-sequencing-and-simple-pseudocode",

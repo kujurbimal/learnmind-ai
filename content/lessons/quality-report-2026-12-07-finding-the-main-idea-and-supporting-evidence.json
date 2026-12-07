@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Finding the Main Idea and Supporting Evidence",
+  "topic": "Reading comprehension: main idea and supporting evidence",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.5,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "Objective 2 covers implied main ideas, but the quiz never assesses them. The library passage has a near-stated main idea in its first sentence. Add a passage with no topic sentence.",
+    "The worked example shows only a stated-style main idea and does not walk through the four steps in order. Show the steps explicitly, and ideally add a second short example with an implied main idea.",
+    "The phrase 'Read this original passage' is odd for students. Say 'Read this passage' instead.",
+    "Quiz Q5 explanation: the remark that 'the first sentence may not state the main idea' is slightly confusing, since in Q2 it nearly does. Reword it to say that copying a sentence word for word is not the same as restating the idea in your own words, which the lesson recommends.",
+    "Quiz Q2: 'Homework help is the library's best program' is an opinion-like distractor. This is fine, but the explanation could name why it is wrong (an unstated opinion and only one detail).",
+    "The Step 4 phrase 'cover most of the details' could be clarified to 'cover all the major details'. Practice activities are described only briefly, so a short self-check checklist or a practice passage would help.",
+    "The description claims a strategy 'you can use on any reading passage', but the lesson focuses on nonfiction. Say so, or briefly note how the strategy differs for stories."
+  ],
+  "summary": "An accurate, well-pitched lesson with a correct answer key and clear explanations; it would be stronger with assessment and modeling of implied main ideas and a more explicit step-by-step worked example.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-07T08:45:24.417Z"
+}

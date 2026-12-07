@@ -1,0 +1,30 @@
+{
+  "lessonTitle": "The Water Cycle and Water Conservation",
+  "topic": "The water cycle and conservation of water",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 4,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 4,
+    "explanationQuality": 5
+  },
+  "averageScore": 4.33,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The lesson calls the Sun's energy a 'force' ('Two main forces drive the cycle'). Say 'energy from the Sun and the force of gravity' instead, to avoid a misconception. Quiz Q1 already uses 'forces or sources of energy'.",
+    "Give approximate figures or a simple visual, such as about 97% of water being salt water and about 2–3% fresh, with most of the fresh water frozen. This would make the 'limited' idea more concrete and check whether students grasp the proportion.",
+    "The quiz does not directly assess transpiration, runoff, collection, precipitation, or water quality. The objective on describing all water cycle processes is only partly covered. Add one or two items, such as a runoff scenario with paved surfaces, or a sequence or diagram question.",
+    "Quiz Q4's correct answer is much longer and more detailed than the distractors, which cues students. Make the options similar in length.",
+    "Quiz Q3 mixes soil and underground rock in the stem. Simplify it to 'soaks into the soil' to match the lesson's definition, and note that groundwater is only one result of infiltration.",
+    "The bag model would work better with a note about using warm water or a very sunny window. Add a prediction step and a short compare-and-contrast prompt, such as which real-world cycle parts match which parts of the model.",
+    "The quiz questions are mostly recall. Add one application or reasoning item, such as predicting what happens to runoff after a parking lot is built, to better suit grades 6–8.",
+    "The text is dense in the 'Steps of the Water Cycle' section. A labeled diagram or a bulleted list of the terms would help the younger end of the grade band."
+  ],
+  "summary": "A scientifically accurate, well-organized lesson with correct quiz keys and clear explanations; it would be stronger with fuller quiz coverage of the objectives, more varied question types, and small wording refinements.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-07T08:44:42.471Z"
+}
