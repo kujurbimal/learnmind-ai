@@ -142,6 +142,25 @@ body{font-family:var(--font-body);background:var(--navy);color:var(--text);min-h
 .toast{position:fixed;bottom:2rem;right:2rem;background:#1e2448;border:1px solid rgba(79,110,247,.4);border-radius:12px;padding:.9rem 1.4rem;color:#fff;font-size:.88rem;font-weight:500;z-index:1000;transform:translateY(80px);opacity:0;transition:all .3s}
 .toast.show{transform:translateY(0);opacity:1}
 .toast.ok{border-color:rgba(34,197,94,.4)}
+.completion-action{margin-top:1rem}
+.btn-complete{width:100%;border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.1);color:#86efac;padding:.75rem 1rem;border-radius:10px;font:600 .88rem var(--font-body);cursor:pointer}
+.btn-complete:hover{background:rgba(34,197,94,.17)}
+.btn-complete.done{color:#a5b4fc;border-color:rgba(79,110,247,.35);background:rgba(79,110,247,.1)}
+.analytics-sub{color:var(--muted);font-size:.8rem;line-height:1.55;margin:-.6rem 0 1.1rem}
+.analytics-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-bottom:1.4rem}
+.analytics-stat{padding:1rem;background:rgba(0,0,0,.18);border:1px solid var(--border);border-radius:12px;min-width:0}
+.analytics-stat strong{display:block;font:900 1.35rem var(--font-display);color:var(--gold);overflow-wrap:anywhere}
+.analytics-stat span{display:block;font-size:.7rem;color:var(--muted);margin-top:.25rem}
+.analytics-course-title{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:.9rem}
+.prog-course{margin-bottom:1.1rem}
+.prog-course-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.45rem}
+.prog-course-name{font-size:.82rem;color:var(--text);font-weight:600;min-width:0;overflow-wrap:anywhere}
+.prog-course-meta{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.prog-course-foot{font-size:.7rem;color:var(--muted);margin-top:.35rem}
+@media(max-width:1024px){.content{padding:1.5rem}.topnav{padding:0 1.25rem}.tn-tabs .tab{padding:.45rem .65rem}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.srch-wrap{margin-left:0}.srch{width:min(100%,260px)}}
+@media(max-width:760px){.topnav{height:auto;min-height:64px;padding:.7rem 1rem;gap:.7rem;flex-wrap:wrap}.tn-logo{font-size:1.05rem}.tn-tabs{display:flex;order:3;width:100%;overflow-x:auto;padding-bottom:.15rem}.tn-tabs .tab{flex:0 0 auto}.tn-right{margin-left:auto}.content{padding:1rem}.welcome{padding:1.25rem;align-items:flex-start}.wlc h2{font-size:1.35rem}.wstats{display:flex;gap:.8rem}.wstat-n{font-size:1.1rem}.filters{gap:.5rem}.filters .chip{max-width:100%;font-size:.75rem}.filters select{min-width:0;max-width:calc(50% - .25rem)}.srch-wrap{flex:1 1 100%;width:100%}.srch{width:100%;min-width:0}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:.8rem}.pcard{padding:1.25rem;gap:1rem}.prog-sec{padding:1rem}.prog-lbl{width:clamp(90px,30vw,160px)}.viewer{max-height:calc(100vh - 1rem)}.vbody,.vh{padding:1rem}.vmeta{grid-template-columns:repeat(3,minmax(0,1fr))}.vactions{flex-wrap:wrap}.btn-open,.btn-dl{min-width:0}}
+@media(max-width:480px){.login-wrap{grid-template-columns:1fr}.login-left{display:none}.login-right{padding:1.5rem}.wstats{gap:.5rem}.wstat-l{font-size:.62rem}.welcome{gap:.8rem}.wlc h2{font-size:1.15rem}.wlc p{font-size:.78rem}.grid{grid-template-columns:minmax(0,1fr)}.mthumb{height:120px}.mbody{padding:.9rem}.pcard{align-items:flex-start;flex-wrap:wrap}.pname{font-size:1.2rem}.analytics-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.analytics-stat{padding:.7rem}.analytics-stat strong{font-size:1.05rem}.analytics-stat span{font-size:.62rem}.prog-item{gap:.5rem}.prog-lbl{width:35%;font-size:.72rem}.prog-pct{width:32px}.vmeta{gap:.4rem}.vmi{padding:.6rem .35rem}.vmiv{font-size:.75rem}.vph{height:180px}.vactions{flex-direction:column}.btn-open,.btn-dl{width:100%;justify-content:center}.toast{left:1rem;right:1rem;bottom:1rem}}
+body{overflow-x:hidden}.content,.topnav,.login-wrap,.welcome,.filters,.grid,.pcard,.prog-sec,.viewer{min-width:0}.mcard,.mbody,.mtitle,.mdesc{min-width:0;overflow-wrap:anywhere}.srch-wrap{min-width:0}select.chip{appearance:auto;color:var(--muted)}
 @keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .fu{animation:fu .35s ease forwards}
 @media(max-width:640px){.login-wrap{grid-template-columns:1fr}.login-left{display:none}.tn-tabs{display:none}.grid{grid-template-columns:1fr}.wstats{display:none}}
@@ -235,8 +254,11 @@ body{font-family:var(--font-body);background:var(--navy);color:var(--text);min-h
           <div class="pplan" id="pPlan">🆓 Basic Plan</div>
         </div>
       </div>
-      <div class="prog-sec">
-        <div class="prog-title">📊 Course Progress</div>
+      <div class="prog-sec learning-analytics">
+        <div class="prog-title">📊 Learning Progress Analytics</div>
+        <p class="analytics-sub">Track materials you have viewed and marked complete. Progress is saved in this browser for your signed-in account.</p>
+        <div class="analytics-overview" id="analyticsOverview"></div>
+        <div class="analytics-course-title">Progress by course</div>
         <div id="progItems"></div>
       </div>
     </div>
@@ -259,6 +281,7 @@ body{font-family:var(--font-body);background:var(--navy);color:var(--text);min-h
         <div class="vmi"><div class="vmil">Access</div><div class="vmiv" id="vAccess">—</div></div>
       </div>
       <div class="vactions" id="vActions"></div>
+      <div class="completion-action" id="completionAction"></div>
     </div>
   </div>
 </div>
@@ -431,20 +454,41 @@ function renderDocs() {
   g.innerHTML = list.length ? list.map(card).join('') : '<div class="empty"><div class="empty-ico">📄</div>No documents yet</div>';
 }
 
+function getLearningProgress() {
+  const uid = student?.uid || localStorage.getItem('lm_current_student') || 'guest';
+  try { return JSON.parse(localStorage.getItem('lm_learning_progress_'+uid)||'{"viewed":{},"completed":{}}'); }
+  catch(e) { console.warn('Learning progress storage unavailable',e); return {viewed:{},completed:{}}; }
+}
+function saveLearningProgress(progress) {
+  const uid = student?.uid || localStorage.getItem('lm_current_student') || 'guest';
+  try { localStorage.setItem('lm_learning_progress_'+uid,JSON.stringify(progress)); }
+  catch(e) { toast('Could not save progress in this browser.'); }
+}
+function trackMaterialViewed(material) {
+  const progress=getLearningProgress();
+  progress.viewed=progress.viewed||{};
+  progress.viewed[material.id]={course:material.course,viewedAt:new Date().toISOString()};
+  saveLearningProgress(progress);
+  renderProfile();
+}
 function renderProfile() {
-  const courses = [...new Set(mats.map(m=>m.course))];
-  let progress = {};
-  try {
-    const uid = localStorage.getItem('lm_current_student') || 'guest';
-    progress = JSON.parse(localStorage.getItem('lm_quiz_progress_'+uid)||'{}');
-  } catch(e) { console.warn('Progress storage unavailable',e); }
-  document.getElementById('progItems').innerHTML = courses.slice(0,5).map(course=>{
-    const completed = Object.values(progress).filter(item=>item.course===course && item.completedAt).length;
-    const courseLessons = mats.filter(m=>m.course===course && m.type==='notes' && String(m.id||'').startsWith('202')).length;
-    const total = Math.max(courseLessons,completed);
-    const pct = total ? Math.min(100,Math.round(completed/total*100)) : 0;
-    return `<div class="prog-item"><div class="prog-lbl">${course}</div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><div class="prog-pct">${pct}%</div></div>`;
-  }).join('') || '<div style="color:var(--muted);font-size:.85rem">No courses available yet</div>';
+  const courses=[...new Set(mats.map(m=>m.course).filter(Boolean))];
+  const progress=getLearningProgress();
+  const completed=progress.completed||{};
+  const viewed=progress.viewed||{};
+  const total=mats.length;
+  const doneCount=mats.filter(m=>completed[m.id]?.completedAt).length;
+  const viewedCount=mats.filter(m=>viewed[m.id]?.viewedAt).length;
+  const pct=total?Math.round(doneCount/total*100):0;
+  const overview=document.getElementById('analyticsOverview');
+  if(overview) overview.innerHTML=`<div class="analytics-stat"><strong>${pct}%</strong><span>Overall complete</span></div><div class="analytics-stat"><strong>${doneCount}/${total}</strong><span>Materials completed</span></div><div class="analytics-stat"><strong>${viewedCount}</strong><span>Materials viewed</span></div>`;
+  document.getElementById('progItems').innerHTML=courses.map(course=>{
+    const courseMats=mats.filter(m=>m.course===course);
+    const courseDone=courseMats.filter(m=>completed[m.id]?.completedAt).length;
+    const courseViewed=courseMats.filter(m=>viewed[m.id]?.viewedAt).length;
+    const coursePct=courseMats.length?Math.round(courseDone/courseMats.length*100):0;
+    return `<div class="prog-course"><div class="prog-course-head"><span class="prog-course-name">${course}</span><span class="prog-course-meta">${courseDone}/${courseMats.length} · ${coursePct}%</span></div><div class="prog-bar"><div class="prog-fill" style="width:${coursePct}%"></div></div><div class="prog-course-foot">${courseViewed} viewed · ${courseDone} completed</div></div>`;
+  }).join('')||'<div style="color:var(--muted);font-size:.85rem">No courses available yet</div>';
 }
 
 window.setFilter = (t,btn) => { filt=t; document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderHome(); };
@@ -494,12 +538,28 @@ window.openViewer = async (id) => {
     actions.innerHTML = `<button class="btn-open" onclick="toast('No file URL available. Contact your admin.')">▶ Open / View</button>`;
   }
 
+  const progress=getLearningProgress();
+  const isDone=!!progress.completed?.[m.id]?.completedAt;
+  const completionAction=document.getElementById('completionAction');
+  completionAction.innerHTML=`<button class="btn-complete ${isDone?'done':''}" onclick="toggleMaterialComplete(\'${m.id}\')">${isDone?'✓ Marked complete — click to undo':'✓ Mark this material as complete'}</button>`;
   document.getElementById('modal').classList.add('open');
+  trackMaterialViewed(m);
 
-  // Track view in Firestore
-  try { await updateDoc(doc(DB,'materials',id), { views: increment(1) }); } catch {}
+  // Track aggregate view count in Firestore when the source material is a Firebase document.
+  if (!String(m.id||'').startsWith('ai-')) { try { await updateDoc(doc(DB,'materials',id), { views: increment(1) }); } catch {} }
 };
 
+window.toggleMaterialComplete = id => {
+  const material=mats.find(m=>m.id===id); if(!material) return;
+  const progress=getLearningProgress(); progress.completed=progress.completed||{};
+  if(progress.completed[id]?.completedAt) delete progress.completed[id];
+  else progress.completed[id]={course:material.course,completedAt:new Date().toISOString()};
+  saveLearningProgress(progress); renderProfile();
+  const isDone=!!progress.completed[id]?.completedAt;
+  const button=document.querySelector(`#completionAction .btn-complete`);
+  if(button){button.classList.toggle('done',isDone);button.textContent=isDone?'✓ Marked complete — click to undo':'✓ Mark this material as complete';}
+  toast(isDone?'Progress saved: material completed.':'Completion status reset.','ok');
+};
 window.closeViewer = () => document.getElementById('modal').classList.remove('open');
 document.addEventListener('keydown', e => { if (e.key==='Escape') closeViewer(); });
 
