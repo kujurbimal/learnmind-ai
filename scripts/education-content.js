@@ -242,6 +242,10 @@ Write original instructional explanations, clear examples, accessible language, 
   }
 
   const lessons = [...records, ...previous].slice(0, 100);
+  const expectedCourseGradePairs = [...new Set(topicPool.map(t => t.course + '|' + t.grade))].sort();
+  const publishedCourseGradePairs = new Set(lessons.filter(x => x.course && x.grade).map(x => x.course + '|' + x.grade));
+  const coveredCourseGradePairs = expectedCourseGradePairs.filter(key => publishedCourseGradePairs.has(key));
+  const missingCourseGradePairs = expectedCourseGradePairs.filter(key => !publishedCourseGradePairs.has(key));
   const coverage = {
     totalLessons: lessons.length,
     byCourse: Object.fromEntries([...new Set(lessons.map(x => x.course).filter(Boolean))].sort().map(course =>
@@ -250,6 +254,13 @@ Write original instructional explanations, clear examples, accessible language, 
       [grade, lessons.filter(x => x.grade === grade).length])),
     byCourseGrade: Object.fromEntries([...new Set(lessons.filter(x => x.course && x.grade).map(x => x.course + '|' + x.grade))].sort().map(key =>
       [key, lessons.filter(x => x.course + '|' + x.grade === key).length])),
+    curriculumExpansion: {
+      expectedCourseGradePairs: expectedCourseGradePairs.length,
+      coveredCourseGradePairs: coveredCourseGradePairs.length,
+      coveragePercent: expectedCourseGradePairs.length ? Number((coveredCourseGradePairs.length / expectedCourseGradePairs.length * 100).toFixed(1)) : 0,
+      missingCourseGradePairs,
+      goal: 'At least one published lesson for each subject × grade band in the current topic rotation'
+    },
     updatedAt: new Date().toISOString()
   };
   fs.writeFileSync(indexPath, JSON.stringify({
