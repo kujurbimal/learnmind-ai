@@ -1,0 +1,36 @@
+name: LearnMind AI Global Promotion Engine
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly Monday 05:00 UTC (10:30 IST), following scheduled lesson production.
+    - cron: '0 5 * * 1'
+  push:
+    paths:
+      - 'content/lessons/**'
+      - 'scripts/global-promotion-engine.js'
+permissions:
+  contents: write
+concurrency:
+  group: learnmind-ai-promotion-drafts
+  cancel-in-progress: false
+jobs:
+  create-promotion-drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate promotional drafts from published lessons
+        run: node scripts/global-promotion-engine.js
+      - name: Commit draft calendar
+        run: |
+          git config user.name "LearnMind AI Content Bot"
+          git config user.email "bot@learnmind-ai.study"
+          git add content/promotion/
+          if git diff --cached --quiet; then echo "No promotion drafts changed."; exit 0; fi
+          git commit -m "chore: generate global promotion drafts"
+          git push origin HEAD:main
