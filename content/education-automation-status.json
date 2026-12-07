@@ -1,12 +1,12 @@
 {
   "workflow": "Autonomous Education Content",
   "outcome": "success",
-  "runNumber": "9",
-  "runId": "47649044397",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47649044397",
-  "generatedAt": "2026-12-06T12:25:58.107Z",
-  "lessonLibraryCount": 2,
-  "feedGeneratedAt": "2026-12-06T12:25:58.061Z",
+  "runNumber": "10",
+  "runId": "47778872349",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47778872349",
+  "generatedAt": "2026-12-07T08:18:35.143Z",
+  "lessonLibraryCount": 3,
+  "feedGeneratedAt": "2026-12-07T08:18:35.105Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
@@ -30,15 +30,15 @@
       "error": "Content validation failed: course is missing/too short"
     },
     {
-      "topic": "Cells, organelles, and how cells function",
-      "course": "Science",
-      "grade": "Grades 9–10",
-      "error": "Content validation failed: course is missing/too short"
-    },
-    {
       "topic": "Reading comprehension: main idea and supporting evidence",
       "course": "English",
       "grade": "Grades 6–8",
+      "error": "Content validation failed: course is missing/too short"
+    },
+    {
+      "topic": "Cells, organelles, and how cells function",
+      "course": "Science",
+      "grade": "Grades 9–10",
       "error": "Content validation failed: course is missing/too short"
     }
   ],

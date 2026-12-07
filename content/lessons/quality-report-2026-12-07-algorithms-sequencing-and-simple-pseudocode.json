@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "Algorithms, Sequencing, and Simple Pseudocode",
+  "topic": "Algorithms, sequencing, and simple pseudocode",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 5
+  },
+  "averageScore": 4.83,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz does not assess the objective 'Identify and fix common problems' (for example, a boundary-condition bug such as > vs >=, or an infinite loop). It also does not assess writing pseudocode. Add an item on each.",
+    "The pseudocode keyword list omits 'ADD n TO total', which the worked example and quiz Q5 use. Add it to the list, or use 'SET total TO total + n' consistently.",
+    "WHILE loops are introduced in the syntax list but never traced or quizzed. Add a short WHILE example or a trace with a stopping condition.",
+    "String output has no quotation marks (DISPLAY Pass). Either note that quotes are optional in pseudocode or use them for clarity.",
+    "Add a short practice task, such as asking learners to write pseudocode for a simple problem, to support the 'write pseudocode' objective.",
+    "The quiz has only 5 items and is mostly trace-and-recall. Consider adding an edge-case item (for example, score = 60) and a sequencing-reorder item."
+  ],
+  "summary": "The lesson is accurate and clear for Grades 9–10, and every worked example and quiz answer key checks out. It has minor gaps in assessing the debugging and writing objectives and in covering WHILE loops.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-07T08:17:46.126Z"
+}

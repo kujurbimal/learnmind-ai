@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:25:58.061Z",
+  "generatedAt": "2026-12-07T08:18:35.105Z",
   "requestedBatchSize": 4,
   "publishedCount": 1,
   "failedCount": 3,
@@ -11,25 +11,25 @@
       "error": "Content validation failed: course is missing/too short"
     },
     {
-      "topic": "Cells, organelles, and how cells function",
-      "course": "Science",
-      "grade": "Grades 9–10",
-      "error": "Content validation failed: course is missing/too short"
-    },
-    {
       "topic": "Reading comprehension: main idea and supporting evidence",
       "course": "English",
       "grade": "Grades 6–8",
+      "error": "Content validation failed: course is missing/too short"
+    },
+    {
+      "topic": "Cells, organelles, and how cells function",
+      "course": "Science",
+      "grade": "Grades 9–10",
       "error": "Content validation failed: course is missing/too short"
     }
   ],
   "published": [
     {
-      "title": "Linear Equations and Interpreting Slope",
-      "course": "Mathematics",
+      "title": "Algorithms, Sequencing, and Simple Pseudocode",
+      "course": "Computer Science",
       "grade": "Grades 9–10",
-      "slug": "2026-12-06-linear-equations-and-interpreting-slope",
-      "qualityScore": 4.5
+      "slug": "2026-12-07-algorithms-sequencing-and-simple-pseudocode",
+      "qualityScore": 4.83
     }
   ]
 }
