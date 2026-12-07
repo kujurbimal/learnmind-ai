@@ -199,8 +199,8 @@ function renderLesson(data, topic, slug, date) {
         (pairCounts.get(pairKey(t)) || 0) * 2;
       const diff = score(a) - score(b);
       if (diff) return diff;
-      return (gradeBandPool.indexOf(a) - week % gradeBandPool.length + gradeBandPool.length) % topicPool.length -
-        (gradeBandPool.indexOf(b) - week % gradeBandPool.length + gradeBandPool.length) % topicPool.length;
+      return (gradeBandPool.indexOf(a) - week % gradeBandPool.length + gradeBandPool.length) % gradeBandPool.length -
+        (gradeBandPool.indexOf(b) - week % gradeBandPool.length + gradeBandPool.length) % gradeBandPool.length;
     });
     const candidate = eligible.shift();
     selected.push(candidate);
