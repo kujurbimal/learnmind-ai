@@ -162,10 +162,36 @@ function renderLesson(data, topic, slug, date) {
       return record.course === topic.course && record.grade === topic.grade && overlap >= 0.7;
     });
   }
+  // Coverage-aware selection: favor course/grade combinations with the fewest published lessons.
+  // Counts are updated in-memory as topics are selected so one batch itself remains balanced.
   const selected = [];
-  for (let offset = 0; offset < topicPool.length && selected.length < batchSize; offset++) {
-    const candidate = topicPool[(week + offset) % topicPool.length];
-    if (!isAlreadyPublished(candidate)) selected.push(candidate);
+  const courseCounts = new Map();
+  const gradeCounts = new Map();
+  const pairCounts = new Map();
+  const pairKey = t => t.course + '|' + t.grade;
+  for (const item of previous) {
+    courseCounts.set(item.course, (courseCounts.get(item.course) || 0) + 1);
+    gradeCounts.set(item.grade, (gradeCounts.get(item.grade) || 0) + 1);
+    const key = pairKey(item);
+    pairCounts.set(key, (pairCounts.get(key) || 0) + 1);
+  }
+  const eligible = topicPool.filter(candidate => !isAlreadyPublished(candidate));
+  while (selected.length < batchSize && eligible.length) {
+    eligible.sort((a, b) => {
+      const score = t => (courseCounts.get(t.course) || 0) * 2 +
+        (gradeCounts.get(t.grade) || 0) +
+        (pairCounts.get(pairKey(t)) || 0) * 2;
+      const diff = score(a) - score(b);
+      if (diff) return diff;
+      return (topicPool.indexOf(a) - week % topicPool.length + topicPool.length) % topicPool.length -
+        (topicPool.indexOf(b) - week % topicPool.length + topicPool.length) % topicPool.length;
+    });
+    const candidate = eligible.shift();
+    selected.push(candidate);
+    courseCounts.set(candidate.course, (courseCounts.get(candidate.course) || 0) + 1);
+    gradeCounts.set(candidate.grade, (gradeCounts.get(candidate.grade) || 0) + 1);
+    const key = pairKey(candidate);
+    pairCounts.set(key, (pairCounts.get(key) || 0) + 1);
   }
   if (!selected.length) {
     console.log('All topics in the current rotation are already published; no duplicate lesson generated.');
@@ -216,10 +242,20 @@ Write original instructional explanations, clear examples, accessible language, 
   }
 
   const lessons = [...records, ...previous].slice(0, 100);
+  const coverage = {
+    totalLessons: lessons.length,
+    byCourse: Object.fromEntries([...new Set(lessons.map(x => x.course).filter(Boolean))].sort().map(course =>
+      [course, lessons.filter(x => x.course === course).length])),
+    byGrade: Object.fromEntries([...new Set(lessons.map(x => x.grade).filter(Boolean))].sort().map(grade =>
+      [grade, lessons.filter(x => x.grade === grade).length])),
+    byCourseGrade: Object.fromEntries([...new Set(lessons.filter(x => x.course && x.grade).map(x => x.course + '|' + x.grade))].sort().map(key =>
+      [key, lessons.filter(x => x.course + '|' + x.grade === key).length])),
+    updatedAt: new Date().toISOString()
+  };
   fs.writeFileSync(indexPath, JSON.stringify({
     schemaVersion: 1, generatedAt: new Date().toISOString(),
     note: 'AI generated; structural and automated rubric checks applied. Educator review is recommended.',
-    lessons
+    coverage, lessons
   }, null, 2) + '\n', 'utf8');
   fs.writeFileSync(path.join(OUT, 'quality-report.json'), JSON.stringify({
     generatedAt: new Date().toISOString(), requestedBatchSize: batchSize,
