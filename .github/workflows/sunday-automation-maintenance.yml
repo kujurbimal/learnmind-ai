@@ -1,0 +1,79 @@
+name: Sunday Automation Maintenance
+
+on:
+  schedule:
+    # Sunday 10:00 IST (04:30 UTC): diagnose and bounded-retry failed content workflows.
+    - cron: '30 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  issues: write
+  contents: read
+
+concurrency:
+  group: learnmind-ai-sunday-maintenance
+  cancel-in-progress: false
+
+jobs:
+  diagnose-and-retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect recent content workflow failures and retry failed jobs once
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const targetNames = ['Autonomous Education Content', 'Autonomous SEO Articles'];
+            const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+            const workflows = await github.rest.actions.listRepoWorkflows({
+              owner: context.repo.owner, repo: context.repo.repo, per_page: 100
+            });
+            const report = [];
+            for (const name of targetNames) {
+              const workflow = workflows.data.workflows.find(w => w.name === name);
+              if (!workflow) {
+                report.push({name, status: 'workflow-not-found'});
+                continue;
+              }
+              const runs = await github.rest.actions.listWorkflowRuns({
+                owner: context.repo.owner, repo: context.repo.repo,
+                workflow_id: workflow.id, per_page: 100, created: `>=${since}`
+              });
+              const failed = runs.data.workflow_runs
+                .filter(run => run.status === 'completed' && run.conclusion === 'failure')
+                .sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+              if (!failed.length) {
+                report.push({name, status: 'no-failure-in-last-7-days'});
+                continue;
+              }
+              const latest = failed[0];
+              try {
+                await github.rest.actions.reRunFailedJobs({
+                  owner: context.repo.owner, repo: context.repo.repo, run_id: latest.id
+                });
+                report.push({name, status: 'rerun-requested-once', run: latest.run_number, url: latest.html_url});
+              } catch (error) {
+                report.push({name, status: 'rerun-request-failed', run: latest.run_number, url: latest.html_url, error: error.message});
+              }
+            }
+            const body = [
+              '## Sunday LearnMind.AI automation maintenance report',
+              '',
+              `Audit window: ${since} through now (UTC).`,
+              '',
+              ...report.map(item => `- **${item.name}** — ${item.status}${item.run ? ` (run #${item.run}: ${item.url})` : ''}${item.error ? `; error: ${item.error}` : ''}`),
+              '',
+              'This maintenance job inspects recent workflow outcomes and requests at most one failed-job rerun per target workflow. It does not modify lesson/article content directly. Check rerun logs and API quota/secrets if errors persist.'
+            ].join('\n');
+            core.summary.addHeading('Sunday maintenance').addRaw(body).write();
+            const needsFollowup = report.some(item => ['rerun-request-failed','workflow-not-found'].includes(item.status));
+            if (needsFollowup) {
+              const title = `[Sunday Maintenance] Follow-up required — ${new Date().toISOString().slice(0,10)}`;
+              const existing = await github.rest.issues.listForRepo({
+                owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 100
+              });
+              if (!existing.data.some(issue => !issue.pull_request && issue.title === title)) {
+                await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, body});
+              }
+            }
