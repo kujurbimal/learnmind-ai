@@ -101,6 +101,14 @@ body{font-family:var(--font-body);background:var(--navy);color:var(--text);min-h
 .b-image{background:rgba(34,197,94,.1);color:#4ade80}
 .b-other{background:rgba(167,139,250,.1);color:#c4b5fd}
 .mgrade{font-size:.7rem;color:var(--gold)}
+.learning-state{font-size:.64rem;font-weight:700;padding:.2rem .45rem;border-radius:5px;white-space:nowrap}
+.learning-state.viewed{color:#a5b4fc;background:rgba(79,110,247,.12)}
+.learning-state.completed{color:#86efac;background:rgba(34,197,94,.12)}
+.continue-section{background:linear-gradient(135deg,rgba(79,110,247,.08),rgba(245,200,66,.035));border:1px solid var(--border);border-radius:16px;padding:1.2rem;margin-bottom:1.5rem}
+.continue-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.8rem}
+.continue-sub{font-size:.76rem;color:var(--muted)}
+.continue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem}
+.continue-empty{font-size:.82rem;color:var(--muted);padding:.35rem 0}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s}
 .modal-overlay.open{opacity:1;pointer-events:all}
 .viewer{background:#131838;border:1px solid var(--border);border-radius:20px;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;transform:scale(.96);transition:transform .3s}
@@ -221,6 +229,10 @@ body{overflow-x:hidden}.content,.topnav,.login-wrap,.welcome,.filters,.grid,.pca
           <div class="wstat"><div class="wstat-n" id="wsDocs">—</div><div class="wstat-l">Documents</div></div>
         </div>
       </div>
+      <section class="continue-section" id="continueSection" style="display:none" aria-label="Continue learning">
+        <div class="continue-head"><div class="sec-title" style="margin:0">▶ Continue <em>Learning</em></div><span class="continue-sub">Pick up where you left off</span></div>
+        <div class="continue-grid" id="continueGrid"></div>
+      </section>
       <div class="filters">
         <button class="chip active" onclick="setFilter('all',this)">All</button>
         <button class="chip" onclick="setFilter('video',this)">🎬 Videos</button>
@@ -397,6 +409,7 @@ async function loadMaterials() {
     document.getElementById('wSub').textContent     = `${total} materials across ${[...new Set(mats.map(m=>m.course))].length} courses.`;
 
     renderProfile();
+    renderContinueLearning();
     renderHome();
     renderVideos();
     renderDocs();
@@ -426,10 +439,25 @@ function card(m) {
       ${m.desc?`<div class="mdesc">${m.desc.substring(0,80)}${m.desc.length>80?'...':''}</div>`:''}
       <div class="mfooter">
         <span class="mbadge b-${m.type}">${m.type.toUpperCase()}</span>
+        <span class="learning-state ${getLearningProgress().completed?.[m.id]?.completedAt?'completed':getLearningProgress().viewed?.[m.id]?.viewedAt?'viewed':''}">${getLearningProgress().completed?.[m.id]?.completedAt?'✓ Complete':getLearningProgress().viewed?.[m.id]?.viewedAt?'◷ Viewed':''}</span>
         <span class="mgrade">${m.grade||''}</span>
       </div>
     </div>
   </div>`;
+}
+
+function renderContinueLearning() {
+  const section=document.getElementById('continueSection');
+  const grid=document.getElementById('continueGrid');
+  if(!section||!grid) return;
+  const progress=getLearningProgress();
+  const viewed=progress.viewed||{};
+  const completed=progress.completed||{};
+  const list=mats.filter(m=>viewed[m.id]?.viewedAt&&!completed[m.id]?.completedAt)
+    .sort((a,b)=>new Date(viewed[b.id].viewedAt)-new Date(viewed[a.id].viewedAt)).slice(0,3);
+  if(!list.length){section.style.display='none';grid.innerHTML='';return;}
+  section.style.display='block';
+  grid.innerHTML=list.map(card).join('');
 }
 
 function renderHome() {
@@ -470,6 +498,7 @@ function trackMaterialViewed(material) {
   progress.viewed[material.id]={course:material.course,viewedAt:new Date().toISOString()};
   saveLearningProgress(progress);
   renderProfile();
+  renderContinueLearning();
 }
 function renderProfile() {
   const courses=[...new Set(mats.map(m=>m.course).filter(Boolean))];
@@ -554,7 +583,7 @@ window.toggleMaterialComplete = id => {
   const progress=getLearningProgress(); progress.completed=progress.completed||{};
   if(progress.completed[id]?.completedAt) delete progress.completed[id];
   else progress.completed[id]={course:material.course,completedAt:new Date().toISOString()};
-  saveLearningProgress(progress); renderProfile();
+  saveLearningProgress(progress); renderProfile(); renderContinueLearning(); renderHome(); renderVideos(); renderDocs();
   const isDone=!!progress.completed[id]?.completedAt;
   const button=document.querySelector(`#completionAction .btn-complete`);
   if(button){button.classList.toggle('done',isDone);button.textContent=isDone?'✓ Marked complete — click to undo':'✓ Mark this material as complete';}
