@@ -1,40 +1,90 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:46:54.675Z",
+  "generatedAt": "2026-12-07T08:53:22.458Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 5,
+    "totalLessons": 7,
     "byCourse": {
-      "Computer Science": 1,
+      "Computer Science": 2,
       "English": 1,
-      "Mathematics": 2,
+      "Mathematics": 3,
       "Science": 1
     },
     "byGrade": {
-      "Grades 6–8": 3,
-      "Grades 9–10": 2
+      "Grades 6–8": 4,
+      "Grades 9–10": 3
     },
     "byCourseGrade": {
+      "Computer Science|Grades 6–8": 1,
       "Computer Science|Grades 9–10": 1,
       "English|Grades 6–8": 1,
       "Mathematics|Grades 6–8": 1,
-      "Mathematics|Grades 9–10": 1,
+      "Mathematics|Grades 9–10": 2,
       "Science|Grades 6–8": 1
     },
     "curriculumExpansion": {
       "expectedCourseGradePairs": 8,
-      "coveredCourseGradePairs": 5,
-      "coveragePercent": 62.5,
+      "coveredCourseGradePairs": 6,
+      "coveragePercent": 75,
       "missingCourseGradePairs": [
-        "Computer Science|Grades 6–8",
         "English|Grades 9–10",
         "Science|Grades 9–10"
       ],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-07T08:46:54.675Z"
+    "updatedAt": "2026-12-07T08:53:22.458Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-07-variables-and-data-types-storing-information-in-programs",
+      "slug": "2026-12-07-variables-and-data-types-storing-information-in-programs",
+      "title": "Variables and Data Types: Storing Information in Programs",
+      "course": "Computer Science",
+      "grade": "Grades 6–8",
+      "topic": "Variables, data types, and beginner-friendly examples",
+      "topicKey": "Computer Science|Grades 6–8|variables-data-types-and-beginner-friendly-examples",
+      "desc": "Students learn that a variable is a named container for information in a program, and that every piece of information has a data type such as number, text, or true/false. Through short, beginner-friendly examples, they practice reading, naming, and updating variables.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-07T08:52:51.711Z",
+      "downloadURL": "content/lessons/2026-12-07-variables-and-data-types-storing-information-in-programs.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.33,
+      "qualityRubric": {
+        "accuracy": 4,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-07-the-pythagorean-theorem-and-right-triangles",
+      "slug": "2026-12-07-the-pythagorean-theorem-and-right-triangles",
+      "title": "The Pythagorean Theorem and Right Triangles",
+      "course": "Mathematics",
+      "grade": "Grades 9–10",
+      "topic": "Pythagorean theorem and right triangles",
+      "topicKey": "Mathematics|Grades 9–10|pythagorean-theorem-and-right-triangles",
+      "desc": "Learn how the side lengths of a right triangle are related by the Pythagorean theorem. You will identify the legs and hypotenuse, find missing side lengths, test whether a triangle is a right triangle, and solve real-world problems.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-07T08:53:22.457Z",
+      "downloadURL": "content/lessons/2026-12-07-the-pythagorean-theorem-and-right-triangles.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.5,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-07-the-water-cycle-and-water-conservation",
       "slug": "2026-12-07-the-water-cycle-and-water-conservation",

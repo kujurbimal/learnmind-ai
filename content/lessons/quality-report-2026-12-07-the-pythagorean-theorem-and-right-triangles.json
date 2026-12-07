@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "The Pythagorean Theorem and Right Triangles",
+  "topic": "Pythagorean theorem and right triangles",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.5,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The ladder example writes '10² − 6² = 64' as if the ladder reaches that value. It should say h² = 10² − 6² = 64, so h = 8.",
+    "The objective on diagonals is only mentioned in one sentence. Add a worked rectangle-diagonal example, such as a 5 by 12 rectangle with a 13 diagonal, and a quiz item on it.",
+    "The converse section says 'if the two sides do not add up in this way'. Rephrase it as 'if a² + b² does not equal c²'. Also state the converse more explicitly, since it is a separate result from the theorem.",
+    "Suggest or describe a diagram for the square-on-each-side picture and for rotated triangles. The text alone is hard to visualize.",
+    "The Q2 explanation 'the hypotenuse is already the largest square' is vague. Say instead that the hypotenuse squared equals the sum of the leg squares, so a missing leg comes from subtraction.",
+    "Add a quiz item on a common mistake, such as spotting an error in a worked solution, to better assess the last objective. Include a question on an answer that is not a whole number."
+  ],
+  "summary": "This is an accurate, well-aligned and grade-appropriate lesson with a correct quiz and only minor notation and coverage gaps.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-07T08:53:22.457Z"
+}
