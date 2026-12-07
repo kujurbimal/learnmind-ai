@@ -13,9 +13,21 @@ on:
           - '2'
           - '4'
           - '6'
+      grade_band:
+        description: 'Grade band to generate (manual runs may select all)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - 'all'
+          - 'Grades 6–8'
+          - 'Grades 9–10'
+          - 'Grades 11–12'
   schedule:
-    # Weekly Sunday at 02:00 UTC (07:30 IST)
-    - cron: '0 2 * * 0'
+    # 09:00 India time (03:30 UTC): Mon/Tue 6–8, Wed/Thu 9–10, Fri/Sat 11–12.
+    - cron: '30 3 * * 1,2'
+    - cron: '30 3 * * 3,4'
+    - cron: '30 3 * * 5,6'
 
 permissions:
   contents: write
@@ -27,11 +39,12 @@ concurrency:
 jobs:
   generate-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       ANTHROPIC_MODEL: claude-sonnet-5-5
-      BATCH_SIZE: ${{ github.event.inputs.batch_size || '4' }}
+      BATCH_SIZE: ${{ github.event.inputs.batch_size || '2' }}
+      GRADE_BAND: ${{ github.event.inputs.grade_band || (github.event.schedule == '30 3 * * 1,2' && 'Grades 6–8' || github.event.schedule == '30 3 * * 3,4' && 'Grades 9–10' || github.event.schedule == '30 3 * * 5,6' && 'Grades 11–12' || 'all') }}
       RUN_NUMBER: ${{ github.run_number }}
       RUN_ID: ${{ github.run_id }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -66,15 +79,10 @@ jobs:
             exit 0
           fi
           git commit -m "chore: publish education lesson and automation status"
-
-          # Another workflow or a manual commit may update main after checkout.
-          # Rebase this generated-content commit onto the latest remote main.
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase --strategy-option theirs origin/main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
+            if git push origin HEAD:main; then exit 0; fi
             echo "Push attempt $attempt failed due to a concurrent update; retrying."
           done
           echo "Unable to publish after 3 attempts." >&2
