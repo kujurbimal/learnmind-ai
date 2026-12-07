@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-07T08:18:35.105Z",
+  "generatedAt": "2026-12-07T08:40:23.478Z",
   "requestedBatchSize": 4,
-  "publishedCount": 1,
-  "failedCount": 3,
+  "publishedCount": 0,
+  "failedCount": 4,
   "failures": [
     {
       "topic": "The water cycle and conservation of water",
@@ -21,15 +21,13 @@
       "course": "Science",
       "grade": "Grades 9–10",
       "error": "Content validation failed: course is missing/too short"
+    },
+    {
+      "topic": "Writing a clear paragraph with a claim and evidence",
+      "course": "English",
+      "grade": "Grades 9–10",
+      "error": "Content validation failed: course is missing/too short"
     }
   ],
-  "published": [
-    {
-      "title": "Algorithms, Sequencing, and Simple Pseudocode",
-      "course": "Computer Science",
-      "grade": "Grades 9–10",
-      "slug": "2026-12-07-algorithms-sequencing-and-simple-pseudocode",
-      "qualityScore": 4.83
-    }
-  ]
+  "published": []
 }

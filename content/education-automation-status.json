@@ -1,12 +1,12 @@
 {
   "workflow": "Autonomous Education Content",
-  "outcome": "success",
-  "runNumber": "10",
-  "runId": "47778872349",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47778872349",
-  "generatedAt": "2026-12-07T08:18:35.143Z",
+  "outcome": "failure",
+  "runNumber": "11",
+  "runId": "47782259920",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47782259920",
+  "generatedAt": "2026-12-07T08:40:23.518Z",
   "lessonLibraryCount": 3,
-  "feedGeneratedAt": "2026-12-07T08:18:35.105Z",
+  "feedGeneratedAt": "2026-12-07T08:40:23.477Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
@@ -14,14 +14,14 @@
     "Each quiz answer matches one of four options",
     "HTML output escaped during rendering",
     "AI rubric quality review: BATCH REPORT",
-    "Lessons published this run: 1",
-    "Lessons failed or withheld: 3",
-    "Failure details recorded: 3",
+    "Lessons published this run: 0",
+    "Lessons failed or withheld: 4",
+    "Failure details recorded: 4",
     "Quality gate: average >= 4.0, each category >= 3, zero critical issues"
   ],
   "qualityResult": "batch-report-available",
-  "batchPublishedCount": 1,
-  "batchFailedCount": 3,
+  "batchPublishedCount": 0,
+  "batchFailedCount": 4,
   "batchFailures": [
     {
       "topic": "The water cycle and conservation of water",
@@ -38,6 +38,12 @@
     {
       "topic": "Cells, organelles, and how cells function",
       "course": "Science",
+      "grade": "Grades 9–10",
+      "error": "Content validation failed: course is missing/too short"
+    },
+    {
+      "topic": "Writing a clear paragraph with a claim and evidence",
+      "course": "English",
       "grade": "Grades 9–10",
       "error": "Content validation failed: course is missing/too short"
     }

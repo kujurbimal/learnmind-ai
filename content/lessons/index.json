@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:18:35.105Z",
+  "generatedAt": "2026-12-07T08:40:23.477Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
     "totalLessons": 3,
@@ -17,7 +17,20 @@
       "Mathematics|Grades 6–8": 1,
       "Mathematics|Grades 9–10": 1
     },
-    "updatedAt": "2026-12-07T08:18:35.105Z"
+    "curriculumExpansion": {
+      "expectedCourseGradePairs": 8,
+      "coveredCourseGradePairs": 3,
+      "coveragePercent": 37.5,
+      "missingCourseGradePairs": [
+        "Computer Science|Grades 6–8",
+        "English|Grades 6–8",
+        "English|Grades 9–10",
+        "Science|Grades 6–8",
+        "Science|Grades 9–10"
+      ],
+      "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
+    },
+    "updatedAt": "2026-12-07T08:40:23.477Z"
   },
   "lessons": [
     {
