@@ -1,0 +1,39 @@
+name: LearnMind AI Global SEO Traffic Analytics
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily at 06:00 UTC (11:30 IST)
+    - cron: '0 6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: learnmind-ai-traffic-analytics
+  cancel-in-progress: false
+jobs:
+  aggregate-traffic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install analytics SDK
+        run: cd scripts && npm install --no-audit --no-fund
+      - name: Collect aggregated Search Console and GA4 metrics
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          ANALYTICS_DAYS: '28'
+        run: node scripts/global-traffic-analytics.js
+      - name: Commit analytics report
+        run: |
+          git config user.name "LearnMind AI Analytics Bot"
+          git config user.email "bot@learnmind-ai.study"
+          git add content/analytics/
+          if git diff --cached --quiet; then echo "No analytics report changes."; exit 0; fi
+          git commit -m "chore: refresh global SEO and traffic analytics"
+          git push origin HEAD:main
