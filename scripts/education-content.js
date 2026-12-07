@@ -148,7 +148,14 @@ function renderLesson(data, topic, slug, date) {
     { course: 'Mathematics', grade: 'Grades 9–10', topic: 'Quadratic expressions and factoring fundamentals' },
     { course: 'Science', grade: 'Grades 9–10', topic: 'Atoms, elements, compounds, and the periodic table' },
     { course: 'English', grade: 'Grades 9–10', topic: 'Literary analysis: theme, character, and textual evidence' },
-    { course: 'Computer Science', grade: 'Grades 9–10', topic: 'Conditionals, loops, and tracing program logic' }
+    { course: 'Computer Science', grade: 'Grades 9–10', topic: 'Conditionals, loops, and tracing program logic' },
+    { course: 'Mathematics', grade: 'Grades 11–12', topic: 'Differential calculus: limits, derivatives, and applications' },
+    { course: 'Mathematics', grade: 'Grades 11–12', topic: 'Integral calculus: antiderivatives and definite integrals' },
+    { course: 'Physics', grade: 'Grades 11–12', topic: 'Kinematics, Newtonian mechanics, and conservation laws' },
+    { course: 'Chemistry', grade: 'Grades 11–12', topic: 'Chemical bonding, molecular structure, and periodic trends' },
+    { course: 'Biology', grade: 'Grades 11–12', topic: 'Genetics: inheritance, DNA, and gene expression' },
+    { course: 'English', grade: 'Grades 11–12', topic: 'Analytical writing: thesis, evidence, and argument structure' },
+    { course: 'Computer Science', grade: 'Grades 11–12', topic: 'Python data structures, algorithms, and complexity fundamentals' }
   ];
   const topicKey = t => [t.course, t.grade, slugify(t.topic)].join('|');
   const words = value => new Set(slugify(value).split('-').filter(w => w.length > 3));
@@ -177,7 +184,14 @@ function renderLesson(data, topic, slug, date) {
     const key = pairKey(item);
     pairCounts.set(key, (pairCounts.get(key) || 0) + 1);
   }
-  const eligible = topicPool.filter(candidate => !isAlreadyPublished(candidate));
+  const requestedGradeBand = process.env.GRADE_BAND || 'all';
+  const gradeBandPool = requestedGradeBand === 'all' ? topicPool : topicPool.filter(t => t.grade === requestedGradeBand);
+  if (requestedGradeBand !== 'all' && !gradeBandPool.length) {
+    console.error('Unknown or empty grade band:', requestedGradeBand);
+    process.exit(1);
+  }
+  console.log('Grade band scope:', requestedGradeBand, '| topics available:', gradeBandPool.length);
+  const eligible = gradeBandPool.filter(candidate => !isAlreadyPublished(candidate));
   while (selected.length < batchSize && eligible.length) {
     eligible.sort((a, b) => {
       const score = t => (courseCounts.get(t.course) || 0) * 2 +
@@ -185,8 +199,8 @@ function renderLesson(data, topic, slug, date) {
         (pairCounts.get(pairKey(t)) || 0) * 2;
       const diff = score(a) - score(b);
       if (diff) return diff;
-      return (topicPool.indexOf(a) - week % topicPool.length + topicPool.length) % topicPool.length -
-        (topicPool.indexOf(b) - week % topicPool.length + topicPool.length) % topicPool.length;
+      return (gradeBandPool.indexOf(a) - week % gradeBandPool.length + gradeBandPool.length) % topicPool.length -
+        (gradeBandPool.indexOf(b) - week % gradeBandPool.length + gradeBandPool.length) % topicPool.length;
     });
     const candidate = eligible.shift();
     selected.push(candidate);
