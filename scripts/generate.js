@@ -135,7 +135,7 @@ async function callClaude(prompt, sectionName) {
     try {
       log('📡', `Calling API for ${sectionName} (attempt ${attempt})...`);
       const msg = await client.messages.create({
-        model:      'claude-sonnet-4-20250514',
+        model:      'model: 'claude-sonnet-5-5',
         max_tokens: 1000,
         messages:   [{ role: 'user', content: prompt }],
       });
