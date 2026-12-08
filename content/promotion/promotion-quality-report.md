@@ -1,6 +1,6 @@
 # Promotion Content Quality Report
 
-Generated: 2026-12-08T09:12:16.746Z
+Generated: 2026-12-08T09:13:58.419Z
 
 ## Summary
 - Draft items: 11

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T09:12:16.706Z",
+  "generatedAt": "2026-12-08T09:13:58.384Z",
   "selection": "lessons updated in last 7 days",
   "windowDays": 7,
   "lessonCount": 11,
@@ -15,6 +15,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Genetics: From DNA to Inheritance and Gene Expression | Biology | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Genetics: From DNA to Inheritance and Gene Expression",
+          "Biology",
+          "Grades 11–12",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Biology clearer: Genetics: From DNA to Inheritance and Gene Expression",
@@ -69,6 +79,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities | Physics | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
+          "Physics",
+          "Grades 11–12",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Physics clearer: Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
@@ -123,6 +143,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Chemical Bonding, Molecular Structure, and Periodic Trends | Chemistry | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Chemical Bonding, Molecular Structure, and Periodic Trends",
+          "Chemistry",
+          "Grades 11–12",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Chemistry clearer: Chemical Bonding, Molecular Structure, and Periodic Trends",
@@ -177,6 +207,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Building an Analytical Argument: Thesis, Evidence, and Structure | English | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Building an Analytical Argument: Thesis, Evidence, and Structure",
+          "English",
+          "Grades 11–12",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make English clearer: Building an Analytical Argument: Thesis, Evidence, and Structure",
@@ -231,6 +271,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Variables and Data Types: Storing Information in Programs | Computer Science | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Variables and Data Types: Storing Information in Programs",
+          "Computer Science",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Computer Science clearer: Variables and Data Types: Storing Information in Programs",
@@ -285,6 +335,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "The Pythagorean Theorem and Right Triangles | Mathematics | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "The Pythagorean Theorem and Right Triangles",
+          "Mathematics",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Mathematics clearer: The Pythagorean Theorem and Right Triangles",
@@ -339,6 +399,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "The Water Cycle and Water Conservation | Science | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "The Water Cycle and Water Conservation",
+          "Science",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Science clearer: The Water Cycle and Water Conservation",
@@ -393,6 +463,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Finding the Main Idea and Supporting Evidence | English | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Finding the Main Idea and Supporting Evidence",
+          "English",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make English clearer: Finding the Main Idea and Supporting Evidence",
@@ -447,6 +527,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Algorithms, Sequencing, and Simple Pseudocode | Computer Science | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Algorithms, Sequencing, and Simple Pseudocode",
+          "Computer Science",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Computer Science clearer: Algorithms, Sequencing, and Simple Pseudocode",
@@ -501,6 +591,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Linear Equations and Interpreting Slope | Mathematics | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Linear Equations and Interpreting Slope",
+          "Mathematics",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Mathematics clearer: Linear Equations and Interpreting Slope",
@@ -555,6 +655,16 @@
         "slug": "index"
       },
       "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication | Mathematics | LearnMind.AI",
+        "metaDescription": "",
+        "targetKeywords": [
+          "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
+          "Mathematics",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
       "channels": {
         "youtubeShort": {
           "hook": "One concept to make Mathematics clearer: Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
