@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "Building Blocks of Language: Parts of Speech and Sentence Construction",
+  "topic": "Grammar: parts of speech and sentence construction",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 5
+  },
+  "averageScore": 4.67,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz does not assess several objectives: adjectives, identifying subject and predicate, distinguishing complex from simple sentences directly, and revising a passage. Add items on these, such as a short revision task or 'identify the simple subject'.",
+    "The lesson never says where articles (a, an, the) fit among the eight parts of speech, and 'the' appears in nearly every example. Add a brief note that they are usually treated as adjectives or determiners.",
+    "Some excerpts are cut off mid-sentence ('The excited do...', 'joini...', 'keeps readers i...'). Make sure the full text is complete in the final lesson, especially the run-on explanation and the dog-sentence expansion.",
+    "The run-on sentence is introduced but not shown with an example or fix in the excerpt, and no quiz item covers it. Include one if it is part of the sentence-construction goals.",
+    "Because is listed as a plain conjunction and later as a dependent-clause starter. A short note that some conjunctions introduce dependent clauses would link the two sections.",
+    "The revision example changes 'did homework' to 'finished my homework'. That is a minor meaning shift, but it could be noted as an intentional stronger-verb change."
+  ],
+  "summary": "This is an accurate, well-pitched, clearly explained lesson with a correct, unambiguous quiz, and its main weakness is that the short quiz covers only part of the stated objectives, plus some truncated text.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-08T14:43:54.625Z"
+}

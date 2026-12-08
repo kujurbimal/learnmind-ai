@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T09:03:03.008Z",
+  "generatedAt": "2026-12-08T14:43:54.626Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 11,
+    "totalLessons": 13,
     "byCourse": {
       "Biology": 1,
       "Chemistry": 1,
       "Computer Science": 2,
-      "English": 2,
+      "English": 3,
       "Mathematics": 3,
       "Physics": 1,
-      "Science": 1
+      "Science": 2
     },
     "byGrade": {
       "Grades 11–12": 4,
-      "Grades 6–8": 4,
+      "Grades 6–8": 6,
       "Grades 9–10": 3
     },
     "byCourseGrade": {
@@ -24,11 +24,11 @@
       "Computer Science|Grades 6–8": 1,
       "Computer Science|Grades 9–10": 1,
       "English|Grades 11–12": 1,
-      "English|Grades 6–8": 1,
+      "English|Grades 6–8": 2,
       "Mathematics|Grades 6–8": 1,
       "Mathematics|Grades 9–10": 2,
       "Physics|Grades 11–12": 1,
-      "Science|Grades 6–8": 1
+      "Science|Grades 6–8": 2
     },
     "curriculumExpansion": {
       "expectedCourseGradePairs": 14,
@@ -42,9 +42,59 @@
       ],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-08T09:03:03.007Z"
+    "updatedAt": "2026-12-08T14:43:54.626Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-08-forces-and-motion-understanding-newton-s-three-laws",
+      "slug": "2026-12-08-forces-and-motion-understanding-newton-s-three-laws",
+      "title": "Forces and Motion: Understanding Newton's Three Laws",
+      "course": "Science",
+      "grade": "Grades 6–8",
+      "topic": "Forces, motion, and Newton’s laws at an introductory level",
+      "topicKey": "Science|Grades 6–8|forces-motion-and-newton-s-laws-at-an-introductory-level",
+      "desc": "Students learn what forces are, how balanced and unbalanced forces change motion, and how Newton's three laws explain everyday events such as riding a bike, kicking a ball, and pushing a shopping cart.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-08T14:43:02.514Z",
+      "downloadURL": "content/lessons/2026-12-08-forces-and-motion-understanding-newton-s-three-laws.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.67,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 5,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-08-building-blocks-of-language-parts-of-speech-and-sentence-constru",
+      "slug": "2026-12-08-building-blocks-of-language-parts-of-speech-and-sentence-constru",
+      "title": "Building Blocks of Language: Parts of Speech and Sentence Construction",
+      "course": "English",
+      "grade": "Grades 6–8",
+      "topic": "Grammar: parts of speech and sentence construction",
+      "topicKey": "English|Grades 6–8|grammar-parts-of-speech-and-sentence-construction",
+      "desc": "Students review the eight parts of speech, learn how each one works in a sentence, and practice combining words into complete, clear sentences using subjects, predicates, phrases, and clauses.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-08T14:43:54.625Z",
+      "downloadURL": "content/lessons/2026-12-08-building-blocks-of-language-parts-of-speech-and-sentence-constru.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.67,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 5
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-08-genetics-from-dna-to-inheritance-and-gene-expression",
       "slug": "2026-12-08-genetics-from-dna-to-inheritance-and-gene-expression",

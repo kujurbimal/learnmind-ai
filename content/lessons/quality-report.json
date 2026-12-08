@@ -1,15 +1,22 @@
 {
-  "generatedAt": "2026-12-08T09:03:03.008Z",
-  "requestedBatchSize": 1,
-  "publishedCount": 1,
+  "generatedAt": "2026-12-08T14:43:54.627Z",
+  "requestedBatchSize": 2,
+  "publishedCount": 2,
   "failedCount": 0,
   "failures": [],
   "published": [
     {
-      "title": "Genetics: From DNA to Inheritance and Gene Expression",
-      "course": "Biology",
-      "grade": "Grades 11–12",
-      "slug": "2026-12-08-genetics-from-dna-to-inheritance-and-gene-expression",
+      "title": "Forces and Motion: Understanding Newton's Three Laws",
+      "course": "Science",
+      "grade": "Grades 6–8",
+      "slug": "2026-12-08-forces-and-motion-understanding-newton-s-three-laws",
+      "qualityScore": 4.67
+    },
+    {
+      "title": "Building Blocks of Language: Parts of Speech and Sentence Construction",
+      "course": "English",
+      "grade": "Grades 6–8",
+      "slug": "2026-12-08-building-blocks-of-language-parts-of-speech-and-sentence-constru",
       "qualityScore": 4.67
     }
   ]

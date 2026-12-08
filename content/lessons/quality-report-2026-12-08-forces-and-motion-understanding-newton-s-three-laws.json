@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "Forces and Motion: Understanding Newton's Three Laws",
+  "topic": "Forces, motion, and Newton’s laws at an introductory level",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.67,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "Objective 2 (speed, velocity, acceleration) has no quiz item. Add one, such as a speed calculation or identifying acceleration in a turn at constant speed.",
+    "Objective 4 says 'compare and calculate', but the lesson and quiz only calculate force. Add a worked example or quiz item that solves for acceleration or mass (a = F ÷ m).",
+    "The book-on-table example shows balanced forces, but a learner may mistake gravity and the table's push for a third-law pair. Add a note that they act on the same object, so they are not an action-reaction pair.",
+    "Strengthen the rolling-ball friction statement. Rolling resistance is not sliding friction, so say friction or resistance forces slow it.",
+    "Most quiz items are direct recall of lesson examples. Add one or two transfer items with new contexts, such as a car braking or a rocket.",
+    "Add a quick check on the net-force idea, for example computing the net force from two unequal opposing forces."
+  ],
+  "summary": "This is an accurate, well-pitched lesson with a correct answer key and no critical flaws, but the quiz skips the speed/velocity/acceleration objective and gives little practice on comparing and calculating with the second law.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-08T14:43:02.513Z"
+}
