@@ -1,6 +1,6 @@
 # Promotion Content Quality Report
 
-Generated: 2026-12-08T09:13:58.419Z
+Generated: 2026-12-08T10:59:03.612Z
 
 ## Summary
 - Draft items: 11
@@ -10,6 +10,7 @@ Generated: 2026-12-08T09:13:58.419Z
 ## Checks
 - Each draft includes lesson title, subject, grade, and source path
 - Each draft includes all five channel variants
+- SEO title, meta description, target keywords, and direct lesson URL are present
 - LearnMind.AI destination URL is present
 - Draft inventory count matches item count
 
