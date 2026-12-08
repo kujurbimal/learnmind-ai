@@ -25,6 +25,11 @@ jobs:
         with:
           node-version: '20'
       - name: Generate promotional drafts from published lessons
+        env:
+          PROMOTION_BASE_SHA: ${{ github.event.before }}
+          PROMOTION_HEAD_SHA: ${{ github.sha }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          PROMOTION_WINDOW_DAYS: '7'
         run: node scripts/global-promotion-engine.js
       - name: Validate generated promotion drafts
         run: node scripts/validate-promotion-drafts.js
