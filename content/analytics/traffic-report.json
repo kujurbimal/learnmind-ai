@@ -1,0 +1,37 @@
+{
+  "status": "partial",
+  "generatedAt": "2026-12-08T17:40:04.432Z",
+  "period": {
+    "startDate": "2026-11-10",
+    "endDate": "2026-12-07",
+    "days": 28
+  },
+  "siteUrl": "https://learnmind-ai.study/",
+  "summary": {
+    "searchClicks": 0,
+    "searchImpressions": 0,
+    "averageCtr": 0,
+    "ga4Sessions": 0,
+    "gscDimensionsWithErrors": [
+      "query",
+      "country",
+      "page",
+      "device"
+    ]
+  },
+  "searchConsole": {
+    "query": [],
+    "query_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "country": [],
+    "country_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "page": [],
+    "page_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "device": [],
+    "device_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+  },
+  "analytics4": {
+    "status": "not-configured",
+    "rows": []
+  },
+  "privacy": "Aggregated Search Console and GA4 reports only; no user-level identifiers or learner profiles."
+}
