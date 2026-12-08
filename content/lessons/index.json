@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T08:22:49.204Z",
+  "generatedAt": "2026-12-08T09:03:03.008Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 10,
+    "totalLessons": 11,
     "byCourse": {
+      "Biology": 1,
       "Chemistry": 1,
       "Computer Science": 2,
       "English": 2,
@@ -13,11 +14,12 @@
       "Science": 1
     },
     "byGrade": {
-      "Grades 11–12": 3,
+      "Grades 11–12": 4,
       "Grades 6–8": 4,
       "Grades 9–10": 3
     },
     "byCourseGrade": {
+      "Biology|Grades 11–12": 1,
       "Chemistry|Grades 11–12": 1,
       "Computer Science|Grades 6–8": 1,
       "Computer Science|Grades 9–10": 1,
@@ -30,10 +32,9 @@
     },
     "curriculumExpansion": {
       "expectedCourseGradePairs": 14,
-      "coveredCourseGradePairs": 9,
-      "coveragePercent": 64.3,
+      "coveredCourseGradePairs": 10,
+      "coveragePercent": 71.4,
       "missingCourseGradePairs": [
-        "Biology|Grades 11–12",
         "Computer Science|Grades 11–12",
         "English|Grades 9–10",
         "Mathematics|Grades 11–12",
@@ -41,9 +42,34 @@
       ],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-08T08:22:49.204Z"
+    "updatedAt": "2026-12-08T09:03:03.007Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-08-genetics-from-dna-to-inheritance-and-gene-expression",
+      "slug": "2026-12-08-genetics-from-dna-to-inheritance-and-gene-expression",
+      "title": "Genetics: From DNA to Inheritance and Gene Expression",
+      "course": "Biology",
+      "grade": "Grades 11–12",
+      "topic": "Genetics: inheritance, DNA, and gene expression",
+      "topicKey": "Biology|Grades 11–12|genetics-inheritance-dna-and-gene-expression",
+      "desc": "This lesson connects the structure of DNA to how traits are inherited and how cells use genetic information. Students follow the flow of information from DNA to RNA to protein, see how cells control which genes are active, predict inheritance patterns with Punnett squares, and learn how mutations and non-Mendelian patterns add complexity.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-08T09:03:03.006Z",
+      "downloadURL": "content/lessons/2026-12-08-genetics-from-dna-to-inheritance-and-gene-expression.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.67,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 5
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-08-motion-forces-and-conservation-connecting-kinematics-newton-s-la",
       "slug": "2026-12-08-motion-forces-and-conservation-connecting-kinematics-newton-s-la",

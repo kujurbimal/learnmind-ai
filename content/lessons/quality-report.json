@@ -1,37 +1,16 @@
 {
-  "generatedAt": "2026-12-08T08:22:49.205Z",
-  "requestedBatchSize": 4,
-  "publishedCount": 3,
-  "failedCount": 1,
-  "failures": [
-    {
-      "topic": "Genetics: inheritance, DNA, and gene expression",
-      "course": "Biology",
-      "grade": "Grades 11–12",
-      "error": "Quality review reached token limit."
-    }
-  ],
+  "generatedAt": "2026-12-08T09:03:03.008Z",
+  "requestedBatchSize": 1,
+  "publishedCount": 1,
+  "failedCount": 0,
+  "failures": [],
   "published": [
     {
-      "title": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
-      "course": "Physics",
+      "title": "Genetics: From DNA to Inheritance and Gene Expression",
+      "course": "Biology",
       "grade": "Grades 11–12",
-      "slug": "2026-12-08-motion-forces-and-conservation-connecting-kinematics-newton-s-la",
+      "slug": "2026-12-08-genetics-from-dna-to-inheritance-and-gene-expression",
       "qualityScore": 4.67
-    },
-    {
-      "title": "Chemical Bonding, Molecular Structure, and Periodic Trends",
-      "course": "Chemistry",
-      "grade": "Grades 11–12",
-      "slug": "2026-12-08-chemical-bonding-molecular-structure-and-periodic-trends",
-      "qualityScore": 4.33
-    },
-    {
-      "title": "Building an Analytical Argument: Thesis, Evidence, and Structure",
-      "course": "English",
-      "grade": "Grades 11–12",
-      "slug": "2026-12-08-building-an-analytical-argument-thesis-evidence-and-structure",
-      "qualityScore": 4.33
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "workflow": "Autonomous Education Content",
   "outcome": "success",
-  "runNumber": "14",
-  "runId": "48018502925",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/48018502925",
-  "generatedAt": "2026-12-08T08:22:49.239Z",
-  "lessonLibraryCount": 10,
-  "feedGeneratedAt": "2026-12-08T08:22:49.204Z",
+  "runNumber": "15",
+  "runId": "48025266346",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/48025266346",
+  "generatedAt": "2026-12-08T09:03:03.049Z",
+  "lessonLibraryCount": 11,
+  "feedGeneratedAt": "2026-12-08T09:03:03.008Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
@@ -14,22 +14,15 @@
     "Each quiz answer matches one of four options",
     "HTML output escaped during rendering",
     "AI rubric quality review: BATCH REPORT",
-    "Lessons published this run: 3",
-    "Lessons failed or withheld: 1",
-    "Failure details recorded: 1",
+    "Lessons published this run: 1",
+    "Lessons failed or withheld: 0",
+    "Failure details recorded: 0",
     "Quality gate: average >= 4.0, each category >= 3, zero critical issues"
   ],
   "qualityResult": "batch-report-available",
-  "batchPublishedCount": 3,
-  "batchFailedCount": 1,
-  "batchFailures": [
-    {
-      "topic": "Genetics: inheritance, DNA, and gene expression",
-      "course": "Biology",
-      "grade": "Grades 11–12",
-      "error": "Quality review reached token limit."
-    }
-  ],
+  "batchPublishedCount": 1,
+  "batchFailedCount": 0,
+  "batchFailures": [],
   "qualityScore": null,
   "qualityRubric": null,
   "qualityCriticalIssues": [],

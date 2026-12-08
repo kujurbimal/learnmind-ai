@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "Genetics: From DNA to Inheritance and Gene Expression",
+  "topic": "Genetics: inheritance, DNA, and gene expression",
+  "grade": "Grades 11–12",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 5
+  },
+  "averageScore": 4.67,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz does not assess the DNA structure and replication objective or the gene regulation mechanisms (e.g., lac operon, transcription factors). Mutation-type discrimination (silent, missense, nonsense) is only partly tested. Add 1-2 items to cover these.",
+    "The lesson says the mRNA is antiparallel to the template, but the worked example does not show how to flip the 3'/5' orientation. A short step-by-step line would help students who tend to write the mRNA in the wrong direction.",
+    "The Punnett square examples are described in words only. A simple grid or pedigree sketch would help, especially for the X-linked cross.",
+    "Add a brief note that independent assortment applies to genes on different chromosomes or far apart on the same chromosome. This would prevent confusion later with linkage.",
+    "The lac operon description is simplified, since it omits the repressor and the role of glucose/CAP. Either add a sentence on the repressor or state that the treatment is simplified.",
+    "The sickle cell example could name the amino acid change (glutamic acid to valine) to make the mutation-to-trait link more concrete."
+  ],
+  "summary": "This is an accurate, well-organized, grade-appropriate genetics lesson with correct answer keys and clear explanations, and its main weakness is quiz coverage of several learning objectives.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-08T09:03:03.006Z"
+}
