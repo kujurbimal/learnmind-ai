@@ -80,12 +80,38 @@ Return ONLY valid JSON with:
 Use integer scores. 5=excellent, 4=strong, 3=adequate but needs improvement, 2=weak, 1=seriously flawed. Flag factual errors, incorrect answer keys, misleading explanations, or unsuitable material as critical. Be conservative and do not infer correctness from confident wording.
 LESSON JSON:
 ${JSON.stringify({title:data.title,course:topic.course,grade:topic.grade,description:data.description,learningObjectives:data.learningObjectives,lessonSections:data.lessonSections,quiz:data.quiz})}`;
-  const response = await client.messages.create({
+  // First review with the full lesson context. If the model reaches its output token cap,
+  // retry once with a compacted lesson payload and a larger response allowance.
+  let response = await client.messages.create({
     model: MODEL, max_tokens: 1800,
     messages: [{ role: 'user', content: reviewPrompt }]
   });
+  if (response.stop_reason === 'max_tokens') {
+    console.warn('Quality review hit max_tokens; retrying once with compact review context.');
+    const compactLesson = {
+      title: data.title, course: topic.course, grade: topic.grade,
+      description: String(data.description || '').slice(0, 700),
+      learningObjectives: (data.learningObjectives || []).map(x => String(x).slice(0, 240)),
+      lessonSections: (data.lessonSections || []).map(s => ({
+        heading: String(s.heading || '').slice(0, 180),
+        body: String(s.body || '').slice(0, 900)
+      })),
+      quiz: (data.quiz || []).map(q => ({
+        question: String(q.question || '').slice(0, 400),
+        options: (q.options || []).map(x => String(x).slice(0, 240)),
+        correctAnswer: String(q.correctAnswer || '').slice(0, 240),
+        explanation: String(q.explanation || '').slice(0, 450)
+      }))
+    };
+    const compactPrompt = reviewPrompt.slice(0, reviewPrompt.indexOf('LESSON JSON:')) +
+      'LESSON JSON (compact excerpts; assess these excerpts carefully):\\n' + JSON.stringify(compactLesson);
+    response = await client.messages.create({
+      model: MODEL, max_tokens: 2400,
+      messages: [{ role: 'user', content: compactPrompt }]
+    });
+  }
   const raw = response.content.find(b => b.type === 'text')?.text || '';
-  if (response.stop_reason === 'max_tokens') throw new Error('Quality review reached token limit.');
+  if (response.stop_reason === 'max_tokens') throw new Error('Quality review reached token limit after one compact retry.');
   const cleaned = raw.trim().replaceAll('```json', '').replaceAll('```', '').trim();
   const review = JSON.parse(cleaned);
   const keys = ['accuracy','gradeAppropriateness','objectiveAlignment','clarityAndExamples','quizCorrectness','explanationQuality'];
