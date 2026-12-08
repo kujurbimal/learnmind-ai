@@ -88,7 +88,7 @@ const promotions = lessons.map(l => {
       visualIdea: 'Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer.'
     }
   };
-  return { date, lesson: l, lessonUrl, channels };
+  return { date, lesson: l, lessonUrl, seo: { title: l.title+' | '+l.subject+' | LearnMind.AI', metaDescription: l.description.slice(0,155), targetKeywords: [l.title,l.subject,l.grade,'LearnMind.AI learning resource'] }, channels };
 });
 const report = { generatedAt: new Date().toISOString(), selection: changed.length ? 'changed lesson files from push' : 'lessons updated in last '+windowDays+' days', windowDays, lessonCount: lessons.length, items: promotions };
 fs.writeFileSync(path.join(outDir, 'promotion-drafts.json'), JSON.stringify(report, null, 2));
