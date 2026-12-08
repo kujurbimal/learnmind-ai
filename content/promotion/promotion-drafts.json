@@ -1,0 +1,602 @@
+{
+  "generatedAt": "2026-12-08T09:12:16.706Z",
+  "selection": "lessons updated in last 7 days",
+  "windowDays": 7,
+  "lessonCount": 11,
+  "items": [
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Genetics: From DNA to Inheritance and Gene Expression",
+        "subject": "Biology",
+        "grade": "Grades 11–12",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Biology clearer: Genetics: From DNA to Inheritance and Gene Expression",
+          "script": "Need help with Genetics: From DNA to Inheritance and Gene Expression? This LearnMind.AI lesson for Grades 11–12 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Genetics: From DNA to Inheritance and Gene Expression",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Biology"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Genetics: From DNA to Inheritance and Gene Expression\\n\\nA focused Biology learning resource for Grades 11–12. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Biology",
+            "#Grades11–12"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Genetics: From DNA to Inheritance and Gene Expression (Biology • Grades 11–12). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Biology — Genetics: From DNA to Inheritance and Gene Expression\\n\\nLearnMind.AI offers structured educational material for Grades 11–12. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Genetics: From DNA to Inheritance and Gene Expression | Grades 11–12 Biology Study Guide",
+          "description": "Study Genetics: From DNA to Inheritance and Gene Expression in Biology for Grades 11–12. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
+        "subject": "Physics",
+        "grade": "Grades 11–12",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Physics clearer: Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
+          "script": "Need help with Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities? This LearnMind.AI lesson for Grades 11–12 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Physics"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities\\n\\nA focused Physics learning resource for Grades 11–12. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Physics",
+            "#Grades11–12"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities (Physics • Grades 11–12). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Physics — Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities\\n\\nLearnMind.AI offers structured educational material for Grades 11–12. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities | Grades 11–12 Physics Study Guide",
+          "description": "Study Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities in Physics for Grades 11–12. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Chemical Bonding, Molecular Structure, and Periodic Trends",
+        "subject": "Chemistry",
+        "grade": "Grades 11–12",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Chemistry clearer: Chemical Bonding, Molecular Structure, and Periodic Trends",
+          "script": "Need help with Chemical Bonding, Molecular Structure, and Periodic Trends? This LearnMind.AI lesson for Grades 11–12 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Chemical Bonding, Molecular Structure, and Periodic Trends",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Chemistry"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Chemical Bonding, Molecular Structure, and Periodic Trends\\n\\nA focused Chemistry learning resource for Grades 11–12. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Chemistry",
+            "#Grades11–12"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Chemical Bonding, Molecular Structure, and Periodic Trends (Chemistry • Grades 11–12). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Chemistry — Chemical Bonding, Molecular Structure, and Periodic Trends\\n\\nLearnMind.AI offers structured educational material for Grades 11–12. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Chemical Bonding, Molecular Structure, and Periodic Trends | Grades 11–12 Chemistry Study Guide",
+          "description": "Study Chemical Bonding, Molecular Structure, and Periodic Trends in Chemistry for Grades 11–12. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Building an Analytical Argument: Thesis, Evidence, and Structure",
+        "subject": "English",
+        "grade": "Grades 11–12",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make English clearer: Building an Analytical Argument: Thesis, Evidence, and Structure",
+          "script": "Need help with Building an Analytical Argument: Thesis, Evidence, and Structure? This LearnMind.AI lesson for Grades 11–12 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Building an Analytical Argument: Thesis, Evidence, and Structure",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#English"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Building an Analytical Argument: Thesis, Evidence, and Structure\\n\\nA focused English learning resource for Grades 11–12. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#English",
+            "#Grades11–12"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Building an Analytical Argument: Thesis, Evidence, and Structure (English • Grades 11–12). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | English — Building an Analytical Argument: Thesis, Evidence, and Structure\\n\\nLearnMind.AI offers structured educational material for Grades 11–12. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Building an Analytical Argument: Thesis, Evidence, and Structure | Grades 11–12 English Study Guide",
+          "description": "Study Building an Analytical Argument: Thesis, Evidence, and Structure in English for Grades 11–12. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Variables and Data Types: Storing Information in Programs",
+        "subject": "Computer Science",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Computer Science clearer: Variables and Data Types: Storing Information in Programs",
+          "script": "Need help with Variables and Data Types: Storing Information in Programs? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Variables and Data Types: Storing Information in Programs",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#ComputerScience"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Variables and Data Types: Storing Information in Programs\\n\\nA focused Computer Science learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#ComputerScience",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Variables and Data Types: Storing Information in Programs (Computer Science • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Computer Science — Variables and Data Types: Storing Information in Programs\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Variables and Data Types: Storing Information in Programs | Grades 6–8 Computer Science Study Guide",
+          "description": "Study Variables and Data Types: Storing Information in Programs in Computer Science for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "The Pythagorean Theorem and Right Triangles",
+        "subject": "Mathematics",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Mathematics clearer: The Pythagorean Theorem and Right Triangles",
+          "script": "Need help with The Pythagorean Theorem and Right Triangles? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: The Pythagorean Theorem and Right Triangles",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Mathematics"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 The Pythagorean Theorem and Right Triangles\\n\\nA focused Mathematics learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Mathematics",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: The Pythagorean Theorem and Right Triangles (Mathematics • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Mathematics — The Pythagorean Theorem and Right Triangles\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "The Pythagorean Theorem and Right Triangles | Grades 9–10 Mathematics Study Guide",
+          "description": "Study The Pythagorean Theorem and Right Triangles in Mathematics for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "The Water Cycle and Water Conservation",
+        "subject": "Science",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Science clearer: The Water Cycle and Water Conservation",
+          "script": "Need help with The Water Cycle and Water Conservation? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: The Water Cycle and Water Conservation",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Science"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 The Water Cycle and Water Conservation\\n\\nA focused Science learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Science",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: The Water Cycle and Water Conservation (Science • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Science — The Water Cycle and Water Conservation\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "The Water Cycle and Water Conservation | Grades 6–8 Science Study Guide",
+          "description": "Study The Water Cycle and Water Conservation in Science for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Finding the Main Idea and Supporting Evidence",
+        "subject": "English",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make English clearer: Finding the Main Idea and Supporting Evidence",
+          "script": "Need help with Finding the Main Idea and Supporting Evidence? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Finding the Main Idea and Supporting Evidence",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#English"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Finding the Main Idea and Supporting Evidence\\n\\nA focused English learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#English",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Finding the Main Idea and Supporting Evidence (English • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | English — Finding the Main Idea and Supporting Evidence\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Finding the Main Idea and Supporting Evidence | Grades 6–8 English Study Guide",
+          "description": "Study Finding the Main Idea and Supporting Evidence in English for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Algorithms, Sequencing, and Simple Pseudocode",
+        "subject": "Computer Science",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Computer Science clearer: Algorithms, Sequencing, and Simple Pseudocode",
+          "script": "Need help with Algorithms, Sequencing, and Simple Pseudocode? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Algorithms, Sequencing, and Simple Pseudocode",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#ComputerScience"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Algorithms, Sequencing, and Simple Pseudocode\\n\\nA focused Computer Science learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#ComputerScience",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Algorithms, Sequencing, and Simple Pseudocode (Computer Science • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Computer Science — Algorithms, Sequencing, and Simple Pseudocode\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Algorithms, Sequencing, and Simple Pseudocode | Grades 9–10 Computer Science Study Guide",
+          "description": "Study Algorithms, Sequencing, and Simple Pseudocode in Computer Science for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Linear Equations and Interpreting Slope",
+        "subject": "Mathematics",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Mathematics clearer: Linear Equations and Interpreting Slope",
+          "script": "Need help with Linear Equations and Interpreting Slope? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Linear Equations and Interpreting Slope",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Mathematics"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Linear Equations and Interpreting Slope\\n\\nA focused Mathematics learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Mathematics",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Linear Equations and Interpreting Slope (Mathematics • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Mathematics — Linear Equations and Interpreting Slope\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Linear Equations and Interpreting Slope | Grades 9–10 Mathematics Study Guide",
+          "description": "Study Linear Equations and Interpreting Slope in Mathematics for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "lesson": {
+        "title": "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
+        "subject": "Mathematics",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Mathematics clearer: Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
+          "script": "Need help with Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Mathematics"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication\\n\\nA focused Mathematics learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Mathematics",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication (Mathematics • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Mathematics — Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication | Grades 6–8 Mathematics Study Guide",
+          "description": "Study Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication in Mathematics for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    }
+  ]
+}
