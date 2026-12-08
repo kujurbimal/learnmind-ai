@@ -1,40 +1,124 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:53:22.458Z",
+  "generatedAt": "2026-12-08T08:22:49.204Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 7,
+    "totalLessons": 10,
     "byCourse": {
+      "Chemistry": 1,
       "Computer Science": 2,
-      "English": 1,
+      "English": 2,
       "Mathematics": 3,
+      "Physics": 1,
       "Science": 1
     },
     "byGrade": {
+      "Grades 11–12": 3,
       "Grades 6–8": 4,
       "Grades 9–10": 3
     },
     "byCourseGrade": {
+      "Chemistry|Grades 11–12": 1,
       "Computer Science|Grades 6–8": 1,
       "Computer Science|Grades 9–10": 1,
+      "English|Grades 11–12": 1,
       "English|Grades 6–8": 1,
       "Mathematics|Grades 6–8": 1,
       "Mathematics|Grades 9–10": 2,
+      "Physics|Grades 11–12": 1,
       "Science|Grades 6–8": 1
     },
     "curriculumExpansion": {
-      "expectedCourseGradePairs": 8,
-      "coveredCourseGradePairs": 6,
-      "coveragePercent": 75,
+      "expectedCourseGradePairs": 14,
+      "coveredCourseGradePairs": 9,
+      "coveragePercent": 64.3,
       "missingCourseGradePairs": [
+        "Biology|Grades 11–12",
+        "Computer Science|Grades 11–12",
         "English|Grades 9–10",
+        "Mathematics|Grades 11–12",
         "Science|Grades 9–10"
       ],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-07T08:53:22.458Z"
+    "updatedAt": "2026-12-08T08:22:49.204Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-08-motion-forces-and-conservation-connecting-kinematics-newton-s-la",
+      "slug": "2026-12-08-motion-forces-and-conservation-connecting-kinematics-newton-s-la",
+      "title": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
+      "course": "Physics",
+      "grade": "Grades 11–12",
+      "topic": "Kinematics, Newtonian mechanics, and conservation laws",
+      "topicKey": "Physics|Grades 11–12|kinematics-newtonian-mechanics-and-conservation-laws",
+      "desc": "This lesson links three big ideas in introductory mechanics: describing motion with kinematics, explaining motion with Newton's laws, and predicting outcomes with conservation of energy and momentum. Students work through short examples and learn how to choose the best tool for a problem.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-08T08:20:27.849Z",
+      "downloadURL": "content/lessons/2026-12-08-motion-forces-and-conservation-connecting-kinematics-newton-s-la.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.67,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 5,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-08-chemical-bonding-molecular-structure-and-periodic-trends",
+      "slug": "2026-12-08-chemical-bonding-molecular-structure-and-periodic-trends",
+      "title": "Chemical Bonding, Molecular Structure, and Periodic Trends",
+      "course": "Chemistry",
+      "grade": "Grades 11–12",
+      "topic": "Chemical bonding, molecular structure, and periodic trends",
+      "topicKey": "Chemistry|Grades 11–12|chemical-bonding-molecular-structure-and-periodic-trends",
+      "desc": "Learn how valence electrons drive ionic, covalent, and metallic bonding, how to predict molecular shape and polarity, and how periodic trends such as atomic radius, ionization energy, and electronegativity help explain why substances behave the way they do.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-08T08:21:08.381Z",
+      "downloadURL": "content/lessons/2026-12-08-chemical-bonding-molecular-structure-and-periodic-trends.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.33,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 4,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-08-building-an-analytical-argument-thesis-evidence-and-structure",
+      "slug": "2026-12-08-building-an-analytical-argument-thesis-evidence-and-structure",
+      "title": "Building an Analytical Argument: Thesis, Evidence, and Structure",
+      "course": "English",
+      "grade": "Grades 11–12",
+      "topic": "Analytical writing: thesis, evidence, and argument structure",
+      "topicKey": "English|Grades 11–12|analytical-writing-thesis-evidence-and-argument-structure",
+      "desc": "Learn how to move from summary to analysis by writing a precise, arguable thesis, choosing and explaining relevant evidence, and organizing paragraphs into a logical, persuasive argument. The lesson includes original examples, a revision checklist, and a short quiz.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-08T08:22:49.204Z",
+      "downloadURL": "content/lessons/2026-12-08-building-an-analytical-argument-thesis-evidence-and-structure.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.33,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 4,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-07-variables-and-data-types-storing-information-in-programs",
       "slug": "2026-12-07-variables-and-data-types-storing-information-in-programs",

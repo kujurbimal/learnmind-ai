@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Chemical Bonding, Molecular Structure, and Periodic Trends",
+  "topic": "Chemical bonding, molecular structure, and periodic trends",
+  "grade": "Grades 11–12",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 4,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.33,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The objective to draw Lewis structures has no worked example. Add one, such as CO2 or NH3, showing electron counting, central-atom choice, and a multiple bond.",
+    "Metallic bonding gets only one sentence even though it is named in an objective. Add a short explanation and a comparison of its properties with ionic and covalent substances.",
+    "The quiz does not assess Lewis structures, metallic bonding, ionization energy or electronegativity trends, or the effect of intermolecular forces on properties such as boiling point. Add items for these.",
+    "The electronegativity cutoffs (0.4 and 1.7) are labeled approximate, which is good. Also note that textbooks use different cutoffs, and that bond type is better judged with metal versus nonmetal status and observed properties.",
+    "Hydrogen bonding is described as a strong dipole-dipole attraction. Clarify that it is still much weaker than a covalent bond, and add that dispersion forces also contribute to water's properties.",
+    "Section 5 says the Be-to-B ionization energy drop is caused by subshell energies. Add a brief explanation that the 2p electron in B is higher in energy and better shielded than the 2s electrons in Be.",
+    "The lesson covers a lot of material for one sitting. Consider splitting it or adding checkpoints between sections."
+  ],
+  "summary": "This is an accurate, well-organized lesson with correct quiz keys and sound explanations, but it needs a worked Lewis structure example, fuller coverage of metallic bonding, and broader quiz coverage of the objectives.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-08T08:21:08.381Z"
+}

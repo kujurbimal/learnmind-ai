@@ -1,36 +1,37 @@
 {
-  "generatedAt": "2026-12-07T08:53:22.459Z",
+  "generatedAt": "2026-12-08T08:22:49.205Z",
   "requestedBatchSize": 4,
-  "publishedCount": 2,
-  "failedCount": 2,
+  "publishedCount": 3,
+  "failedCount": 1,
   "failures": [
     {
-      "topic": "Cells, organelles, and how cells function",
-      "course": "Science",
-      "grade": "Grades 9–10",
+      "topic": "Genetics: inheritance, DNA, and gene expression",
+      "course": "Biology",
+      "grade": "Grades 11–12",
       "error": "Quality review reached token limit."
-    },
-    {
-      "topic": "Writing a clear paragraph with a claim and evidence",
-      "course": "English",
-      "grade": "Grades 9–10",
-      "error": "AI quality threshold not met; lesson withheld."
     }
   ],
   "published": [
     {
-      "title": "Variables and Data Types: Storing Information in Programs",
-      "course": "Computer Science",
-      "grade": "Grades 6–8",
-      "slug": "2026-12-07-variables-and-data-types-storing-information-in-programs",
+      "title": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
+      "course": "Physics",
+      "grade": "Grades 11–12",
+      "slug": "2026-12-08-motion-forces-and-conservation-connecting-kinematics-newton-s-la",
+      "qualityScore": 4.67
+    },
+    {
+      "title": "Chemical Bonding, Molecular Structure, and Periodic Trends",
+      "course": "Chemistry",
+      "grade": "Grades 11–12",
+      "slug": "2026-12-08-chemical-bonding-molecular-structure-and-periodic-trends",
       "qualityScore": 4.33
     },
     {
-      "title": "The Pythagorean Theorem and Right Triangles",
-      "course": "Mathematics",
-      "grade": "Grades 9–10",
-      "slug": "2026-12-07-the-pythagorean-theorem-and-right-triangles",
-      "qualityScore": 4.5
+      "title": "Building an Analytical Argument: Thesis, Evidence, and Structure",
+      "course": "English",
+      "grade": "Grades 11–12",
+      "slug": "2026-12-08-building-an-analytical-argument-thesis-evidence-and-structure",
+      "qualityScore": 4.33
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
+  "topic": "Kinematics, Newtonian mechanics, and conservation laws",
+  "grade": "Grades 11–12",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.67,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "Objective 5 (choosing a strategy) is not assessed by any quiz item. Add a question asking which principle best fits a given scenario.",
+    "Objective 4 asks students to distinguish elastic from inelastic collisions. The quiz only covers a perfectly inelastic case. Add an item that checks whether kinetic energy is conserved, or one with an elastic collision.",
+    "The quiz is almost entirely plug-in calculation. Add conceptual items, such as Newton's third law force pairs, or a friction case with a non-constant push.",
+    "Impulse is described as F multiplied by time, which holds only for a constant force. Say so, or write J = F_avg Δt or the integral of F dt.",
+    "The lesson has no worked example using a free-body diagram with a normal force or an angle. It also has no example of work with cos(theta). Adding either would strengthen the link between the objectives and the examples.",
+    "The strategy section could include a worked problem solved two ways, such as the dropped ball by both kinematics and energy. This would show the tools connecting and reinforce the 'choose the best tool' goal.",
+    "Quiz explanations explain the wrong options well for the first two items. The others could do the same, for example by noting that 4.0 m/s ignores the added mass."
+  ],
+  "summary": "The lesson is accurate and well suited to grades 11–12, and all quiz keys and calculations check out; the main weaknesses are that the quiz does not assess the strategy-selection objective or elastic collisions, and its conceptual coverage is thin.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-08T08:20:27.849Z"
+}

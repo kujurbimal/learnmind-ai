@@ -1,0 +1,30 @@
+{
+  "lessonTitle": "Building an Analytical Argument: Thesis, Evidence, and Structure",
+  "topic": "Analytical writing: thesis, evidence, and argument structure",
+  "grade": "Grades 11–12",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 4,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.33,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz explanation for Q1 refers to 'Option B', but the options are not lettered and may be shuffled. Refer to the option's content instead.",
+    "The quiz does not directly assess two objectives: distinguishing summary from analysis, and applying the revision checklist. Add an item that asks learners to classify summary vs. analysis statements, and one that asks them to use the checklist on a short draft.",
+    "The running example mixes 'character' and 'narrator'. Use one term consistently.",
+    "The quote-sandwich model has no actual quotation in its 'present' step, so learners never see how to integrate a quoted phrase smoothly. Add a short invented quotation and show how to embed it grammatically.",
+    "For Grades 11–12, the content is solid but somewhat introductory. Consider adding a before-and-after revision of a weak paragraph, a note on analyzing nonliterary sources, or a brief look at nuanced or qualified theses.",
+    "The 'at least as much explanation as evidence' rule of thumb is useful, but it should be framed as a heuristic. Strong analytical paragraphs often contain more commentary than evidence.",
+    "Strengthen the counterargument section with an example of a full concession-and-rebuttal, and note where in the essay it can appear.",
+    "The revision checklist appears only at the very end. Add a short practice step or sample application so learners can see how to use it."
+  ],
+  "summary": "This is an accurate, clear, well-aligned lesson with a correct, unambiguous quiz; the gaps are limited quiz coverage of two objectives and some missing depth and examples for Grades 11–12.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-08T08:22:49.203Z"
+}

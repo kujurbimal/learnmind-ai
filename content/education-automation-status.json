@@ -1,12 +1,12 @@
 {
   "workflow": "Autonomous Education Content",
   "outcome": "success",
-  "runNumber": "13",
-  "runId": "47784132880",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/47784132880",
-  "generatedAt": "2026-12-07T08:53:22.501Z",
-  "lessonLibraryCount": 7,
-  "feedGeneratedAt": "2026-12-07T08:53:22.458Z",
+  "runNumber": "14",
+  "runId": "48018502925",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/48018502925",
+  "generatedAt": "2026-12-08T08:22:49.239Z",
+  "lessonLibraryCount": 10,
+  "feedGeneratedAt": "2026-12-08T08:22:49.204Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
@@ -14,26 +14,20 @@
     "Each quiz answer matches one of four options",
     "HTML output escaped during rendering",
     "AI rubric quality review: BATCH REPORT",
-    "Lessons published this run: 2",
-    "Lessons failed or withheld: 2",
-    "Failure details recorded: 2",
+    "Lessons published this run: 3",
+    "Lessons failed or withheld: 1",
+    "Failure details recorded: 1",
     "Quality gate: average >= 4.0, each category >= 3, zero critical issues"
   ],
   "qualityResult": "batch-report-available",
-  "batchPublishedCount": 2,
-  "batchFailedCount": 2,
+  "batchPublishedCount": 3,
+  "batchFailedCount": 1,
   "batchFailures": [
     {
-      "topic": "Cells, organelles, and how cells function",
-      "course": "Science",
-      "grade": "Grades 9–10",
+      "topic": "Genetics: inheritance, DNA, and gene expression",
+      "course": "Biology",
+      "grade": "Grades 11–12",
       "error": "Quality review reached token limit."
-    },
-    {
-      "topic": "Writing a clear paragraph with a claim and evidence",
-      "course": "English",
-      "grade": "Grades 9–10",
-      "error": "AI quality threshold not met; lesson withheld."
     }
   ],
   "qualityScore": null,
