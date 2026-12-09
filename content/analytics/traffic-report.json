@@ -1,6 +1,6 @@
 {
   "status": "partial",
-  "generatedAt": "2026-12-09T08:53:46.478Z",
+  "generatedAt": "2026-12-09T19:57:44.727Z",
   "period": {
     "startDate": "2026-11-11",
     "endDate": "2026-12-08",
@@ -17,6 +17,24 @@
       "country",
       "page",
       "device"
+    ],
+    "gscErrorDetails": [
+      {
+        "dimension": "query",
+        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+      },
+      {
+        "dimension": "country",
+        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+      },
+      {
+        "dimension": "page",
+        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+      },
+      {
+        "dimension": "device",
+        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+      }
     ]
   },
   "searchConsole": {
