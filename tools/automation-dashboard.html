@@ -100,7 +100,8 @@ const gaStatus=traffic?.analytics4?.status||'unavailable';
 const gscErrorCount=Array.isArray(tSummary.gscDimensionsWithErrors)?tSummary.gscDimensionsWithErrors.length:0;
 let growthMsg='Report status: '+tStatus+' · Period: '+(tPeriod?.startDate||'—')+' to '+(tPeriod?.endDate||'—')+' · GA4: '+gaStatus;
 if(tStatus==='setup-required'||gaStatus==='not-configured') growthMsg+=' · Configure GA4_PROPERTY_ID and grant the service account access; enable Search Console API if it is disabled.';
-if(tStatus==='partial'||gscErrorCount) growthMsg+=' · Search Console dimensions with errors: '+gscErrorCount+'. Check API enablement and permissions.';
+if(tStatus==='partial'||gscErrorCount){growthMsg+=' · Search Console dimensions with errors: '+gscErrorCount+'. Check API enablement and permissions.';const details=traffic?.summary?.gscErrorDetails||[];if(details.length)growthMsg+=' Details: '+details.map(x=>x.dimension+': '+String(x.message||'').slice(0,220)).join(' | ');}
+if(gaStatus==='error'&&traffic?.analytics4?.message)growthMsg+=' · GA4 API detail: '+String(traffic.analytics4.message).slice(0,350);
 $('growthStatus').textContent=growthMsg;
 $('growthStatus').className='growth-status'+((tStatus!=='ok'||gaStatus!=='ok')?' warn':'');
 function growthTable(headers,rows){if(!rows?.length)return '<div class="empty">No rows reported for this period.</div>';return '<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
