@@ -51,7 +51,7 @@ async function main() {
       }));
     } catch (error) {
       gsc[dimension] = [];
-      gsc[dimension+'_error'] = error.message;
+      gsc[dimension+'_error'] = String(error.message || error).slice(0, 700);
     }
   }
   let ga4 = { status: 'not-configured', rows: [] };
@@ -72,13 +72,13 @@ async function main() {
         engagedSessions:Number(r.metricValues?.[2]?.value || 0),
         engagementRate:Number(r.metricValues?.[3]?.value || 0)
       }))};
-    } catch(error) { ga4 = {status:'error', message:error.message, rows:[]}; }
+    } catch(error) { ga4 = {status:'error', message:String(error.message || error).slice(0, 1000), rows:[]}; }
   }
   const gscErrors = ['query','country','page','device'].filter(d => Boolean(gsc[d+'_error']));
   const reportStatus = gscErrors.length || ga4.status === 'error' ? 'partial' : (ga4.status === 'not-configured' ? 'setup-required' : 'ok');
   const totals = (gsc.query || []).reduce((a,r) => ({clicks:a.clicks+r.clicks, impressions:a.impressions+r.impressions}), {clicks:0,impressions:0});
   const report={status:reportStatus, generatedAt:new Date().toISOString(), period:{startDate,endDate,days}, siteUrl,
-    summary:{searchClicks:totals.clicks,searchImpressions:totals.impressions,averageCtr:totals.impressions ? totals.clicks/totals.impressions : 0,ga4Sessions:(ga4.rows||[]).reduce((n,r)=>n+r.sessions,0),gscDimensionsWithErrors:gscErrors},
+    summary:{searchClicks:totals.clicks,searchImpressions:totals.impressions,averageCtr:totals.impressions ? totals.clicks/totals.impressions : 0,ga4Sessions:(ga4.rows||[]).reduce((n,r)=>n+r.sessions,0),gscDimensionsWithErrors:gscErrors,gscErrorDetails:gscErrors.map(dimension=>({dimension,message:gsc[dimension+'_error']}))},
     searchConsole:gsc, analytics4:ga4, privacy:'Aggregated Search Console and GA4 reports only; no user-level identifiers or learner profiles.'};
   writeJson('traffic-report.json',report);
   const queryRows=(gsc.query||[]).slice(0,25).map(r=>[r.key,r.clicks,r.impressions,(r.ctr*100).toFixed(2)+'%',r.position.toFixed(1)]);
