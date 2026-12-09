@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Writing a Clear Paragraph with a Claim and Evidence",
+  "topic": "Writing a clear paragraph with a claim and evidence",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 4,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.33,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The description promises practice, but the lesson has no guided practice or revision exercise. For example, it could ask learners to turn a weak claim into a strong one or to revise a paragraph that has no reasoning.",
+    "The quiz does not assess the objectives on revising a paragraph or on distinguishing a claim from a fact or topic with a more nuanced item. Q1 only partly covers the distinction.",
+    "Several distractors are obviously silly ('Whatever,', 'Because I said so,'), which makes Q4 too easy for grades 9–10. Plausible weak signal phrases would test discrimination better.",
+    "The model paragraph's claim ('Mara is a determined character') is fairly basic and character-descriptive. A more interpretive claim would show grade-level analysis better, and the model could use a short quoted detail to demonstrate quotation handling.",
+    "The model paragraph does not label the reasoning and closing sentences as clearly as it could. The 'Fact' example about school start times is also a loosely verifiable statistic, so a safer example would help.",
+    "The lesson calls CER a memory tool but describes four parts, which could briefly confuse learners. State explicitly that the closing sentence extends CER.",
+    "The 'Revising Your Paragraph' section is a list of questions rather than a worked before-and-after revision example."
+  ],
+  "summary": "This is an accurate, clear, well-structured lesson with correct quiz keys, but it lacks hands-on practice, the quiz is somewhat easy and skips the revision objective, and the model could be more analytical.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-09T17:06:30.529Z"
+}

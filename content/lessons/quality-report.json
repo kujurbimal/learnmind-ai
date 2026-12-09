@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-08T14:43:54.627Z",
+  "generatedAt": "2026-12-09T17:06:30.530Z",
   "requestedBatchSize": 2,
   "publishedCount": 2,
   "failedCount": 0,
   "failures": [],
   "published": [
     {
-      "title": "Forces and Motion: Understanding Newton's Three Laws",
+      "title": "Inside the Cell: Organelles and How Cells Function",
       "course": "Science",
-      "grade": "Grades 6–8",
-      "slug": "2026-12-08-forces-and-motion-understanding-newton-s-three-laws",
+      "grade": "Grades 9–10",
+      "slug": "2026-12-09-inside-the-cell-organelles-and-how-cells-function",
       "qualityScore": 4.67
     },
     {
-      "title": "Building Blocks of Language: Parts of Speech and Sentence Construction",
+      "title": "Writing a Clear Paragraph with a Claim and Evidence",
       "course": "English",
-      "grade": "Grades 6–8",
-      "slug": "2026-12-08-building-blocks-of-language-parts-of-speech-and-sentence-constru",
-      "qualityScore": 4.67
+      "grade": "Grades 9–10",
+      "slug": "2026-12-09-writing-a-clear-paragraph-with-a-claim-and-evidence",
+      "qualityScore": 4.33
     }
   ]
 }

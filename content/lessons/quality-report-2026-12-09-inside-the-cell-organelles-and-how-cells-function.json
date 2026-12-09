@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "Inside the Cell: Organelles and How Cells Function",
+  "topic": "Cells, organelles, and how cells function",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.67,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz has only 5 items and does not assess osmosis or facilitated diffusion, lysosomes, chloroplast function, or the 'why the cell is the basic unit' part of the objectives. Add 2–3 items, for example an osmosis/tonicity scenario and a lysosome or chloroplast function item.",
+    "The photosynthesis sentence 'in the chloroplasts of plants and algae and in some bacteria' could imply bacteria have chloroplasts. Clarify that photosynthetic bacteria such as cyanobacteria lack chloroplasts and photosynthesize using their membranes.",
+    "The osmosis example should state that water moves toward the region with the lower water concentration (higher solute concentration). It should also say that a red blood cell in pure water can burst (lyse), not just swell.",
+    "The Q4 explanation lumps osmosis in with 'high to low concentration' movement without saying this refers to water concentration, which could confuse students.",
+    "Add a short note that the cell membrane is also called the plasma membrane, and perhaps briefly mention the mitochondria's role in plant cells in the organelle section.",
+    "The quiz mostly tests recall. Add one data or scenario item, such as comparing cell types or interpreting an osmosis setup, to raise the cognitive level for Grades 9–10."
+  ],
+  "summary": "This is an accurate, well-organized, grade-appropriate lesson with correct quiz keys and clear explanations; its main weaknesses are narrow quiz coverage of the objectives and a few small wording ambiguities.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-09T17:05:50.974Z"
+}

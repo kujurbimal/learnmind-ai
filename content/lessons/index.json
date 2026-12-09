@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T14:43:54.626Z",
+  "generatedAt": "2026-12-09T17:06:30.530Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 13,
+    "totalLessons": 15,
     "byCourse": {
       "Biology": 1,
       "Chemistry": 1,
       "Computer Science": 2,
-      "English": 3,
+      "English": 4,
       "Mathematics": 3,
       "Physics": 1,
-      "Science": 2
+      "Science": 3
     },
     "byGrade": {
       "Grades 11–12": 4,
       "Grades 6–8": 6,
-      "Grades 9–10": 3
+      "Grades 9–10": 5
     },
     "byCourseGrade": {
       "Biology|Grades 11–12": 1,
@@ -25,26 +25,76 @@
       "Computer Science|Grades 9–10": 1,
       "English|Grades 11–12": 1,
       "English|Grades 6–8": 2,
+      "English|Grades 9–10": 1,
       "Mathematics|Grades 6–8": 1,
       "Mathematics|Grades 9–10": 2,
       "Physics|Grades 11–12": 1,
-      "Science|Grades 6–8": 2
+      "Science|Grades 6–8": 2,
+      "Science|Grades 9–10": 1
     },
     "curriculumExpansion": {
       "expectedCourseGradePairs": 14,
-      "coveredCourseGradePairs": 10,
-      "coveragePercent": 71.4,
+      "coveredCourseGradePairs": 12,
+      "coveragePercent": 85.7,
       "missingCourseGradePairs": [
         "Computer Science|Grades 11–12",
-        "English|Grades 9–10",
-        "Mathematics|Grades 11–12",
-        "Science|Grades 9–10"
+        "Mathematics|Grades 11–12"
       ],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-08T14:43:54.626Z"
+    "updatedAt": "2026-12-09T17:06:30.530Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-09-inside-the-cell-organelles-and-how-cells-function",
+      "slug": "2026-12-09-inside-the-cell-organelles-and-how-cells-function",
+      "title": "Inside the Cell: Organelles and How Cells Function",
+      "course": "Science",
+      "grade": "Grades 9–10",
+      "topic": "Cells, organelles, and how cells function",
+      "topicKey": "Science|Grades 9–10|cells-organelles-and-how-cells-function",
+      "desc": "Explore the cell as the basic unit of life. Students compare prokaryotic and eukaryotic cells, learn the jobs of major organelles, see how materials cross the cell membrane, and connect photosynthesis and cellular respiration to the energy a cell needs.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-09T17:05:50.974Z",
+      "downloadURL": "content/lessons/2026-12-09-inside-the-cell-organelles-and-how-cells-function.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.67,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 5,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-09-writing-a-clear-paragraph-with-a-claim-and-evidence",
+      "slug": "2026-12-09-writing-a-clear-paragraph-with-a-claim-and-evidence",
+      "title": "Writing a Clear Paragraph with a Claim and Evidence",
+      "course": "English",
+      "grade": "Grades 9–10",
+      "topic": "Writing a clear paragraph with a claim and evidence",
+      "topicKey": "English|Grades 9–10|writing-a-clear-paragraph-with-a-claim-and-evidence",
+      "desc": "Learn how to build a focused paragraph that makes a clear claim, supports it with relevant evidence, and explains how the evidence proves the point. Practice with an original model paragraph and a revision checklist.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-09T17:06:30.529Z",
+      "downloadURL": "content/lessons/2026-12-09-writing-a-clear-paragraph-with-a-claim-and-evidence.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.33,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 4,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-08-forces-and-motion-understanding-newton-s-three-laws",
       "slug": "2026-12-08-forces-and-motion-understanding-newton-s-three-laws",
