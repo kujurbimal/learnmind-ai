@@ -1,6 +1,6 @@
 {
   "status": "partial",
-  "generatedAt": "2026-12-09T08:10:55.139Z",
+  "generatedAt": "2026-12-09T08:53:46.478Z",
   "period": {
     "startDate": "2026-11-11",
     "endDate": "2026-12-08",
@@ -30,7 +30,8 @@
     "device_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
   },
   "analytics4": {
-    "status": "not-configured",
+    "status": "error",
+    "message": "Google Analytics Data API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/analyticsdata.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
     "rows": []
   },
   "privacy": "Aggregated Search Console and GA4 reports only; no user-level identifiers or learner profiles."

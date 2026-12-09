@@ -1,7 +1,7 @@
 # LearnMind.AI SEO & Traffic Analytics
 
 Report status: partial
-Generated: 2026-12-09T08:10:55.139Z
+Generated: 2026-12-09T08:53:46.478Z
 Period: 2026-11-11 to 2026-12-08
 
 ## Summary
@@ -11,7 +11,7 @@ Period: 2026-11-11 to 2026-12-08
 | Search impressions | 0 |
 | Average CTR | 0.00% |
 | GA4 sessions | 0 |
-| GA4 status | not-configured |
+| GA4 status | error |
 
 ## Search queries
 | Query | Clicks | Impressions | CTR | Avg position |
