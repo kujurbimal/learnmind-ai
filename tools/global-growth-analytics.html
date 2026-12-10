@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LearnMind.AI — Global Growth Analytics</title>
+<meta name="description" content="Aggregated Google Search Console and GA4 performance dashboard for LearnMind.AI.">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-57279ZRB');</script>
+<!-- End Google Tag Manager -->
+<style>
+:root{color-scheme:dark;--bg:#080d24;--panel:#111936;--panel2:#172247;--line:#2b3964;--text:#eef2ff;--muted:#a2afd2;--blue:#7b94ff;--gold:#f4ca55;--green:#4ade80;--red:#fb7185;--orange:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#1a2858 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}header{border-bottom:1px solid var(--line);background:#0b1230cc}main{max-width:1200px;margin:auto;padding:24px}header .inner{max-width:1200px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{margin:0;font-size:clamp(1.5rem,4vw,2.3rem)}h1 span{color:var(--gold)}h2{margin:28px 0 12px}p{margin:8px 0}.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:.85rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.metric{font-size:1.8rem;font-weight:750;color:var(--gold);display:block;margin:4px 0}.label{color:var(--muted);font-size:.9rem}.notice{border-left:4px solid var(--orange);background:#2a2415;padding:14px;border-radius:8px;margin:16px 0}.notice.good{border-color:var(--green);background:#10251d}.notice.bad{border-color:var(--red);background:#2b1720}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{display:inline-block;background:#526ff7;color:white;text-decoration:none;border-radius:9px;padding:10px 14px;font-weight:650}.btn.secondary{background:#202c51;border:1px solid var(--line)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.9rem}th{background:#182345;color:#dbe4ff;position:sticky;top:0}td{overflow-wrap:anywhere}tr:last-child td{border-bottom:0}.empty{color:var(--muted);padding:14px}.small{font-size:.86rem}.sections{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){main{padding:15px}.sections{grid-template-columns:1fr}header .inner{padding:15px}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57279ZRB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header><div class="inner"><h1>🌍 LearnMind.AI <span>Global Growth Analytics</span></h1><span class="pill">Aggregated reporting · No learner profiles</span></div></header>
+<main>
+<p class="muted">Track search visibility and site acquisition with the latest repository-generated report. Values are sourced from the committed analytics report—not demo data.</p>
+<div class="actions"><a class="btn" href="https://analytics.google.com/" target="_blank" rel="noopener">Open GA4</a><a class="btn secondary" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Flearnmind-ai.study%2F" target="_blank" rel="noopener">Open Search Console</a><a class="btn secondary" href="../content/analytics/traffic-report.json">Report JSON</a><a class="btn secondary" href="../content/analytics/traffic-report.md">Report Markdown</a><a class="btn secondary" href="../docs/global-traffic-analytics-setup.md">Setup guide</a></div>
+<div id="status" class="notice">Loading analytics report…</div>
+<section class="cards">
+<div class="card"><span class="label">Search clicks</span><strong class="metric" id="clicks">—</strong><span class="label">Google Search Console</span></div>
+<div class="card"><span class="label">Search impressions</span><strong class="metric" id="impressions">—</strong><span class="label">Google Search Console</span></div>
+<div class="card"><span class="label">Average CTR</span><strong class="metric" id="ctr">—</strong><span class="label">Clicks / impressions</span></div>
+<div class="card"><span class="label">GA4 sessions</span><strong class="metric" id="sessions">—</strong><span class="label">Aggregated sessions</span></div>
+<div class="card"><span class="label">Report window</span><strong class="metric" id="period" style="font-size:1.05rem">—</strong><span class="label" id="updated">Last report —</span></div>
+</section>
+<div class="sections">
+<section><h2>🌐 Top search countries</h2><div id="countries" class="table-wrap"></div></section>
+<section><h2>📄 Top search landing pages</h2><div id="pages" class="table-wrap"></div></section>
+</div>
+<div class="sections">
+<section><h2>🔎 Search queries</h2><div id="queries" class="table-wrap"></div></section>
+<section><h2>📱 Search devices</h2><div id="devices" class="table-wrap"></div></section>
+</div>
+<section><h2>📊 GA4 country × landing page</h2><div id="ga4" class="table-wrap"></div><p class="muted small">Country and landing-page totals are aggregated. User counts are reported at aggregate dimension level and are not learner profiles.</p></section>
+<section><h2>Connect and refresh data</h2><div class="card"><p>Automated daily report is driven by the GitHub Actions workflow. To enable data collection, configure the Google service account secret and numeric GA4 property ID, then enable Google Search Console API and Google Analytics Data API in the linked Google Cloud project.</p><div class="actions"><a class="btn secondary" href="https://github.com/kujurbimal/learnmind-ai/actions/workflows/global-traffic-analytics.yml" target="_blank" rel="noopener">Run analytics workflow</a><a class="btn secondary" href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com" target="_blank" rel="noopener">Enable Search Console API</a><a class="btn secondary" href="https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com" target="_blank" rel="noopener">Enable GA Data API</a></div><p class="muted small">Never put service-account credentials in this page or commit them to the repository. Report refresh may take a few minutes after API activation.</p></div></section>
+<footer class="muted small" style="padding:20px 0">LearnMind.AI · <a style="color:var(--blue)" href="https://learnmind-ai.study/">Website</a> · Reporting is privacy-conscious and aggregated.</footer>
+</main>
+<script>
+const fmt=n=>Number(n||0).toLocaleString();
+function renderTable(id,headers,rows){const el=document.getElementById(id);if(!rows||!rows.length){el.innerHTML='<div class="empty">No report rows available yet. Check report status and Google API access.</div>';return;}const head='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead>';const body='<tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+String(v??'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</td>').join('')+'</tr>').join('')+'</tbody>';el.innerHTML='<table>'+head+body+'</table>';}
+fetch('../content/analytics/traffic-report.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Analytics report file not available');return r.json();}).then(d=>{
+const s=d.summary||{};document.getElementById('clicks').textContent=fmt(s.searchClicks);document.getElementById('impressions').textContent=fmt(s.searchImpressions);document.getElementById('ctr').textContent=Number.isFinite(s.averageCtr)?(s.averageCtr*100).toFixed(2)+'%':'—';document.getElementById('sessions').textContent=fmt(s.ga4Sessions);
+const p=d.period||{};document.getElementById('period').textContent=p.startDate&&p.endDate?p.startDate+' → '+p.endDate:'Not set';document.getElementById('updated').textContent='Last report '+(d.generatedAt?new Date(d.generatedAt).toLocaleString():'timestamp unavailable');
+const status=document.getElementById('status');const st=d.status||'unknown';status.className='notice '+(st==='ok'?'good':(st==='partial'?'bad':''));status.textContent='Report status: '+st.replace(/-/g,' ')+'. '+(d.message||((s.gscErrorDetails||[]).length?'Some Search Console dimensions failed. See the error detail in report JSON.':(d.analytics4&&d.analytics4.message)||''));
+const sc=d.searchConsole||{};const rows=(arr,fields)=> (arr||[]).slice(0,15).map(r=>fields.map(f=>f(r)));
+renderTable('countries',['Country','Clicks','Impressions','CTR','Avg position'],rows(sc.country,[r=>r.key,r=>fmt(r.clicks),r=>fmt(r.impressions),r=>(Number(r.ctr||0)*100).toFixed(2)+'%',r=>Number(r.position||0).toFixed(1)]));
+renderTable('pages',['Landing page','Clicks','Impressions','CTR','Avg position'],rows(sc.page,[r=>r.key,r=>fmt(r.clicks),r=>fmt(r.impressions),r=>(Number(r.ctr||0)*100).toFixed(2)+'%',r=>Number(r.position||0).toFixed(1)]));
+renderTable('queries',['Query','Clicks','Impressions','CTR','Avg position'],rows(sc.query,[r=>r.key,r=>fmt(r.clicks),r=>fmt(r.impressions),r=>(Number(r.ctr||0)*100).toFixed(2)+'%',r=>Number(r.position||0).toFixed(1)]));
+renderTable('devices',['Device','Clicks','Impressions','CTR','Avg position'],rows(sc.device,[r=>r.key,r=>fmt(r.clicks),r=>fmt(r.impressions),r=>(Number(r.ctr||0)*100).toFixed(2)+'%',r=>Number(r.position||0).toFixed(1)]));
+const ga=d.analytics4||{};renderTable('ga4',['Country','Landing page','Sessions','Users','Engaged sessions','Engagement rate'],(ga.rows||[]).slice(0,25).map(r=>[r.country,r.landingPage,fmt(r.sessions),fmt(r.users),fmt(r.engagedSessions),(Number(r.engagementRate||0)*100).toFixed(2)+'%']));
+}).catch(e=>{const n=document.getElementById('status');n.className='notice bad';n.textContent=e.message+'. Open setup guide or analytics workflow.';});
+</script>
+</body></html>
