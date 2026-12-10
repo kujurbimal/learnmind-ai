@@ -1,9 +1,9 @@
 {
   "status": "partial",
-  "generatedAt": "2026-12-09T19:57:44.727Z",
+  "generatedAt": "2026-12-10T09:58:22.163Z",
   "period": {
-    "startDate": "2026-11-11",
-    "endDate": "2026-12-08",
+    "startDate": "2026-11-12",
+    "endDate": "2026-12-09",
     "days": 28
   },
   "siteUrl": "https://learnmind-ai.study/",
@@ -21,35 +21,35 @@
     "gscErrorDetails": [
       {
         "dimension": "query",
-        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+        "message": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999."
       },
       {
         "dimension": "country",
-        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+        "message": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999."
       },
       {
         "dimension": "page",
-        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+        "message": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999."
       },
       {
         "dimension": "device",
-        "message": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+        "message": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999."
       }
     ]
   },
   "searchConsole": {
     "query": [],
-    "query_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "query_error": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999.",
     "country": [],
-    "country_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "country_error": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999.",
     "page": [],
-    "page_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "page_error": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999.",
     "device": [],
-    "device_error": "Google Search Console API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+    "device_error": "User does not have sufficient permission for site 'https://learnmind-ai.study/'. See also: https://support.google.com/webmasters/answer/2451999."
   },
   "analytics4": {
     "status": "error",
-    "message": "Google Analytics Data API has not been used in project 290401372961 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/analyticsdata.googleapis.com/overview?project=290401372961 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "message": "User does not have sufficient permissions for this property. To learn more about Property ID, see https://developers.google.com/analytics/devguides/reporting/data/v1/property-id.",
     "rows": []
   },
   "privacy": "Aggregated Search Console and GA4 reports only; no user-level identifiers or learner profiles."
