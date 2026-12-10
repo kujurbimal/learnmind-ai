@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T17:06:30.530Z",
+  "generatedAt": "2026-12-10T18:39:41.101Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 15,
+    "totalLessons": 17,
     "byCourse": {
       "Biology": 1,
       "Chemistry": 1,
-      "Computer Science": 2,
+      "Computer Science": 3,
       "English": 4,
       "Mathematics": 3,
       "Physics": 1,
-      "Science": 3
+      "Science": 4
     },
     "byGrade": {
       "Grades 11–12": 4,
       "Grades 6–8": 6,
-      "Grades 9–10": 5
+      "Grades 9–10": 7
     },
     "byCourseGrade": {
       "Biology|Grades 11–12": 1,
       "Chemistry|Grades 11–12": 1,
       "Computer Science|Grades 6–8": 1,
-      "Computer Science|Grades 9–10": 1,
+      "Computer Science|Grades 9–10": 2,
       "English|Grades 11–12": 1,
       "English|Grades 6–8": 2,
       "English|Grades 9–10": 1,
@@ -30,7 +30,7 @@
       "Mathematics|Grades 9–10": 2,
       "Physics|Grades 11–12": 1,
       "Science|Grades 6–8": 2,
-      "Science|Grades 9–10": 1
+      "Science|Grades 9–10": 2
     },
     "curriculumExpansion": {
       "expectedCourseGradePairs": 14,
@@ -42,9 +42,59 @@
       ],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-09T17:06:30.530Z"
+    "updatedAt": "2026-12-10T18:39:41.101Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-10-conditionals-loops-and-tracing-program-logic",
+      "slug": "2026-12-10-conditionals-loops-and-tracing-program-logic",
+      "title": "Conditionals, Loops, and Tracing Program Logic",
+      "course": "Computer Science",
+      "grade": "Grades 9–10",
+      "topic": "Conditionals, loops, and tracing program logic",
+      "topicKey": "Computer Science|Grades 9–10|conditionals-loops-and-tracing-program-logic",
+      "desc": "Students learn how if/elif/else statements and while/for loops control the order in which a program runs. They practice tracing code by hand with trace tables to predict output and find common logic errors such as off-by-one mistakes, misordered conditions, and infinite loops.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-10T18:39:05.826Z",
+      "downloadURL": "content/lessons/2026-12-10-conditionals-loops-and-tracing-program-logic.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.67,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 5
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-10-building-blocks-of-matter-atoms-elements-compounds-and-the-perio",
+      "slug": "2026-12-10-building-blocks-of-matter-atoms-elements-compounds-and-the-perio",
+      "title": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
+      "course": "Science",
+      "grade": "Grades 9–10",
+      "topic": "Atoms, elements, compounds, and the periodic table",
+      "topicKey": "Science|Grades 9–10|atoms-elements-compounds-and-the-periodic-table",
+      "desc": "Explore how atoms make up all matter, how elements differ from compounds, and how the periodic table organizes the elements so you can predict their properties.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-10T18:39:41.101Z",
+      "downloadURL": "content/lessons/2026-12-10-building-blocks-of-matter-atoms-elements-compounds-and-the-perio.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.5,
+      "qualityRubric": {
+        "accuracy": 4,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 5,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-09-inside-the-cell-organelles-and-how-cells-function",
       "slug": "2026-12-09-inside-the-cell-organelles-and-how-cells-function",

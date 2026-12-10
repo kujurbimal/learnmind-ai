@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
+  "topic": "Atoms, elements, compounds, and the periodic table",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 4,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.5,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The claim that elements in the same group have the same number of outer-shell electrons holds for main-group elements only. Helium (Group 18) has 2 valence electrons, and transition metals do not follow the pattern. Add 'main-group' or a brief note.",
+    "Periods are defined only as horizontal rows. Objective 4 asks what position tells us, so add that elements in a period have the same number of occupied energy levels and that properties change across a period.",
+    "The quiz has no item on mixtures, and none on the charge or location of subatomic particles or on calculating protons and electrons. Add a mixture-versus-compound question and a particle charge/location question to cover objectives 1 and 3.",
+    "The distractor 'They cannot be predicted or observed' is implausible. Replace it with a more realistic misconception, such as 'They keep the properties of the most abundant element.'",
+    "'1 sodium atom for every 1 chlorine atom' in NaCl is a simplification, since ionic compounds consist of ions in a 1:1 ratio, not discrete atoms. The lesson partly clarifies this later, so consider saying 'ions in a 1:1 ratio' or 'formula unit.'",
+    "Briefly explain that the average atomic mass shown on the table is a weighted average of isotopes, to avoid confusion with mass number.",
+    "Hydrogen sits in Group 1 but is not an alkali metal. A short note would prevent confusion when students read the table."
+  ],
+  "summary": "This is an accurate, well-organized, grade-appropriate lesson with a correct quiz, and it needs only minor refinements to precision, periods coverage, and quiz coverage of mixtures and particle properties.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-10T18:39:41.100Z"
+}

@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-09T17:06:30.530Z",
+  "generatedAt": "2026-12-10T18:39:41.102Z",
   "requestedBatchSize": 2,
   "publishedCount": 2,
   "failedCount": 0,
   "failures": [],
   "published": [
     {
-      "title": "Inside the Cell: Organelles and How Cells Function",
-      "course": "Science",
+      "title": "Conditionals, Loops, and Tracing Program Logic",
+      "course": "Computer Science",
       "grade": "Grades 9–10",
-      "slug": "2026-12-09-inside-the-cell-organelles-and-how-cells-function",
+      "slug": "2026-12-10-conditionals-loops-and-tracing-program-logic",
       "qualityScore": 4.67
     },
     {
-      "title": "Writing a Clear Paragraph with a Claim and Evidence",
-      "course": "English",
+      "title": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
+      "course": "Science",
       "grade": "Grades 9–10",
-      "slug": "2026-12-09-writing-a-clear-paragraph-with-a-claim-and-evidence",
-      "qualityScore": 4.33
+      "slug": "2026-12-10-building-blocks-of-matter-atoms-elements-compounds-and-the-perio",
+      "qualityScore": 4.5
     }
   ]
 }
