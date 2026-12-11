@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Differential Calculus: Limits, Derivatives, and Real-World Applications",
+  "topic": "Differential calculus: limits, derivatives, and applications",
+  "grade": "Grades 11–12",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 4,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 5
+  },
+  "averageScore": 4.5,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quotient rule is stated but has no worked example or quiz item, even though the objective lists it. Add one, e.g. differentiate (x^2+1)/(x-3).",
+    "The quiz never assesses the limit definition of the derivative, motion (velocity and acceleration), or interpreting a derivative with units. Add items for these to cover objectives 2 and 4.",
+    "Add a short example of a limit that does not exist, such as a jump discontinuity with unequal one-sided limits, or a limit by rationalizing. The lesson mentions both ideas but does not show them.",
+    "Say that critical points must lie in the domain of f, since f'(x) undefined at a point outside the domain does not give a critical point.",
+    "The second derivative test is inconclusive when f''(c)=0, and the lesson does not say so. Mention the first derivative test or this caveat.",
+    "The quiz distractors are plausible and unambiguous. One more conceptual item, such as explaining why |x| is not differentiable at 0, would add variety.",
+    "In the optimization example, mention checking the endpoints or the open interval, since the domain is 0<x<20. The max is justified only through A''<0."
+  ],
+  "summary": "The lesson is mathematically accurate, well-organized, and has a correct, unambiguous quiz; its main weaknesses are uneven coverage of the stated objectives (quotient rule, motion, definition of the derivative) in examples and assessment.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-11T19:55:44.733Z"
+}

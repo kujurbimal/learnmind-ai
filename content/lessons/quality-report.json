@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-10T18:39:41.102Z",
+  "generatedAt": "2026-12-11T19:55:44.735Z",
   "requestedBatchSize": 2,
   "publishedCount": 2,
   "failedCount": 0,
   "failures": [],
   "published": [
     {
-      "title": "Conditionals, Loops, and Tracing Program Logic",
+      "title": "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
       "course": "Computer Science",
-      "grade": "Grades 9–10",
-      "slug": "2026-12-10-conditionals-loops-and-tracing-program-logic",
+      "grade": "Grades 11–12",
+      "slug": "2026-12-11-python-data-structures-algorithms-and-complexity-choosing-tools-",
       "qualityScore": 4.67
     },
     {
-      "title": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
-      "course": "Science",
-      "grade": "Grades 9–10",
-      "slug": "2026-12-10-building-blocks-of-matter-atoms-elements-compounds-and-the-perio",
+      "title": "Differential Calculus: Limits, Derivatives, and Real-World Applications",
+      "course": "Mathematics",
+      "grade": "Grades 11–12",
+      "slug": "2026-12-11-differential-calculus-limits-derivatives-and-real-world-applicat",
       "qualityScore": 4.5
     }
   ]

@@ -1,31 +1,33 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T18:39:41.101Z",
+  "generatedAt": "2026-12-11T19:55:44.734Z",
   "note": "AI generated; structural and automated rubric checks applied. Educator review is recommended.",
   "coverage": {
-    "totalLessons": 17,
+    "totalLessons": 19,
     "byCourse": {
       "Biology": 1,
       "Chemistry": 1,
-      "Computer Science": 3,
+      "Computer Science": 4,
       "English": 4,
-      "Mathematics": 3,
+      "Mathematics": 4,
       "Physics": 1,
       "Science": 4
     },
     "byGrade": {
-      "Grades 11–12": 4,
+      "Grades 11–12": 6,
       "Grades 6–8": 6,
       "Grades 9–10": 7
     },
     "byCourseGrade": {
       "Biology|Grades 11–12": 1,
       "Chemistry|Grades 11–12": 1,
+      "Computer Science|Grades 11–12": 1,
       "Computer Science|Grades 6–8": 1,
       "Computer Science|Grades 9–10": 2,
       "English|Grades 11–12": 1,
       "English|Grades 6–8": 2,
       "English|Grades 9–10": 1,
+      "Mathematics|Grades 11–12": 1,
       "Mathematics|Grades 6–8": 1,
       "Mathematics|Grades 9–10": 2,
       "Physics|Grades 11–12": 1,
@@ -34,17 +36,64 @@
     },
     "curriculumExpansion": {
       "expectedCourseGradePairs": 14,
-      "coveredCourseGradePairs": 12,
-      "coveragePercent": 85.7,
-      "missingCourseGradePairs": [
-        "Computer Science|Grades 11–12",
-        "Mathematics|Grades 11–12"
-      ],
+      "coveredCourseGradePairs": 14,
+      "coveragePercent": 100,
+      "missingCourseGradePairs": [],
       "goal": "At least one published lesson for each subject × grade band in the current topic rotation"
     },
-    "updatedAt": "2026-12-10T18:39:41.101Z"
+    "updatedAt": "2026-12-11T19:55:44.734Z"
   },
   "lessons": [
+    {
+      "id": "2026-12-11-python-data-structures-algorithms-and-complexity-choosing-tools-",
+      "slug": "2026-12-11-python-data-structures-algorithms-and-complexity-choosing-tools-",
+      "title": "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
+      "course": "Computer Science",
+      "grade": "Grades 11–12",
+      "topic": "Python data structures, algorithms, and complexity fundamentals",
+      "topicKey": "Computer Science|Grades 11–12|python-data-structures-algorithms-and-complexity-fundamentals",
+      "desc": "Students review Python's core data structures (lists, tuples, dictionaries, sets, stacks, and queues), study linear and binary search and basic sorting, and learn to use Big-O notation to compare how algorithms grow as input size increases.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-11T19:55:09.199Z",
+      "downloadURL": "content/lessons/2026-12-11-python-data-structures-algorithms-and-complexity-choosing-tools-.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.67,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 5,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 5,
+        "quizCorrectness": 5,
+        "explanationQuality": 4
+      },
+      "source": "automated-ai-generation"
+    },
+    {
+      "id": "2026-12-11-differential-calculus-limits-derivatives-and-real-world-applicat",
+      "slug": "2026-12-11-differential-calculus-limits-derivatives-and-real-world-applicat",
+      "title": "Differential Calculus: Limits, Derivatives, and Real-World Applications",
+      "course": "Mathematics",
+      "grade": "Grades 11–12",
+      "topic": "Differential calculus: limits, derivatives, and applications",
+      "topicKey": "Mathematics|Grades 11–12|differential-calculus-limits-derivatives-and-applications",
+      "desc": "This lesson introduces the core ideas of differential calculus. You will see how limits describe values a function approaches, how the derivative measures instantaneous rate of change and the slope of a tangent line, how to use the main differentiation rules, and how derivatives help solve tangent line, motion, and optimization problems.",
+      "type": "notes",
+      "access": "all",
+      "uploadedAt": "2026-12-11T19:55:44.733Z",
+      "downloadURL": "content/lessons/2026-12-11-differential-calculus-limits-derivatives-and-real-world-applicat.html",
+      "qaStatus": "passed-ai-quality-and-structural-checks",
+      "qualityScore": 4.5,
+      "qualityRubric": {
+        "accuracy": 5,
+        "gradeAppropriateness": 4,
+        "objectiveAlignment": 4,
+        "clarityAndExamples": 4,
+        "quizCorrectness": 5,
+        "explanationQuality": 5
+      },
+      "source": "automated-ai-generation"
+    },
     {
       "id": "2026-12-10-conditionals-loops-and-tracing-program-logic",
       "slug": "2026-12-10-conditionals-loops-and-tracing-program-logic",
