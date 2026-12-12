@@ -318,13 +318,23 @@ body{overflow-x:hidden}.content,.topnav,.login-wrap,.welcome,.filters,.grid,.pca
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, increment, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const ICONS = {video:'🎬',pdf:'📄',ppt:'📊',notes:'📝',image:'🖼️',other:'📎'};
 let AUTH=null, DB=null, student=null, mats=[], filt='all', srch='', courseFilt='', gradeFilt='';
 
-function cfg() { try { return JSON.parse(localStorage.getItem('lm_fb')||'null'); } catch { return null; } }
+// Public Firebase Web SDK config is shared across browsers/devices; do not depend on admin-browser localStorage.
+function cfg() {
+  return {
+    apiKey: "AIzaSyBigScwwa5OpyuGvWjhgha-meknmUOiDg",
+    authDomain: "learnmind-ai.firebaseapp.com",
+    projectId: "learnmind-ai",
+    storageBucket: "learnmind-ai.firebasestorage.app",
+    messagingSenderId: "718204289468",
+    appId: "1:718204289468:web:31958db334381bbcfe6bb9"
+  };
+}
 
 function boot() {
   const c = cfg();
@@ -339,6 +349,31 @@ function boot() {
 
 const ready = boot();
 
+// Complete the mobile OAuth redirect flow and ensure the student profile exists.
+if (ready) {
+  getRedirectResult(AUTH).then(async result => {
+    if (result?.user) await ensureStudentProfile(result.user);
+  }).catch(e => {
+    const err = document.getElementById('loginErr');
+    if (err) err.textContent = 'Google sign-in failed: ' + (e.message || e.code || 'Unknown error');
+  });
+}
+
+async function ensureStudentProfile(user) {
+  const studentRef = doc(DB, 'students', user.uid);
+  const studentSnap = await getDoc(studentRef);
+  if (!studentSnap.exists()) {
+    await setDoc(studentRef, {
+      uid: user.uid,
+      name: user.displayName || (user.email || 'Student').split('@')[0],
+      email: user.email || '',
+      plan: 'basic',
+      color: '#4f6ef7',
+      createdAt: new Date().toISOString()
+    });
+  }
+}
+
 window.googleLogin = async () => {
   const err = document.getElementById('loginErr');
   const button = document.getElementById('googleLoginBtn');
@@ -349,20 +384,16 @@ window.googleLogin = async () => {
   try {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
+    // Mobile browsers handle OAuth more reliably via full-page redirect than popups.
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (window.matchMedia && window.matchMedia('(max-width: 760px)').matches);
+    if (isMobile) {
+      await signInWithRedirect(AUTH, provider);
+      return;
+    }
     const result = await signInWithPopup(AUTH, provider);
     const user = result.user;
-    const studentRef = doc(DB, 'students', user.uid);
-    const studentSnap = await getDoc(studentRef);
-    if (!studentSnap.exists()) {
-      await setDoc(studentRef, {
-        uid: user.uid,
-        name: user.displayName || (user.email || 'Student').split('@')[0],
-        email: user.email || '',
-        plan: 'basic',
-        color: '#4f6ef7',
-        createdAt: new Date().toISOString()
-      });
-    }
+    await ensureStudentProfile(user);
     // onAuthStateChanged opens the portal and loads available course materials.
   } catch (e) {
     err.textContent = e.code === 'auth/popup-closed-by-user'
