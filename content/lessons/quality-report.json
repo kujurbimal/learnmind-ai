@@ -1,23 +1,15 @@
 {
-  "generatedAt": "2026-12-11T19:55:44.735Z",
+  "generatedAt": "2026-12-12T18:39:39.228Z",
   "requestedBatchSize": 2,
-  "publishedCount": 2,
-  "failedCount": 0,
-  "failures": [],
-  "published": [
+  "publishedCount": 0,
+  "failedCount": 1,
+  "failures": [
     {
-      "title": "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
-      "course": "Computer Science",
-      "grade": "Grades 11–12",
-      "slug": "2026-12-11-python-data-structures-algorithms-and-complexity-choosing-tools-",
-      "qualityScore": 4.67
-    },
-    {
-      "title": "Differential Calculus: Limits, Derivatives, and Real-World Applications",
+      "topic": "Integral calculus: antiderivatives and definite integrals",
       "course": "Mathematics",
       "grade": "Grades 11–12",
-      "slug": "2026-12-11-differential-calculus-limits-derivatives-and-real-world-applicat",
-      "qualityScore": 4.5
+      "error": "Quality review returned invalid rubric structure."
     }
-  ]
+  ],
+  "published": []
 }

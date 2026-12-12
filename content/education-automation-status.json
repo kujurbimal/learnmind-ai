@@ -1,12 +1,12 @@
 {
   "workflow": "Autonomous Education Content",
-  "outcome": "success",
-  "runNumber": "19",
-  "runId": "48863091908",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/48863091908",
-  "generatedAt": "2026-12-11T19:55:44.780Z",
+  "outcome": "failure",
+  "runNumber": "20",
+  "runId": "49011227498",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/49011227498",
+  "generatedAt": "2026-12-12T18:39:39.272Z",
   "lessonLibraryCount": 19,
-  "feedGeneratedAt": "2026-12-11T19:55:44.734Z",
+  "feedGeneratedAt": "2026-12-12T18:39:39.227Z",
   "checks": [
     "Lesson required fields and learning objectives validated",
     "Lesson sections length and count validated",
@@ -14,15 +14,22 @@
     "Each quiz answer matches one of four options",
     "HTML output escaped during rendering",
     "AI rubric quality review: BATCH REPORT",
-    "Lessons published this run: 2",
-    "Lessons failed or withheld: 0",
-    "Failure details recorded: 0",
+    "Lessons published this run: 0",
+    "Lessons failed or withheld: 1",
+    "Failure details recorded: 1",
     "Quality gate: average >= 4.0, each category >= 3, zero critical issues"
   ],
   "qualityResult": "batch-report-available",
-  "batchPublishedCount": 2,
-  "batchFailedCount": 0,
-  "batchFailures": [],
+  "batchPublishedCount": 0,
+  "batchFailedCount": 1,
+  "batchFailures": [
+    {
+      "topic": "Integral calculus: antiderivatives and definite integrals",
+      "course": "Mathematics",
+      "grade": "Grades 11–12",
+      "error": "Quality review returned invalid rubric structure."
+    }
+  ],
   "qualityScore": null,
   "qualityRubric": null,
   "qualityCriticalIssues": [],
