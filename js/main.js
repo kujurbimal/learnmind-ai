@@ -111,8 +111,8 @@ function animateCounter(el) {
 const modalOverlay = document.getElementById('modalOverlay');
 
 function openWaitlist() {
-  modalOverlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  // Public CTA now takes learners directly to the student portal instead of the waitlist.
+  window.location.href = 'student-portal.html';
 }
 
 function closeModal() {
