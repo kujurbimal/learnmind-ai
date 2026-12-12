@@ -208,6 +208,7 @@ body{overflow-x:hidden}.content,.topnav,.login-wrap,.welcome,.filters,.grid,.pca
       <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="sEmail" type="email" placeholder="your@email.com"/></div>
       <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="sPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()"/></div>
       <button class="btn-login" id="loginBtn" onclick="login()">Sign In to My Portal</button>
+      <button class="btn-login" id="googleLoginBtn" style="margin-top:.75rem;background:#fff;color:#202124;box-shadow:none" onclick="googleLogin()">Continue with Google</button>
       <div class="login-err" id="loginErr"></div>
       <div class="no-fb" id="nofbMsg" style="display:none">
         ⚠️ Firebase is not configured yet. Ask your admin to set up Firebase in the Admin Portal first.
@@ -317,8 +318,8 @@ body{overflow-x:hidden}.content,.topnav,.login-wrap,.welcome,.filters,.grid,.pca
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, increment, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, increment, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const ICONS = {video:'🎬',pdf:'📄',ppt:'📊',notes:'📝',image:'🖼️',other:'📎'};
 let AUTH=null, DB=null, student=null, mats=[], filt='all', srch='', courseFilt='', gradeFilt='';
@@ -337,6 +338,41 @@ function boot() {
 }
 
 const ready = boot();
+
+window.googleLogin = async () => {
+  const err = document.getElementById('loginErr');
+  const button = document.getElementById('googleLoginBtn');
+  if (!ready) { err.textContent = '⚠️ Firebase is not configured. Contact your admin.'; return; }
+  button.disabled = true;
+  button.textContent = 'Opening Google sign-in...';
+  err.textContent = '';
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const result = await signInWithPopup(AUTH, provider);
+    const user = result.user;
+    const studentRef = doc(DB, 'students', user.uid);
+    const studentSnap = await getDoc(studentRef);
+    if (!studentSnap.exists()) {
+      await setDoc(studentRef, {
+        uid: user.uid,
+        name: user.displayName || (user.email || 'Student').split('@')[0],
+        email: user.email || '',
+        plan: 'basic',
+        color: '#4f6ef7',
+        createdAt: new Date().toISOString()
+      });
+    }
+    // onAuthStateChanged opens the portal and loads available course materials.
+  } catch (e) {
+    err.textContent = e.code === 'auth/popup-closed-by-user'
+      ? 'Google sign-in was cancelled. Please try again.'
+      : 'Google sign-in failed: ' + (e.message || e.code || 'Unknown error');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Continue with Google';
+  }
+};
 
 window.login = async () => {
   const email = document.getElementById('sEmail').value.trim();
