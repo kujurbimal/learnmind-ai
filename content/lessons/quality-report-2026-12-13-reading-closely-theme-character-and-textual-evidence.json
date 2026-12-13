@@ -1,0 +1,31 @@
+{
+  "lessonTitle": "Reading Closely: Theme, Character, and Textual Evidence",
+  "topic": "Literary analysis: theme, character, and textual evidence",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 4,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.33,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "Objective 5 (build a CER paragraph) is taught only as a structure. Add a fully written model paragraph with the claim, evidence, reasoning, and theme link labeled.",
+    "Objective 1 asks students to write a theme statement, but the quiz only has them recognize one. Add a short task, such as turning a topic into a theme or revising a weak theme.",
+    "The worked example theme joins two ideas (objects carrying hope, and comfort revealing our own needs). A single, cleaner theme would model the skill better.",
+    "The worked example uses one piece of evidence, while the lesson says strong evidence is 'sufficient'. Add a second detail, such as the 'someone is coming' line, to show the pattern.",
+    "The worked example reasoning that Mara 'understands fear' is an inference. Label it as one, or tie it more tightly to the quoted line.",
+    "The 'trembling' example in the evidence section gives very thin reasoning. Expand it to model the explanation the lesson asks for.",
+    "In most quiz items the correct answer is the longest or most detailed option. Balance the option lengths to reduce test-wiseness cues.",
+    "The lesson lists appearance under indirect characterization, but a narrator who directly describes looks can be direct. Add a brief note on this overlap.",
+    "Q2 could briefly say that other characters' statements count as direct characterization, matching the lesson's definition."
+  ],
+  "summary": "This is an accurate, grade-appropriate lesson with a sound answer key and clear explanations; it needs a fully modeled paragraph and a theme-writing practice item to fully support its objectives.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-13T08:31:43.703Z"
+}

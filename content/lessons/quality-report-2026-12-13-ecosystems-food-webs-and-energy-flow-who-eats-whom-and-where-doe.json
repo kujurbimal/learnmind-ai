@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?",
+  "topic": "Ecosystems, food webs, and energy flow",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.5,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz does not assess several objectives: biotic vs. abiotic factors, arrow direction in food chains or webs, classifying herbivores, carnivores and omnivores, and trophic levels. Add 2–3 items, for example 'In the chain grass → grasshopper → frog, what does the arrow mean?' and 'Which is a secondary consumer?'",
+    "The objective 'Construct and interpret food chains and food webs' calls for an activity or a diagram. The lesson only describes chains in text, so add a sample food web to read or a short build-your-own task.",
+    "The claim that ecosystems have 'many more plants than herbivores and many more herbivores than top predators' is true for energy and biomass but not always for individual counts (for example, one tree supports many insects). Rephrase in terms of energy or biomass, or say 'usually'. The quiz stem about 'far fewer top predators than producers' has the same issue.",
+    "The scavenger sentence ('decomposers break down remains at a much smaller scale') is vague. Say that scavengers eat dead animals, while decomposers break down dead matter chemically and return nutrients to the environment.",
+    "Consider noting that a few ecosystems, such as deep-sea vents, rely on chemical energy rather than sunlight. This would sharpen 'for most ecosystems' and the 'some bacteria' producer statement.",
+    "The distractors 'immediately disappear' and 'always larger' are easy to eliminate. More plausible distractors, such as a misconception about predator-prey cycles, would make the questions better diagnostics.",
+    "The quiz explanations could say why each wrong option is wrong, especially for the energy/matter and population-change questions."
+  ],
+  "summary": "The lesson is accurate and well suited to grades 6–8, and its answer keys are correct, but the quiz covers only part of the objectives and a few generalizations about organism counts need tightening.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-13T08:32:53.222Z"
+}

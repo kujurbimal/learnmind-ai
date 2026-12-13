@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Expressions, Order of Operations, and Integer Arithmetic",
+  "topic": "Expressions, order of operations, and integer arithmetic",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 5
+  },
+  "averageScore": 4.83,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "I checked every worked example and all five quiz answer keys, and each is correct. Each quiz question has exactly one correct option.",
+    "In 3x − 2, the constant term is technically −2, since the expression is 3x + (−2). Saying 'the 2 is a constant' is a small simplification that could be clarified.",
+    "Objective 1 (identify the parts of an expression) is not assessed in the quiz. Add an item on identifying a coefficient, constant, or variable.",
+    "No quiz item tests integer multiplication or division sign rules directly. Add one, such as (−6)(−4) or −24 ÷ 6.",
+    "Add a question on the (−2)² versus −2² distinction, a common misconception that the lesson explains but does not assess.",
+    "The lesson mentions only parentheses as grouping symbols. Briefly note brackets, braces, and fraction bars so students recognize them.",
+    "Distractors are mostly plausible, but a few could be tied more directly to named misconceptions, such as sign errors in the −7 − (−3) item."
+  ],
+  "summary": "This is an accurate, well-organized, grade-appropriate lesson with correct quiz keys and clear explanations; the main gaps are that the quiz does not cover every objective or sign-rule skill.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-13T08:32:14.103Z"
+}

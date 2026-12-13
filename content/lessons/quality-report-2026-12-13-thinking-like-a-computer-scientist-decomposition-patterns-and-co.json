@@ -1,0 +1,30 @@
+{
+  "lessonTitle": "Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking",
+  "topic": "Decomposition, pattern recognition, and computational thinking",
+  "grade": "Grades 6–8",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.67,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz has no item where students apply decomposition to a new problem (objective 2). The algorithm item only tests the definition (objective 4). Add a scenario-based decomposition question and one that asks students to order or choose algorithm steps.",
+    "Q1 and Q5 are mostly recall. Q4's distractors 'Debugging' and 'Random guessing' are weak. Using the other three computational thinking terms plus one plausible distractor would make Q4 more diagnostic.",
+    "In Q5 the correct answer is much longer than the distractors, which is a test-wise cue. Shuffle option positions and balance option length.",
+    "The 'Putting It All Together' abstraction step is thin. A clearer example would be ignoring details like who baked an item while keeping name and price.",
+    "Mention that a real algorithm needs to handle edge cases, such as an empty list in the find-the-largest steps, or add a short worked trace on a sample list.",
+    "Some explanations of wrong options are generic, such as 'The other choices do not describe...'. Briefly say why each distractor is wrong.",
+    "Add a short practice or reflection activity, since the lesson only models the skills and does not let students try them.",
+    "The loop example could include a shape-pattern task, since the objective names shapes, and could show the square-drawing steps visually."
+  ],
+  "summary": "This is an accurate, well-pitched lesson with correct quiz keys, but the quiz and practice should cover decomposition and algorithm application more fully.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-13T08:31:04.266Z"
+}
