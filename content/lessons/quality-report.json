@@ -1,15 +1,16 @@
 {
-  "generatedAt": "2026-12-12T18:39:39.228Z",
-  "requestedBatchSize": 2,
-  "publishedCount": 0,
-  "failedCount": 1,
-  "failures": [
+  "generatedAt": "2026-12-13T07:49:52.280Z",
+  "requestedBatchSize": 4,
+  "publishedCount": 1,
+  "failedCount": 0,
+  "failures": [],
+  "published": [
     {
-      "topic": "Integral calculus: antiderivatives and definite integrals",
+      "title": "Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities",
       "course": "Mathematics",
       "grade": "Grades 11–12",
-      "error": "Quality review returned invalid rubric structure."
+      "slug": "2026-12-13-antiderivatives-and-definite-integrals-reversing-change-and-accu",
+      "qualityScore": 4.5
     }
-  ],
-  "published": []
+  ]
 }

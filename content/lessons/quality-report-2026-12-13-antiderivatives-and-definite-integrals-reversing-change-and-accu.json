@@ -1,0 +1,29 @@
+{
+  "lessonTitle": "Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities",
+  "topic": "Integral calculus: antiderivatives and definite integrals",
+  "grade": "Grades 11–12",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 4,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.5,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "I checked every worked example and quiz item by hand. All calculations and answer keys are correct, and each quiz item has exactly one defensible answer.",
+    "The objective on exponential antiderivatives is only partly covered, because the lesson gives e^x but not e^(kx) or the need to divide by k. Add this or narrow the objective.",
+    "Quiz coverage is uneven. No items test 1/x, e^x, Riemann sums, signed area, or the idea that a definite integral is a number while an indefinite integral is a family of functions. Add one or two such items.",
+    "Quiz questions 1, 3 and 5 repeat lesson examples almost exactly. They test recall more than transfer, so vary the numbers or contexts.",
+    "State the continuity condition in the FTC, for example 'if f is continuous on [a, b]'. Also note that the Riemann sum limit exists for continuous functions.",
+    "Note that ln|x| + C holds on each interval not containing 0. Also add a short example showing a negative-area case with total area computed separately.",
+    "The sine example could say explicitly that the integral of sin x over [0, π] is positive because sin x ≥ 0 there. That would help students check the sign."
+  ],
+  "summary": "A mathematically accurate, well-paced lesson with correct quiz keys; the main gaps are partial objective coverage (e^(kx), Riemann sums and 1/x untested) and quiz items that mostly repeat the worked examples.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-13T07:49:52.278Z"
+}
