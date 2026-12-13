@@ -112,16 +112,48 @@ ${JSON.stringify({title:data.title,course:topic.course,grade:topic.grade,descrip
   }
   const raw = response.content.find(b => b.type === 'text')?.text || '';
   if (response.stop_reason === 'max_tokens') throw new Error('Quality review reached token limit after one compact retry.');
-  const cleaned = raw.trim().replaceAll('```json', '').replaceAll('```', '').trim();
-  const review = JSON.parse(cleaned);
-  const keys = ['accuracy','gradeAppropriateness','objectiveAlignment','clarityAndExamples','quizCorrectness','explanationQuality'];
-  if (!review.scores || keys.some(k => !Number.isInteger(review.scores[k]) || review.scores[k] < 1 || review.scores[k] > 5) ||
-      !Array.isArray(review.criticalIssues) || !Array.isArray(review.improvementNotes) || typeof review.summary !== 'string') {
-    throw new Error('Quality review returned invalid rubric structure.');
+  // Parse JSON defensively: models occasionally wrap the JSON in prose or return
+  // rubric scores as numeric strings. Normalize those strings, but do not relax
+  // the required rubric fields or the 1–5 score range.
+  const cleaned = raw.trim()
+    .replace(/^\s*```(?:json)?\s*/i, '')
+    .replace(/\s*```\s*$/i, '')
+    .trim();
+  let review;
+  try {
+    review = JSON.parse(cleaned);
+  } catch (error) {
+    throw new Error('Quality review returned invalid JSON: ' + error.message);
   }
-  const average = Number((keys.reduce((sum,k)=>sum+review.scores[k],0)/keys.length).toFixed(2));
-  const passed = average >= 4 && keys.every(k => review.scores[k] >= 3) && review.criticalIssues.length === 0;
-  return { reviewerModel: MODEL, scores: review.scores, averageScore: average, criticalIssues: review.criticalIssues,
+
+  const keys = ['accuracy','gradeAppropriateness','objectiveAlignment','clarityAndExamples','quizCorrectness','explanationQuality'];
+  if (!review || typeof review !== 'object' || Array.isArray(review) ||
+      !review.scores || typeof review.scores !== 'object' || Array.isArray(review.scores)) {
+    throw new Error('Quality review is missing the scores object.');
+  }
+
+  const normalizedScores = {};
+  for (const key of keys) {
+    const rawScore = review.scores[key];
+    const score = typeof rawScore === 'number' ? rawScore :
+      (typeof rawScore === 'string' && rawScore.trim() !== '' ? Number(rawScore) : NaN);
+    if (!Number.isInteger(score) || score < 1 || score > 5) {
+      throw new Error('Quality review score "' + key + '" must be an integer from 1 to 5; received ' + JSON.stringify(rawScore) + '.');
+    }
+    normalizedScores[key] = score;
+  }
+
+  if (!Array.isArray(review.criticalIssues) ||
+      !review.criticalIssues.every(item => typeof item === 'string') ||
+      !Array.isArray(review.improvementNotes) ||
+      !review.improvementNotes.every(item => typeof item === 'string') ||
+      typeof review.summary !== 'string' || !review.summary.trim()) {
+    throw new Error('Quality review must include string arrays criticalIssues/improvementNotes and a non-empty summary.');
+  }
+
+  const average = Number((keys.reduce((sum,k)=>sum+normalizedScores[k],0)/keys.length).toFixed(2));
+  const passed = average >= 4 && keys.every(k => normalizedScores[k] >= 3) && review.criticalIssues.length === 0;
+  return { reviewerModel: MODEL, scores: normalizedScores, averageScore: average, criticalIssues: review.criticalIssues,
     improvementNotes: review.improvementNotes, summary: review.summary, threshold: 'average >= 4.0; every rubric category >= 3; zero critical issues',
     result: passed ? 'passed' : 'needs-review', reviewedAt: new Date().toISOString() };
 }
