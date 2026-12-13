@@ -1,0 +1,131 @@
+name: Admin Alert Monitor
+
+on:
+  schedule:
+    # Daily 12:00 UTC (17:30 IST), after scheduled publishing runs.
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+concurrency:
+  group: learnmind-ai-admin-alert-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      ADMIN_ALERT_EMAIL: ${{ secrets.ADMIN_ALERT_EMAIL }}
+      SMTP_FROM_EMAIL: ${{ secrets.SMTP_FROM_EMAIL }}
+    steps:
+      - name: Inspect workflow health and detect missing scheduled runs
+        id: audit
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const now = new Date();
+            const windowHours = 30;
+            const since = new Date(now.getTime() - windowHours * 60 * 60 * 1000).toISOString();
+            const scheduledEvent = context.eventName === 'schedule';
+            // Sunday (UTC) is SEO schedule day; lesson generator is scheduled Monday–Saturday.
+            const utcDay = now.getUTCDay();
+            const expected = [];
+            if (scheduledEvent && utcDay !== 0) expected.push('Autonomous Education Content');
+            if (scheduledEvent && utcDay === 0) expected.push('Autonomous SEO Articles');
+
+            const workflows = await github.rest.actions.listRepoWorkflows({owner, repo, per_page:100});
+            const issues = [];
+            for (const name of ['Autonomous Education Content', 'Autonomous SEO Articles']) {
+              const workflow = workflows.data.workflows.find(w => w.name === name);
+              if (!workflow) {
+                if (expected.includes(name)) issues.push({name,kind:'workflow-missing',details:'Expected workflow was not found in repository Actions.'});
+                continue;
+              }
+              const runsResponse = await github.rest.actions.listWorkflowRuns({
+                owner, repo, workflow_id: workflow.id, per_page: 100, created: `>=${since}`
+              });
+              const runs = runsResponse.data.workflow_runs;
+              const failed = runs.filter(run => run.status === 'completed' && ['failure','cancelled','timed_out','action_required'].includes(run.conclusion));
+              for (const run of failed) {
+                issues.push({name,kind:'run-failed',details:`Run #${run.run_number} concluded ${run.conclusion}: ${run.html_url}`,url:run.html_url,runNumber:run.run_number});
+              }
+              if (expected.includes(name)) {
+                const scheduledRuns = runs.filter(run => run.event === 'schedule' && run.created_at >= since);
+                if (!scheduledRuns.length) issues.push({name,kind:'scheduled-run-missing',details:`No scheduled run was recorded in the last ${windowHours} hours. Check Actions schedule and repository activity.`});
+              }
+            }
+
+            const summary = issues.length
+              ? issues.map(item => `- **${item.name}** — ${item.kind}: ${item.details}`).join('\n')
+              : 'No failed runs or expected schedule gaps were detected in this audit window.';
+            core.setOutput('has_alerts', issues.length ? 'true' : 'false');
+            core.setOutput('alert_summary', summary);
+            core.setOutput('alert_count', String(issues.length));
+            core.summary.addHeading('LearnMind.AI Admin Alert Monitor').addRaw(summary).write();
+
+            if (!issues.length) {
+              core.info('All checked automation workflows appear healthy.');
+              return;
+            }
+
+            const title = `[Admin Alert] Automation health review — ${now.toISOString().slice(0,10)}`;
+            const body = [
+              '## LearnMind.AI Admin Alert',
+              '',
+              `Audit time: ${now.toISOString()} (UTC)`,
+              `Audit window: ${since} to now (${windowHours} hours)`,
+              '',
+              summary,
+              '',
+              '### Administrator checklist',
+              '1. Open the linked workflow run and inspect the failing step.',
+              '2. Verify GitHub Actions secrets and AI provider quota/billing.',
+              '3. Confirm the publishing feed and student portal are healthy.',
+              '4. Fix the underlying cause before retrying; avoid blind repeated retries.',
+              '',
+              'This alert was created automatically.'
+            ].join('\n');
+
+            const existing = await github.rest.issues.listForRepo({owner,repo,state:'open',per_page:100});
+            const duplicate = existing.data.find(issue => !issue.pull_request && issue.title === title);
+            if (duplicate) {
+              core.setOutput('issue_url', duplicate.html_url);
+              core.info(`Existing daily alert issue #${duplicate.number}`);
+            } else {
+              const created = await github.rest.issues.create({owner,repo,title,body});
+              core.setOutput('issue_url', created.data.html_url);
+              core.notice(`Created admin alert issue #${created.data.number}`);
+            }
+
+      - name: Email administrator summary
+        if: steps.audit.outputs.has_alerts == 'true' && env.SMTP_SERVER != '' && env.SMTP_USERNAME != '' && env.SMTP_PASSWORD != '' && env.ADMIN_ALERT_EMAIL != '' && env.SMTP_FROM_EMAIL != ''
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ env.SMTP_SERVER }}
+          server_port: ${{ env.SMTP_PORT || '587' }}
+          username: ${{ env.SMTP_USERNAME }}
+          password: ${{ env.SMTP_PASSWORD }}
+          from: LearnMind.AI Alerts <${{ env.SMTP_FROM_EMAIL }}>
+          to: ${{ env.ADMIN_ALERT_EMAIL }}
+          subject: '[LearnMind.AI] Admin alert: ${{ steps.audit.outputs.alert_count }} automation issue(s)'
+          body: |
+            LearnMind.AI automation health alert
+
+            Audit detected issue(s):
+            ${{ steps.audit.outputs.alert_summary }}
+
+            Repository: ${{ github.server_url }}/${{ github.repository }}
+            Alert issue: ${{ steps.audit.outputs.issue_url }}
+
+            Please inspect GitHub Actions logs, resolve the cause, then verify portal/feed health.
+            This is an automated notification.
