@@ -1,8 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T10:43:34.949Z",
+  "generatedAt": "2026-12-13T17:03:29.462Z",
   "note": "AI-generated; automated structural checks passed. Editorial review is recommended.",
   "articles": [
+    {
+      "slug": "2026-12-13-how-to-study-smarter-retrieval-practice-spaced-learning-and-self-testing",
+      "title": "How to Study Smarter: Retrieval Practice, Spaced Learning, and Self-Testing for Grades 6-10",
+      "excerpt": "Rereading notes feels productive, but research in learning science suggests that trying to recall information works better for long-term memory. This article explains retrieval practice, spaced learning, and self-testing in plain language, with examples you can use for math, science, history, and languages.",
+      "category": "Study Skills",
+      "audience": "Grades 6–10",
+      "keywords": [
+        "study strategies",
+        "retrieval practice",
+        "spaced learning",
+        "self-testing",
+        "how to study for tests",
+        "study tips for middle school",
+        "study tips for high school",
+        "active recall"
+      ],
+      "publishedAt": "2026-12-13",
+      "url": "2026-12-13-how-to-study-smarter-retrieval-practice-spaced-learning-and-self-testing.html",
+      "qaStatus": "passed-structural-checks"
+    },
     {
       "slug": "2026-12-06-algorithms-flowcharts-and-pseudocode-a-beginner-s-guide-for-students",
       "title": "Algorithms, Flowcharts, and Pseudocode: A Beginner's Guide for Students",
