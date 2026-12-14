@@ -1,11 +1,843 @@
 {
-  "generatedAt": "2026-12-08T10:59:03.574Z",
+  "generatedAt": "2026-12-14T21:53:05.448Z",
   "selection": "lessons updated in last 7 days",
   "windowDays": 7,
-  "lessonCount": 11,
+  "lessonCount": 24,
   "items": [
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking",
+        "subject": "Computer Science",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking | Computer Science | LearnMind.AI",
+        "metaDescription": "Explore Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking in Computer Science for Grades 6–8 on LearnMind.AI. Build u",
+        "targetKeywords": [
+          "Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking",
+          "Computer Science",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Computer Science clearer: Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking",
+          "script": "Need help with Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#ComputerScience"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking\\n\\nA focused Computer Science learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#ComputerScience",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking (Computer Science • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Computer Science — Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking | Grades 6–8 Computer Science Study Guide",
+          "description": "Study Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking in Computer Science for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Reading Closely: Theme, Character, and Textual Evidence",
+        "subject": "English",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Reading Closely: Theme, Character, and Textual Evidence | English | LearnMind.AI",
+        "metaDescription": "Explore Reading Closely: Theme, Character, and Textual Evidence in English for Grades 9–10 on LearnMind.AI. Build understanding with structured learning ob",
+        "targetKeywords": [
+          "Reading Closely: Theme, Character, and Textual Evidence",
+          "English",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make English clearer: Reading Closely: Theme, Character, and Textual Evidence",
+          "script": "Need help with Reading Closely: Theme, Character, and Textual Evidence? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Reading Closely: Theme, Character, and Textual Evidence",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#English"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Reading Closely: Theme, Character, and Textual Evidence\\n\\nA focused English learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#English",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Reading Closely: Theme, Character, and Textual Evidence (English • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | English — Reading Closely: Theme, Character, and Textual Evidence\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Reading Closely: Theme, Character, and Textual Evidence | Grades 9–10 English Study Guide",
+          "description": "Study Reading Closely: Theme, Character, and Textual Evidence in English for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Expressions, Order of Operations, and Integer Arithmetic",
+        "subject": "Mathematics",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Expressions, Order of Operations, and Integer Arithmetic | Mathematics | LearnMind.AI",
+        "metaDescription": "Explore Expressions, Order of Operations, and Integer Arithmetic in Mathematics for Grades 6–8 on LearnMind.AI. Build understanding with structured learnin",
+        "targetKeywords": [
+          "Expressions, Order of Operations, and Integer Arithmetic",
+          "Mathematics",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Mathematics clearer: Expressions, Order of Operations, and Integer Arithmetic",
+          "script": "Need help with Expressions, Order of Operations, and Integer Arithmetic? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Expressions, Order of Operations, and Integer Arithmetic",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Mathematics"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Expressions, Order of Operations, and Integer Arithmetic\\n\\nA focused Mathematics learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Mathematics",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Expressions, Order of Operations, and Integer Arithmetic (Mathematics • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Mathematics — Expressions, Order of Operations, and Integer Arithmetic\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Expressions, Order of Operations, and Integer Arithmetic | Grades 6–8 Mathematics Study Guide",
+          "description": "Study Expressions, Order of Operations, and Integer Arithmetic in Mathematics for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?",
+        "subject": "Science",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go? | Science | LearnMind.AI",
+        "metaDescription": "Explore Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go? in Science for Grades 6–8 on LearnMind.AI. Build understanding ",
+        "targetKeywords": [
+          "Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?",
+          "Science",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Science clearer: Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?",
+          "script": "Need help with Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Science"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?\\n\\nA focused Science learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Science",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go? (Science • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Science — Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go? | Grades 6–8 Science Study Guide",
+          "description": "Study Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go? in Science for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities",
+        "subject": "Mathematics",
+        "grade": "Grades 11–12",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities | Mathematics | LearnMind.AI",
+        "metaDescription": "Explore Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities in Mathematics for Grades 11–12 on LearnMind.AI. Build underst",
+        "targetKeywords": [
+          "Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities",
+          "Mathematics",
+          "Grades 11–12",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Mathematics clearer: Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities",
+          "script": "Need help with Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities? This LearnMind.AI lesson for Grades 11–12 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Mathematics"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities\\n\\nA focused Mathematics learning resource for Grades 11–12. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Mathematics",
+            "#Grades11–12"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities (Mathematics • Grades 11–12). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Mathematics — Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities\\n\\nLearnMind.AI offers structured educational material for Grades 11–12. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities | Grades 11–12 Mathematics Study Guide",
+          "description": "Study Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities in Mathematics for Grades 11–12. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
+        "subject": "Computer Science",
+        "grade": "Grades 11–12",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance | Computer Science | LearnMind.AI",
+        "metaDescription": "Explore Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance in Computer Science for Grades 11–12 on LearnMind.AI.",
+        "targetKeywords": [
+          "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
+          "Computer Science",
+          "Grades 11–12",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Computer Science clearer: Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
+          "script": "Need help with Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance? This LearnMind.AI lesson for Grades 11–12 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#ComputerScience"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance\\n\\nA focused Computer Science learning resource for Grades 11–12. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#ComputerScience",
+            "#Grades11–12"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance (Computer Science • Grades 11–12). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Computer Science — Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance\\n\\nLearnMind.AI offers structured educational material for Grades 11–12. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance | Grades 11–12 Computer Science Study Guide",
+          "description": "Study Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance in Computer Science for Grades 11–12. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Differential Calculus: Limits, Derivatives, and Real-World Applications",
+        "subject": "Mathematics",
+        "grade": "Grades 11–12",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Differential Calculus: Limits, Derivatives, and Real-World Applications | Mathematics | LearnMind.AI",
+        "metaDescription": "Explore Differential Calculus: Limits, Derivatives, and Real-World Applications in Mathematics for Grades 11–12 on LearnMind.AI. Build understanding with s",
+        "targetKeywords": [
+          "Differential Calculus: Limits, Derivatives, and Real-World Applications",
+          "Mathematics",
+          "Grades 11–12",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Mathematics clearer: Differential Calculus: Limits, Derivatives, and Real-World Applications",
+          "script": "Need help with Differential Calculus: Limits, Derivatives, and Real-World Applications? This LearnMind.AI lesson for Grades 11–12 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Differential Calculus: Limits, Derivatives, and Real-World Applications",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Mathematics"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Differential Calculus: Limits, Derivatives, and Real-World Applications\\n\\nA focused Mathematics learning resource for Grades 11–12. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Mathematics",
+            "#Grades11–12"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Differential Calculus: Limits, Derivatives, and Real-World Applications (Mathematics • Grades 11–12). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Mathematics — Differential Calculus: Limits, Derivatives, and Real-World Applications\\n\\nLearnMind.AI offers structured educational material for Grades 11–12. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Differential Calculus: Limits, Derivatives, and Real-World Applications | Grades 11–12 Mathematics Study Guide",
+          "description": "Study Differential Calculus: Limits, Derivatives, and Real-World Applications in Mathematics for Grades 11–12. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Conditionals, Loops, and Tracing Program Logic",
+        "subject": "Computer Science",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Conditionals, Loops, and Tracing Program Logic | Computer Science | LearnMind.AI",
+        "metaDescription": "Explore Conditionals, Loops, and Tracing Program Logic in Computer Science for Grades 9–10 on LearnMind.AI. Build understanding with structured learning ob",
+        "targetKeywords": [
+          "Conditionals, Loops, and Tracing Program Logic",
+          "Computer Science",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Computer Science clearer: Conditionals, Loops, and Tracing Program Logic",
+          "script": "Need help with Conditionals, Loops, and Tracing Program Logic? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Conditionals, Loops, and Tracing Program Logic",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#ComputerScience"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Conditionals, Loops, and Tracing Program Logic\\n\\nA focused Computer Science learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#ComputerScience",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Conditionals, Loops, and Tracing Program Logic (Computer Science • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Computer Science — Conditionals, Loops, and Tracing Program Logic\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Conditionals, Loops, and Tracing Program Logic | Grades 9–10 Computer Science Study Guide",
+          "description": "Study Conditionals, Loops, and Tracing Program Logic in Computer Science for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
+        "subject": "Science",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table | Science | LearnMind.AI",
+        "metaDescription": "Explore Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table in Science for Grades 9–10 on LearnMind.AI. Build understanding with ",
+        "targetKeywords": [
+          "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
+          "Science",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Science clearer: Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
+          "script": "Need help with Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Science"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table\\n\\nA focused Science learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Science",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table (Science • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Science — Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table | Grades 9–10 Science Study Guide",
+          "description": "Study Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table in Science for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Inside the Cell: Organelles and How Cells Function",
+        "subject": "Science",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Inside the Cell: Organelles and How Cells Function | Science | LearnMind.AI",
+        "metaDescription": "Explore Inside the Cell: Organelles and How Cells Function in Science for Grades 9–10 on LearnMind.AI. Build understanding with structured learning objecti",
+        "targetKeywords": [
+          "Inside the Cell: Organelles and How Cells Function",
+          "Science",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Science clearer: Inside the Cell: Organelles and How Cells Function",
+          "script": "Need help with Inside the Cell: Organelles and How Cells Function? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Inside the Cell: Organelles and How Cells Function",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Science"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Inside the Cell: Organelles and How Cells Function\\n\\nA focused Science learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Science",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Inside the Cell: Organelles and How Cells Function (Science • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Science — Inside the Cell: Organelles and How Cells Function\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Inside the Cell: Organelles and How Cells Function | Grades 9–10 Science Study Guide",
+          "description": "Study Inside the Cell: Organelles and How Cells Function in Science for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Writing a Clear Paragraph with a Claim and Evidence",
+        "subject": "English",
+        "grade": "Grades 9–10",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Writing a Clear Paragraph with a Claim and Evidence | English | LearnMind.AI",
+        "metaDescription": "Explore Writing a Clear Paragraph with a Claim and Evidence in English for Grades 9–10 on LearnMind.AI. Build understanding with structured learning object",
+        "targetKeywords": [
+          "Writing a Clear Paragraph with a Claim and Evidence",
+          "English",
+          "Grades 9–10",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make English clearer: Writing a Clear Paragraph with a Claim and Evidence",
+          "script": "Need help with Writing a Clear Paragraph with a Claim and Evidence? This LearnMind.AI lesson for Grades 9–10 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Writing a Clear Paragraph with a Claim and Evidence",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#English"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Writing a Clear Paragraph with a Claim and Evidence\\n\\nA focused English learning resource for Grades 9–10. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#English",
+            "#Grades9–10"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Writing a Clear Paragraph with a Claim and Evidence (English • Grades 9–10). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | English — Writing a Clear Paragraph with a Claim and Evidence\\n\\nLearnMind.AI offers structured educational material for Grades 9–10. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Writing a Clear Paragraph with a Claim and Evidence | Grades 9–10 English Study Guide",
+          "description": "Study Writing a Clear Paragraph with a Claim and Evidence in English for Grades 9–10. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Forces and Motion: Understanding Newton's Three Laws",
+        "subject": "Science",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Forces and Motion: Understanding Newton's Three Laws | Science | LearnMind.AI",
+        "metaDescription": "Explore Forces and Motion: Understanding Newton's Three Laws in Science for Grades 6–8 on LearnMind.AI. Build understanding with structured learning object",
+        "targetKeywords": [
+          "Forces and Motion: Understanding Newton's Three Laws",
+          "Science",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make Science clearer: Forces and Motion: Understanding Newton's Three Laws",
+          "script": "Need help with Forces and Motion: Understanding Newton's Three Laws? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Forces and Motion: Understanding Newton's Three Laws",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#Science"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Forces and Motion: Understanding Newton's Three Laws\\n\\nA focused Science learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#Science",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Forces and Motion: Understanding Newton's Three Laws (Science • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | Science — Forces and Motion: Understanding Newton's Three Laws\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Forces and Motion: Understanding Newton's Three Laws | Grades 6–8 Science Study Guide",
+          "description": "Study Forces and Motion: Understanding Newton's Three Laws in Science for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lesson": {
+        "title": "Building Blocks of Language: Parts of Speech and Sentence Construction",
+        "subject": "English",
+        "grade": "Grades 6–8",
+        "description": "",
+        "file": "content/lessons/index.json",
+        "slug": "index"
+      },
+      "lessonUrl": "https://learnmind-ai.study/content/lessons/index.html",
+      "seo": {
+        "title": "Building Blocks of Language: Parts of Speech and Sentence Construction | English | LearnMind.AI",
+        "metaDescription": "Explore Building Blocks of Language: Parts of Speech and Sentence Construction in English for Grades 6–8 on LearnMind.AI. Build understanding with structur",
+        "targetKeywords": [
+          "Building Blocks of Language: Parts of Speech and Sentence Construction",
+          "English",
+          "Grades 6–8",
+          "LearnMind.AI learning resource"
+        ]
+      },
+      "channels": {
+        "youtubeShort": {
+          "hook": "One concept to make English clearer: Building Blocks of Language: Parts of Speech and Sentence Construction",
+          "script": "Need help with Building Blocks of Language: Parts of Speech and Sentence Construction? This LearnMind.AI lesson for Grades 6–8 walks through the concept with clear learning objectives and practice. Build understanding step by step.",
+          "scenePlan": [
+            "Hook: Building Blocks of Language: Parts of Speech and Sentence Construction",
+            "Explain one core idea with a simple visual",
+            "Show a quick practice prompt",
+            "Close with invitation to explore the lesson"
+          ],
+          "cta": "Explore the lesson: https://learnmind-ai.study/content/lessons/index.html",
+          "description": "\\nLearn more: https://learnmind-ai.study/student-portal.html",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Education",
+            "#StudyTips",
+            "#English"
+          ]
+        },
+        "instagram": {
+          "caption": "📘 Building Blocks of Language: Parts of Speech and Sentence Construction\\n\\nA focused English learning resource for Grades 6–8. Strengthen your understanding one concept at a time.\\n\\nExplore LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "9:16 vertical educational graphic: clear lesson headline, one simple concept visual, subject and grade label, high-contrast accessible typography.",
+          "hashtags": [
+            "#LearnMindAI",
+            "#Learning",
+            "#StudyTips",
+            "#English",
+            "#Grades6–8"
+          ]
+        },
+        "facebook": {
+          "post": "📚 New learning spotlight: Building Blocks of Language: Parts of Speech and Sentence Construction (English • Grades 6–8). \\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\nDiscover more learning resources at https://learnmind-ai.study/student-portal.html"
+        },
+        "linkedin": {
+          "post": "Learning spotlight | English — Building Blocks of Language: Parts of Speech and Sentence Construction\\n\\nLearnMind.AI offers structured educational material for Grades 6–8. This lesson focuses on: \\n\\nExplore the lesson: https://learnmind-ai.study/content/lessons/index.html\\n#Education #EdTech #LearnMindAI"
+        },
+        "pinterest": {
+          "pinTitle": "Building Blocks of Language: Parts of Speech and Sentence Construction | Grades 6–8 English Study Guide",
+          "description": "Study Building Blocks of Language: Parts of Speech and Sentence Construction in English for Grades 6–8. Save this learning resource and explore the lesson on LearnMind.AI: https://learnmind-ai.study/content/lessons/index.html",
+          "visualIdea": "Tall 2:3 pin graphic, title-first layout, concise subject and grade labels, simple educational illustration, brand footer."
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
       "lesson": {
         "title": "Genetics: From DNA to Inheritance and Gene Expression",
         "subject": "Biology",
@@ -69,7 +901,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
         "subject": "Physics",
@@ -133,7 +965,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Chemical Bonding, Molecular Structure, and Periodic Trends",
         "subject": "Chemistry",
@@ -197,7 +1029,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Building an Analytical Argument: Thesis, Evidence, and Structure",
         "subject": "English",
@@ -261,7 +1093,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Variables and Data Types: Storing Information in Programs",
         "subject": "Computer Science",
@@ -325,7 +1157,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "The Pythagorean Theorem and Right Triangles",
         "subject": "Mathematics",
@@ -389,7 +1221,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "The Water Cycle and Water Conservation",
         "subject": "Science",
@@ -453,7 +1285,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Finding the Main Idea and Supporting Evidence",
         "subject": "English",
@@ -517,7 +1349,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Algorithms, Sequencing, and Simple Pseudocode",
         "subject": "Computer Science",
@@ -581,7 +1413,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Linear Equations and Interpreting Slope",
         "subject": "Mathematics",
@@ -645,7 +1477,7 @@
       }
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-14",
       "lesson": {
         "title": "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
         "subject": "Mathematics",
