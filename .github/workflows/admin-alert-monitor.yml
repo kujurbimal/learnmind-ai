@@ -18,13 +18,6 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    env:
-      SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
-      SMTP_PORT: ${{ secrets.SMTP_PORT }}
-      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
-      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-      ADMIN_ALERT_EMAIL: ${{ secrets.ADMIN_ALERT_EMAIL }}
-      SMTP_FROM_EMAIL: ${{ secrets.SMTP_FROM_EMAIL }}
     steps:
       - name: Inspect workflow health and detect missing scheduled runs
         id: audit
@@ -107,25 +100,3 @@ jobs:
               core.notice(`Created admin alert issue #${created.data.number}`);
             }
 
-      - name: Email administrator summary
-        if: steps.audit.outputs.has_alerts == 'true' && env.SMTP_SERVER != '' && env.SMTP_USERNAME != '' && env.SMTP_PASSWORD != '' && env.ADMIN_ALERT_EMAIL != '' && env.SMTP_FROM_EMAIL != ''
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: ${{ env.SMTP_SERVER }}
-          server_port: ${{ env.SMTP_PORT || '587' }}
-          username: ${{ env.SMTP_USERNAME }}
-          password: ${{ env.SMTP_PASSWORD }}
-          from: LearnMind.AI Alerts <${{ env.SMTP_FROM_EMAIL }}>
-          to: ${{ env.ADMIN_ALERT_EMAIL }}
-          subject: '[LearnMind.AI] Admin alert: ${{ steps.audit.outputs.alert_count }} automation issue(s)'
-          body: |
-            LearnMind.AI automation health alert
-
-            Audit detected issue(s):
-            ${{ steps.audit.outputs.alert_summary }}
-
-            Repository: ${{ github.server_url }}/${{ github.repository }}
-            Alert issue: ${{ steps.audit.outputs.issue_url }}
-
-            Please inspect GitHub Actions logs, resolve the cause, then verify portal/feed health.
-            This is an automated notification.
