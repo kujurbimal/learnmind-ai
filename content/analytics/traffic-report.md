@@ -1,8 +1,8 @@
 # LearnMind.AI SEO & Traffic Analytics
 
 Report status: partial
-Generated: 2026-12-15T00:32:49.080Z
-Period: 2026-11-17 to 2026-12-14
+Generated: 2026-12-16T01:54:48.636Z
+Period: 2026-11-18 to 2026-12-15
 
 ## Summary
 | Metric | Value |
