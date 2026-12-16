@@ -1,37 +1,16 @@
 {
-  "generatedAt": "2026-12-13T08:32:53.224Z",
-  "requestedBatchSize": 4,
-  "publishedCount": 4,
+  "generatedAt": "2026-12-16T14:39:56.951Z",
+  "requestedBatchSize": 2,
+  "publishedCount": 1,
   "failedCount": 0,
   "failures": [],
   "published": [
     {
-      "title": "Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking",
-      "course": "Computer Science",
-      "grade": "Grades 6–8",
-      "slug": "2026-12-13-thinking-like-a-computer-scientist-decomposition-patterns-and-co",
-      "qualityScore": 4.67
-    },
-    {
-      "title": "Reading Closely: Theme, Character, and Textual Evidence",
-      "course": "English",
-      "grade": "Grades 9–10",
-      "slug": "2026-12-13-reading-closely-theme-character-and-textual-evidence",
-      "qualityScore": 4.33
-    },
-    {
-      "title": "Expressions, Order of Operations, and Integer Arithmetic",
+      "title": "Quadratic Expressions and Factoring Fundamentals",
       "course": "Mathematics",
-      "grade": "Grades 6–8",
-      "slug": "2026-12-13-expressions-order-of-operations-and-integer-arithmetic",
-      "qualityScore": 4.83
-    },
-    {
-      "title": "Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?",
-      "course": "Science",
-      "grade": "Grades 6–8",
-      "slug": "2026-12-13-ecosystems-food-webs-and-energy-flow-who-eats-whom-and-where-doe",
-      "qualityScore": 4.5
+      "grade": "Grades 9–10",
+      "slug": "2026-12-16-quadratic-expressions-and-factoring-fundamentals",
+      "qualityScore": 4.67
     }
   ]
 }

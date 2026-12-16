@@ -1,0 +1,28 @@
+{
+  "lessonTitle": "Quadratic Expressions and Factoring Fundamentals",
+  "topic": "Quadratic expressions and factoring fundamentals",
+  "grade": "Grades 9–10",
+  "reviewerModel": "claude-sonnet-5-5",
+  "scores": {
+    "accuracy": 5,
+    "gradeAppropriateness": 5,
+    "objectiveAlignment": 4,
+    "clarityAndExamples": 5,
+    "quizCorrectness": 5,
+    "explanationQuality": 4
+  },
+  "averageScore": 4.67,
+  "criticalIssues": [],
+  "improvementNotes": [
+    "The quiz has no item on perfect square trinomials, and none that asks learners to name coefficients or verify by expanding. Both are stated objectives, so add items for them.",
+    "Add examples with a negative leading coefficient or a GCF combined with a trinomial (e.g., 2x^2 + 10x + 12). The checklist says to factor out the GCF first, but no worked example or quiz item combines it with trinomial factoring.",
+    "The grouping method is only shown with all-positive terms. Add a worked example with negative signs or a negative middle term, where students often make grouping sign errors.",
+    "The 'sum of squares does not factor using real numbers' statement may confuse some learners. Consider saying 'does not factor over the real numbers (it is prime)' and noting that it has no middle term.",
+    "The common-mistakes list names x^2 - 6x - 9 as a bad factorization to avoid. It would help to say this trinomial has no integer factorization, or to replace it with a clearer example.",
+    "The distractors in the quiz are plausible and each one fails on a specific error. Explaining a few more of them would strengthen the feedback, e.g., why (x + 3)(x + 2) fails in the last question."
+  ],
+  "summary": "A mathematically accurate, well-sequenced, grade-appropriate lesson with a correct answer key; the main gaps are limited quiz coverage of the objectives and a lack of mixed-method worked examples.",
+  "threshold": "average >= 4.0; every rubric category >= 3; zero critical issues",
+  "result": "passed",
+  "reviewedAt": "2026-12-16T14:39:56.949Z"
+}
