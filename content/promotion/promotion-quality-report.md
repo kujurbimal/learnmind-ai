@@ -1,9 +1,9 @@
 # Promotion Content Quality Report
 
-Generated: 2026-12-14T21:53:05.490Z
+Generated: 2026-12-19T10:42:04.503Z
 
 ## Summary
-- Draft items: 24
+- Draft items: 25
 - Validation: PASSED
 - Warnings: 0
 
