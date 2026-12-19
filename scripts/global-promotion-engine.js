@@ -59,7 +59,7 @@ const lessons = selectedFiles.flatMap(file => collect(parseFile(file), file))
 
 const date = new Date().toISOString().slice(0, 10);
 const promotions = lessons.map(l => {
-  const lessonPath = l.lessonPath.replace(/^\\/+/, '');
+  const lessonPath = l.lessonPath.replace(/^\/+/, '');
   const lessonUrl = lessonPath.startsWith('content/lessons/')
     ? 'https://learnmind-ai.study/' + lessonPath
     : 'https://learnmind-ai.study/content/lessons/' + l.slug + '.html';
