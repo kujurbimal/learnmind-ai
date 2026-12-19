@@ -21,11 +21,12 @@ function collect(node, file, acc = []) {
     const title = node.title || node.lessonTitle || node.name;
     const subject = node.subject || node.course;
     const grade = node.gradeBand || node.grade;
-    const desc = node.description || node.summary || node.objective;
+    const desc = node.description || node.desc || node.summary || node.objective;
     if (title && subject && grade) acc.push({
       title: String(title), subject: String(subject), grade: String(grade),
       description: String(desc || ''), file: path.relative(root, file).replaceAll('\\\\','/'),
-      slug: path.basename(file, '.json')
+      slug: String(node.slug || node.id || path.basename(file, '.json')),
+      lessonPath: String(node.downloadURL || node.lessonUrl || node.url || '')
     });
     Object.values(node).forEach(v => collect(v, file, acc));
   }
@@ -58,7 +59,10 @@ const lessons = selectedFiles.flatMap(file => collect(parseFile(file), file))
 
 const date = new Date().toISOString().slice(0, 10);
 const promotions = lessons.map(l => {
-  const lessonUrl = 'https://learnmind-ai.study/content/lessons/' + l.slug + '.html';
+  const lessonPath = l.lessonPath.replace(/^\\/+/, '');
+  const lessonUrl = lessonPath.startsWith('content/lessons/')
+    ? 'https://learnmind-ai.study/' + lessonPath
+    : 'https://learnmind-ai.study/content/lessons/' + l.slug + '.html';
   const subjectTag = l.subject.replace(/[^a-z0-9]/gi, '');
   const gradeLabel = l.grade.replace(/[^a-z0-9–-]/gi, '');
   const shortUrl = 'https://learnmind-ai.study/student-portal.html';
