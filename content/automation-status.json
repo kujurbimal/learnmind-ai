@@ -1,10 +1,10 @@
 {
   "workflow": "Autonomous SEO Articles",
-  "outcome": "success",
-  "runNumber": "2",
-  "runId": "49137914098",
-  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/49137914098",
-  "generatedAt": "2026-12-13T17:03:29.501Z",
+  "outcome": "failure",
+  "runNumber": "3",
+  "runId": "50604896969",
+  "runUrl": "https://github.com/kujurbimal/learnmind-ai/actions/runs/50604896969",
+  "generatedAt": "2026-12-20T09:01:22.210Z",
   "articleLibraryCount": 2,
   "checks": [
     "Required fields validated",
