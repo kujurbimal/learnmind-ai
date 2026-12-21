@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-19T10:42:04.466Z",
+  "generatedAt": "2026-12-21T12:29:53.274Z",
   "selection": "lessons updated in last 7 days",
   "windowDays": 7,
   "lessonCount": 25,
   "items": [
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Quadratic Expressions and Factoring Fundamentals",
         "subject": "Mathematics",
@@ -70,7 +70,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Thinking Like a Computer Scientist: Decomposition, Patterns, and Computational Thinking",
         "subject": "Computer Science",
@@ -135,7 +135,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Reading Closely: Theme, Character, and Textual Evidence",
         "subject": "English",
@@ -200,7 +200,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Expressions, Order of Operations, and Integer Arithmetic",
         "subject": "Mathematics",
@@ -265,7 +265,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Ecosystems, Food Webs, and Energy Flow: Who Eats Whom and Where Does the Energy Go?",
         "subject": "Science",
@@ -330,7 +330,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Antiderivatives and Definite Integrals: Reversing Change and Accumulating Quantities",
         "subject": "Mathematics",
@@ -395,7 +395,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Python Data Structures, Algorithms, and Complexity: Choosing Tools and Predicting Performance",
         "subject": "Computer Science",
@@ -460,7 +460,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Differential Calculus: Limits, Derivatives, and Real-World Applications",
         "subject": "Mathematics",
@@ -525,7 +525,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Conditionals, Loops, and Tracing Program Logic",
         "subject": "Computer Science",
@@ -590,7 +590,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Building Blocks of Matter: Atoms, Elements, Compounds, and the Periodic Table",
         "subject": "Science",
@@ -655,7 +655,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Inside the Cell: Organelles and How Cells Function",
         "subject": "Science",
@@ -720,7 +720,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Writing a Clear Paragraph with a Claim and Evidence",
         "subject": "English",
@@ -785,7 +785,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Forces and Motion: Understanding Newton's Three Laws",
         "subject": "Science",
@@ -850,7 +850,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Building Blocks of Language: Parts of Speech and Sentence Construction",
         "subject": "English",
@@ -915,7 +915,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Genetics: From DNA to Inheritance and Gene Expression",
         "subject": "Biology",
@@ -980,7 +980,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Motion, Forces, and Conservation: Connecting Kinematics, Newton's Laws, and Conserved Quantities",
         "subject": "Physics",
@@ -1045,7 +1045,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Chemical Bonding, Molecular Structure, and Periodic Trends",
         "subject": "Chemistry",
@@ -1110,7 +1110,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Building an Analytical Argument: Thesis, Evidence, and Structure",
         "subject": "English",
@@ -1175,7 +1175,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Variables and Data Types: Storing Information in Programs",
         "subject": "Computer Science",
@@ -1240,7 +1240,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "The Pythagorean Theorem and Right Triangles",
         "subject": "Mathematics",
@@ -1305,7 +1305,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "The Water Cycle and Water Conservation",
         "subject": "Science",
@@ -1370,7 +1370,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Finding the Main Idea and Supporting Evidence",
         "subject": "English",
@@ -1435,7 +1435,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Algorithms, Sequencing, and Simple Pseudocode",
         "subject": "Computer Science",
@@ -1500,7 +1500,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Linear Equations and Interpreting Slope",
         "subject": "Mathematics",
@@ -1565,7 +1565,7 @@
       }
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "lesson": {
         "title": "Fractions, Ratios, and Proportional Reasoning: Comparing Quantities with Multiplication",
         "subject": "Mathematics",
