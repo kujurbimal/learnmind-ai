@@ -1,8 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T17:03:29.462Z",
+  "generatedAt": "2026-12-27T09:51:23.992Z",
   "note": "AI-generated; automated structural checks passed. Editorial review is recommended.",
   "articles": [
+    {
+      "slug": "2026-12-27-linear-equations-and-slope-explained-with-real-world-examples",
+      "title": "Linear Equations and Slope Explained with Real-World Examples",
+      "excerpt": "Linear equations describe situations where something changes at a steady rate, and slope is the number that tells you how fast. This article explains slope, slope-intercept form, and how to build an equation from two points. Each idea is tied to everyday examples such as ride fares, savings plans, and ramps.",
+      "category": "Mathematics",
+      "audience": "Grades 9–10",
+      "keywords": [
+        "linear equations",
+        "slope",
+        "slope-intercept form",
+        "rate of change",
+        "graphing lines",
+        "y = mx + b",
+        "Algebra 1",
+        "real-world math"
+      ],
+      "publishedAt": "2026-12-27",
+      "url": "2026-12-27-linear-equations-and-slope-explained-with-real-world-examples.html",
+      "qaStatus": "passed-structural-checks"
+    },
     {
       "slug": "2026-12-13-how-to-study-smarter-retrieval-practice-spaced-learning-and-self-testing",
       "title": "How to Study Smarter: Retrieval Practice, Spaced Learning, and Self-Testing for Grades 6-10",
